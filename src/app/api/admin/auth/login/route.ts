@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
 import { getDb, logAudit } from "@/lib/db";
 import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
 import {
@@ -23,9 +24,15 @@ export async function POST(request: Request) {
 
     if (isSupabaseEnabled()) {
       const sb = getSupabaseAdmin();
+      // Use a separate disposable client for signInWithPassword so the service_role singleton is never mutated
+      const authClient = createClient(
+        process.env.SUPABASE_URL!,
+        process.env.SUPABASE_SERVICE_ROLE_KEY!,
+        { auth: { persistSession: false, autoRefreshToken: false } }
+      );
 
       // Authenticate directly against Supabase Auth (users created in Supabase Dashboard -> Authentication -> Users)
-      const { data: authData, error: authErr } = await sb.auth.signInWithPassword({
+      const { data: authData, error: authErr } = await authClient.auth.signInWithPassword({
         email,
         password,
       });
@@ -72,7 +79,13 @@ export async function POST(request: Request) {
               role: "owner",
               is_active: true,
             };
-            await sb.from("admins").insert(newAdmin);
+            const { error: insErr } = await sb.from("admins").insert(newAdmin);
+            if (insErr) {
+              return NextResponse.json(
+                { error: `Admin table error: ${insErr.message}` },
+                { status: 500 }
+              );
+            }
             admin = newAdmin;
           } else {
             return NextResponse.json(
