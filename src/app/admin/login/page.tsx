@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Lock, ArrowRight, KeyRound, ArrowLeft } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 
 export default function AdminLoginPage() {
+  const router = useRouter();
   const { adminLang, setAdminLang, ta } = useLang();
   const [mode, setMode] = useState<"login" | "reset-request" | "reset-confirm">("login");
   const [email, setEmail] = useState("");
@@ -30,7 +32,8 @@ export default function AdminLoginPage() {
       if (!res.ok) {
         setError(data.error || "Sign in failed.");
       } else {
-        window.location.assign("/admin");
+        router.replace("/admin");
+        router.refresh();
       }
     } catch {
       setError("Network error. Please try again.");

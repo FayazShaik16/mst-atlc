@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { NAV_ITEMS, SITE_META } from "@/data/siteContent";
+import { NAV_ITEMS } from "@/data/siteContent";
 import { useLang } from "@/lib/i18n";
 
 export function Navbar() {

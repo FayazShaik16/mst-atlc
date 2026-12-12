@@ -1,39 +1,69 @@
-# MST-ATLC Website (Phase 2 Implementation)
+# MST-ATLC — MST AP & Telangana Leadership Council
 
-Mobile-first, single-page Next.js (App Router) + TypeScript + Tailwind CSS website for the **MST AP & Telangana Leadership Council (MST-ATLC)** — *One Family. One Vision. One Leadership Network.*
+Official web platform for the **MST AP & Telangana Leadership Council (MST-ATLC)** (*MST Leadership Connect – Get Together*), built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Supabase (with local SQLite fallback).
 
-## Tech Stack
-- **Framework:** Next.js 16 (App Router, `src/` directory)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS v4 + CSS design tokens in `src/app/globals.css`
-- **Motion:** Framer Motion (`src/components/Reveal.tsx`, respects `prefers-reduced-motion`)
-- **Icons:** `lucide-react`
-- **Fonts:** `Plus Jakarta Sans` & `Inter` via `next/font/google`
+## Key Features
+
+- **Public Bilingual Website (`EN | తెలుగు`)**: Mobile-first landing page (`/`), interactive geographical maps (`/maps`), searchable statewide district & mandal directory (`/directory`), and dedicated Expression of Interest portal (`/join-us`).
+- **Interactive GeoJSON Maps & Dynamic Leader Sync**: D3-geo vector maps for all 61 districts across Andhra Pradesh (28) and Telangana (33), dynamically displaying approved district and mandal leaders on hover and in detail sheets.
+- **Admin Dashboard (`/admin`)**: Role-based authenticated panel for managing content, retreat details, leadership matrix (add/delete district & place leaders), expression-of-interest submissions (including one-click **Accept & Sync to Website Map**), media, and administrators.
 
 ## Project Structure
-- `src/data/siteContent.ts` — Single source of truth for all initiative copy, confirmed vs. pending retreat facts, AP & Telangana cities, conceptual leadership model, and disclaimers.
-- `src/components/` — Modular, reusable section components (`Navbar`, `HeroSection`, `TrustStrip`, `VisionSection`, `RegionalMapSection`, `AboutSection`, `LeadershipNetworkSection`, `RetreatSection`, `ActivitiesSection`, `JourneySection`, `JoinSection`, `ContactFooterSection`).
-- `src/app/layout.tsx` & `src/app/globals.css` — Root metadata, viewport safe-area config, and design tokens.
+
+```text
+├── db/
+│   ├── migrations/          # Local SQLite schema & incremental migrations
+│   └── supabase/            # Supabase PostgreSQL schema & RLS policies
+├── public/
+│   └── images/              # Static brand assets (mst-logo.png)
+├── scripts/
+│   ├── check-i18n.mjs       # EN/TE dictionary key parity check
+│   ├── generate-mandal-te.mjs
+│   ├── seed-admin.mjs       # Local SQLite admin seeding
+│   └── seed-supabase.mjs    # Supabase initial data seeding
+└── src/
+    ├── app/                 # Next.js App Router pages, metadata, and API routes
+    ├── components/          # Public UI & Admin Panel components
+    ├── data/                # Static content, GeoJSON boundaries, and Telugu data
+    ├── lib/                 # Auth, DB, Supabase client, i18n, and geo helpers
+    └── types/               # TypeScript declarations
+```
 
 ## Getting Started
-```bash
-npm install
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-## Production Build & Lint
-```bash
-npm run lint
-npm run build
-npm start
-```
+1. **Install dependencies**
 
-## Environment Variables
-See `.env.example`. No client-side secrets are used. Form submission endpoints remain disabled until owner approval of recipient, consent wording, and retention policy.
+   ```bash
+   npm install
+   ```
 
-## Outstanding Owner-Supplied Inputs (Pending Phase 3 / Launch)
-1. Official **MST Blockchain logo** (SVG/PNG) to replace the `MST` slot in `src/components/Navbar.tsx`.
-2. **Verified contact details** (email, phone/WhatsApp, social links) for `src/components/ContactFooterSection.tsx`.
-3. **EOI form activation approval** (recipient, consent wording, spam protection, retention policy).
-4. **Confirmed Retreat logistics** (exact dates, Visakhapatnam property name, cost, deadline) in `src/data/siteContent.ts`.
+2. **Configure environment variables**
+
+   Copy `.env.example` to `.env` and fill in your values:
+
+   - `SUPABASE_URL` — Supabase project URL (optional locally; falls back to SQLite if omitted)
+   - `SUPABASE_SERVICE_ROLE_KEY` — Supabase `service_role` key (server-side only)
+   - `AUTH_SECRET` — Strong random secret for signing admin session cookies
+   - `NEXT_PUBLIC_SITE_URL` — Canonical deployment URL (e.g. `https://mst-atlc.vercel.app`)
+
+3. **Run development server**
+
+   ```bash
+   npm run dev
+   ```
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start local development server |
+| `npm run build` | Build production bundle |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint across the codebase |
+| `node scripts/check-i18n.mjs` | Verify 100% EN/TE translation key parity |
+
+## Deployment (Vercel + Supabase)
+
+1. Run `db/supabase/001_supabase_schema.sql` in the **Supabase SQL Editor**.
+2. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AUTH_SECRET`, and `NEXT_PUBLIC_SITE_URL` in **Vercel → Project Settings → Environment Variables**.
+3. Connect the `FayazShaik16/mst-atlc` repository (`main` branch) in Vercel for automatic deployments on push.
