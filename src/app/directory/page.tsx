@@ -6,9 +6,9 @@ import { getPublicSiteData } from "@/lib/publicData";
 import { GEO_DISTRICTS_SEED } from "@/data/geoDistricts";
 
 export const metadata: Metadata = {
-  title: "Statewide Leadership Directory | MST-ATLC",
+  title: "Statewide Leadership Directory | APTL",
   description:
-    "Searchable Andhra Pradesh and Telangana district and mandal directory for the MST AP & Telangana Leadership Council.",
+    "Searchable Andhra Pradesh and Telangana district and mandal directory for the APTL — AP & Telangana Leadership Council.",
 };
 
 const FALLBACK_DISTRICTS = GEO_DISTRICTS_SEED.map((d) => ({

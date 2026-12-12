@@ -26,7 +26,7 @@ export function OverviewPresentationModal({
 
   const slides = [
     {
-      eyebrow: "MST-ATLC Statewide Overview",
+      eyebrow: "APTL Statewide Overview",
       title: lang === "te" ? "ఒకే కుటుంబం. ఒకే దృష్టి." : "One Family. One Vision.",
       body: `Connecting ${stats.totalStates} states, ${stats.totalDistricts} districts, and ${stats.totalMandals} mandals across Andhra Pradesh and Telangana.`,
     },

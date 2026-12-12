@@ -9,16 +9,16 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { alternates: { canonical: "/join-us" } } : {}),
-  title: "Join MST-ATLC | MST AP & Telangana Leadership Council",
+  title: "Join APTL | APTL — AP & Telangana Leadership Council",
   description:
-    "Express your interest in joining MST-ATLC, a community-led leadership network connecting MST Blockchain community leaders across Andhra Pradesh and Telangana.",
+    "Express your interest in joining APTL, a community-led leadership network connecting APTL community leaders across Andhra Pradesh and Telangana.",
   openGraph: {
-    title: "Join MST-ATLC | MST AP & Telangana Leadership Council",
+    title: "Join APTL | APTL — AP & Telangana Leadership Council",
     description:
-      "Express your interest in joining MST-ATLC, a community-led leadership network connecting MST Blockchain community leaders across Andhra Pradesh and Telangana.",
+      "Express your interest in joining APTL, a community-led leadership network connecting APTL community leaders across Andhra Pradesh and Telangana.",
     type: "website",
     locale: "en_IN",
-    siteName: "MST-ATLC",
+    siteName: "APTL",
   },
 };
 

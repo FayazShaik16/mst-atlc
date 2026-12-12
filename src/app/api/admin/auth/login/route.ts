@@ -89,7 +89,7 @@ export async function POST(request: Request) {
             admin = newAdmin;
           } else {
             return NextResponse.json(
-              { error: "Account is not authorised in the MST-ATLC admin roster." },
+              { error: "Account is not authorised in the APTL admin roster." },
               { status: 403 }
             );
           }

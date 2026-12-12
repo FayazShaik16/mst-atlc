@@ -29,28 +29,28 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
-  title: "MST-ATLC | MST AP & Telangana Leadership Council",
+  title: "APTL | APTL — AP & Telangana Leadership Council",
   description:
-    "One Family. One Vision. One Leadership Network. An informal, community-led leadership network connecting active MST Blockchain leaders across Andhra Pradesh and Telangana.",
+    "One Family. One Vision. One Leadership Network. An informal, community-led leadership network connecting active APTL leaders across Andhra Pradesh and Telangana.",
   keywords: [
-    "MST-ATLC",
-    "MST AP & Telangana Leadership Council",
-    "MST Leadership Connect",
+    "APTL",
+    "APTL — AP & Telangana Leadership Council",
+    "APTL Leadership Connect",
     "Andhra Pradesh",
     "Telangana",
     "Visakhapatnam",
   ],
   openGraph: {
-    title: "MST-ATLC | MST AP & Telangana Leadership Council",
+    title: "APTL | APTL — AP & Telangana Leadership Council",
     description:
-      "One Family. One Vision. One Leadership Network. Connecting active MST Blockchain leaders across Andhra Pradesh and Telangana.",
+      "One Family. One Vision. One Leadership Network. Connecting active APTL leaders across Andhra Pradesh and Telangana.",
     type: "website",
     locale: "en_IN",
-    siteName: "MST-ATLC",
+    siteName: "APTL",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MST-ATLC | MST AP & Telangana Leadership Council",
+    title: "APTL | APTL — AP & Telangana Leadership Council",
     description:
       "One Family. One Vision. One Leadership Network. Informal, community-led leadership network across AP & Telangana.",
   },

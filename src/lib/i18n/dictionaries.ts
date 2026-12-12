@@ -2,7 +2,7 @@ export type Lang = "en" | "te";
 
 export const EN_DICT = {
   // Navigation & Global
-  brandName: "MST-ATLC",
+  brandName: "APTL",
   brandSub: "AP & Telangana",
   navHome: "Home",
   navVision: "Vision",
@@ -20,11 +20,11 @@ export const EN_DICT = {
   informalStatusBadge: "Informal, Community-Led Leadership Initiative",
 
   // Hero
-  heroInitiativeFull: "MST AP & Telangana Leadership Council (MST-ATLC)",
+  heroInitiativeFull: "APTL — AP & Telangana Leadership Council",
   heroTitleLead: "One Family. One Vision.",
   heroTitleAccent: "One Leadership Network.",
   heroSubtitle:
-    "Connecting active MST Blockchain community leaders across Andhra Pradesh and Telangana to build trust, exchange knowledge, and grow together.",
+    "Connecting active APTL community leaders across Andhra Pradesh and Telangana to build trust, exchange knowledge, and grow together.",
   heroPrimaryCta: "Join Us",
   heroSecondaryCta: "Explore Vision",
   heroCard1Eyebrow: "Founding Retreat",
@@ -54,11 +54,11 @@ export const EN_DICT = {
   visionEyebrow: "Our Vision",
   visionHeading: "A vision beyond a get-together",
   visionDesc:
-    "MST-ATLC is built to nurture long-term relationships, practical knowledge exchange, and shared leadership growth across Andhra Pradesh and Telangana.",
+    "APTL is built to nurture long-term relationships, practical knowledge exchange, and shared leadership growth across Andhra Pradesh and Telangana.",
   vision1Title: "Connect Leaders",
   vision1Summary: "Build real human trust across districts and states.",
   vision1Detail:
-    "Bring active MST Blockchain community leaders from Andhra Pradesh and Telangana onto a shared, welcoming platform.",
+    "Bring active APTL community leaders from Andhra Pradesh and Telangana onto a shared, welcoming platform.",
   vision2Title: "Improve Communication",
   vision2Summary: "Close distance and alignment gaps.",
   vision2Detail:
@@ -73,10 +73,10 @@ export const EN_DICT = {
     "Support emerging contributors and build a sustainable, collaborative leadership culture that benefits the wider community.",
 
   // About Section
-  aboutEyebrow: "About MST-ATLC",
+  aboutEyebrow: "About APTL",
   aboutHeading: "Community before hierarchy",
   aboutQuote:
-    "MST-ATLC begins as an informal, community-led leadership forum across Andhra Pradesh and Telangana — not an already constituted official MST Management body.",
+    "APTL begins as an informal, community-led leadership forum across Andhra Pradesh and Telangana — not an already constituted official APTL Management body.",
   aboutNote:
     "Participation is guided by contribution, active engagement, collaboration, conduct, reliability, and commitment — rank alone is never the sole criterion.",
   aboutCta: "Join Our Leadership Network",
@@ -94,7 +94,7 @@ export const EN_DICT = {
   networkBadge: "Proposed / Conceptual • For Discussion",
   networkHeading: "Interconnected leadership network",
   networkDesc:
-    "Rather than a rigid top-down hierarchy, MST-ATLC is envisioned as a connected collaboration network linking stewardship, regional touchpoints, and functional circles.",
+    "Rather than a rigid top-down hierarchy, APTL is envisioned as a connected collaboration network linking stewardship, regional touchpoints, and functional circles.",
   networkSelectedLabel: "Selected Discussion Node",
   networkDisclaimerLabel: "Disclaimer:",
   networkDisclaimerText:
@@ -103,7 +103,7 @@ export const EN_DICT = {
 
   // Retreat Section
   retreatEyebrow: "First Gathering",
-  retreatHeading: "MST AP & Telangana Founding Leadership Retreat – 2026",
+  retreatHeading: "APTL Founding Leadership Retreat – 2026",
   retreatDesc:
     "Our inaugural two-night, two-day retreat in Visakhapatnam (Vizag) is designed for deep relationship building, open dialogue, and shared vision.",
   retreatConfirmedBadge: "Confirmed Baseline Details",
@@ -127,7 +127,7 @@ export const EN_DICT = {
   joinBannerEyebrow: "Join the Initiative",
   joinBannerHeading: "Join our growing leadership network",
   joinBannerDesc:
-    "Intended for active MST Blockchain community leaders across Andhra Pradesh and Telangana. Complete our dedicated expression-of-interest form to share your regional connection and areas of interest.",
+    "Intended for active APTL community leaders across Andhra Pradesh and Telangana. Complete our dedicated expression-of-interest form to share your regional connection and areas of interest.",
   joinBannerCta: "Join Us",
 
   // Contact & Footer
@@ -176,17 +176,17 @@ export const EN_DICT = {
   jumpToMaps: "Jump to Interactive Maps",
 
   // Join Us Page (/join-us)
-  joinHeroBadge: "MST Leadership Connect – Get Together",
+  joinHeroBadge: "APTL Leadership Connect – Get Together",
   joinHeroTitle: "Be Part of Something Bigger.",
   joinHeroTagline: "One Family. One Vision. One Leadership Network.",
   joinHeroDesc:
-    "Connect with fellow MST community leaders across Andhra Pradesh and Telangana. Share ideas, strengthen regional connections and contribute to a growing network built on collaboration and collective growth.",
+    "Connect with fellow APTL community leaders across Andhra Pradesh and Telangana. Share ideas, strengthen regional connections and contribute to a growing network built on collaboration and collective growth.",
   joinHeroCta: "Express Your Interest",
   whyJoinEyebrow: "Why Join",
   whyJoinHeading: "Built on collaboration and collective growth",
   formHeading: "Let's Build This Network Together.",
   formDesc:
-    "Tell us a little about yourself, your MST community involvement and your regional connection. Your information will help us understand your interest in the MST-ATLC initiative.",
+    "Tell us a little about yourself, your APTL community involvement and your regional connection. Your information will help us understand your interest in the APTL initiative.",
   stepOf: "Step",
   ofSteps: "of 5",
   step1Title: "Personal Information",
@@ -210,16 +210,16 @@ export const EN_DICT = {
   lblMandal: "Mandal",
   phFilterMandals: "Search mandals...",
   phSelectMandal: "Select mandal...",
-  lblRank: "Current MST Involvement / Rank",
+  lblRank: "Current APTL Involvement / Rank",
   phRank: "e.g., Avengers & Above, Active Community Contributor",
   lblAreas: "Areas of Interest",
-  lblMotivation: "Why would you like to connect with MST-ATLC?",
+  lblMotivation: "Why would you like to connect with APTL?",
   phMotivation: "Share your thoughts, experience, or how you hope to contribute...",
   privacyDeclTitle: "Privacy & Data-Use Declaration",
   privacyDeclBody:
-    "Your details are collected solely to evaluate interest in the informal MST-ATLC leadership network and communicate initiative updates. Only authorised MST-ATLC administrators can access submissions; data is never published publicly. Submitting this form does not confer membership or appointment.",
+    "Your details are collected solely to evaluate interest in the informal APTL leadership network and communicate initiative updates. Only authorised APTL administrators can access submissions; data is never published publicly. Submitting this form does not confer membership or appointment.",
   consentCheckboxText:
-    "I have read the Privacy & Data-Use Declaration and explicitly consent to authorised MST-ATLC administrators reviewing my submission.",
+    "I have read the Privacy & Data-Use Declaration and explicitly consent to authorised APTL administrators reviewing my submission.",
   btnEdit: "Edit",
   btnPrevious: "Previous",
   btnNextStep: "Next Step",
@@ -239,8 +239,8 @@ export const EN_DICT = {
   btnReturnHome: "Return to Homepage",
 
   // Admin Panel (/admin)
-  adminTitle: "MST-ATLC Admin Panel",
-  adminLoginTitle: "MST-ATLC Administration",
+  adminTitle: "APTL Admin Panel",
+  adminLoginTitle: "APTL Administration",
   adminLoginSub: "Private access for authorised administrators only",
   adminEmailLabel: "Administrator Email",
   adminPasswordLabel: "Password",
@@ -261,7 +261,7 @@ export const EN_DICT = {
   adminViewSite: "View Public Website",
   adminSignOut: "Sign Out",
   adminDashHeading: "Dashboard Overview",
-  adminDashSub: "Live status from the MST-ATLC database. No fabricated metrics are shown.",
+  adminDashSub: "Live status from the APTL database. No fabricated metrics are shown.",
   adminTotalSubs: "Total Submissions",
   adminPendingFollowups: "Pending Follow-ups",
   adminWebsiteSections: "Website Sections",
@@ -322,7 +322,7 @@ export const EN_DICT = {
 
 export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   // Navigation & Global
-  brandName: "ఎంఎస్‌టి-ఏటీఎల్‌సి",
+  brandName: "ఏపీటీఎల్ (APTL)",
   brandSub: "ఏపీ & తెలంగాణ",
   navHome: "హోమ్",
   navVision: "మా దార్శనికత",
@@ -340,11 +340,11 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   informalStatusBadge: "కమ్యూనిటీ ఆధారిత లీడర్‌షిప్ నెట్‌వర్క్",
 
   // Hero
-  heroInitiativeFull: "ఎంఎస్‌టి ఏపీ & తెలంగాణ లీడర్‌షిప్ కౌన్సిల్",
+  heroInitiativeFull: "ఏపీటీఎల్ ఏపీ & తెలంగాణ లీడర్‌షిప్ కౌన్సిల్",
   heroTitleLead: "ఒకే కుటుంబం. ఒకే దార్శనికత.",
   heroTitleAccent: "ఒకే లీడర్‌షిప్ నెట్‌వర్క్.",
   heroSubtitle:
-    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ ఎంఎస్‌టి బ్లాక్‌చెయిన్ కమ్యూనిటీ లీడర్స్ అందరినీ కలిపి, పరస్పర నమ్మకాన్ని పెంచుకుంటూ, జ్ఞానాన్ని పంచుకోవడానికి మరియు కలిసి ఎదగడానికి ఏర్పాటు చేసిన వేదిక.",
+    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ ఏపీటీఎల్ బ్లాక్‌చెయిన్ కమ్యూనిటీ లీడర్స్ అందరినీ కలిపి, పరస్పర నమ్మకాన్ని పెంచుకుంటూ, జ్ఞానాన్ని పంచుకోవడానికి మరియు కలిసి ఎదగడానికి ఏర్పాటు చేసిన వేదిక.",
   heroPrimaryCta: "జాయిన్ అవ్వండి",
   heroSecondaryCta: "విజన్ చూడండి",
   heroCard1Eyebrow: "మొదటి రిట్రీట్",
@@ -374,11 +374,11 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   visionEyebrow: "మా దార్శనికత",
   visionHeading: "కేవలం ఒక గెట్-టుగెదర్ కంటే మించిన విజన్",
   visionDesc:
-    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణ అంతటా దీర్ఘకాలిక సంబంధాలు, ప్రాక్టికల్ నాలెడ్జ్ షేరింగ్ మరియు సమిష్టి లీడర్‌షిప్ గ్రోత్ కోసం MST-ATLC నిర్మించబడింది.",
+    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణ అంతటా దీర్ఘకాలిక సంబంధాలు, ప్రాక్టికల్ నాలెడ్జ్ షేరింగ్ మరియు సమిష్టి లీడర్‌షిప్ గ్రోత్ కోసం APTL నిర్మించబడింది.",
   vision1Title: "లీడర్స్‌ను కలపడం",
   vision1Summary: "జిల్లాల మరియు రాష్ట్రాల మధ్య నిజమైన నమ్మకాన్ని నిర్మించడం.",
   vision1Detail:
-    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ MST బ్లాక్‌చెయిన్ కమ్యూనిటీ లీడర్స్‌ను ఒకే వేదికపైకి తీసుకురావడం.",
+    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ APTL కమ్యూనిటీ లీడర్స్‌ను ఒకే వేదికపైకి తీసుకురావడం.",
   vision2Title: "కమ్యూనికేషన్ మెరుగుపరచడం",
   vision2Summary: "ప్రాంతీయ దూరాన్ని మరియు గ్యాప్స్‌ను తగ్గించడం.",
   vision2Detail:
@@ -393,10 +393,10 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
     "కొత్తగా ఎదుగుతున్న లీడర్స్‌కు సహాయం చేస్తూ, కమ్యూనిటీ అందరికీ ఉపయోగపడేలా బలమైన లీడర్‌షిప్ కల్చర్‌ను నిర్మించడం.",
 
   // About Section
-  aboutEyebrow: "MST-ATLC గురించి",
+  aboutEyebrow: "APTL గురించి",
   aboutHeading: "హోదా కంటే కమ్యూనిటీకి ప్రాధాన్యత",
   aboutQuote:
-    "MST-ATLC అనేది ఆంధ్రప్రదేశ్ మరియు తెలంగాణలో ఒక ఇన్ఫార్మల్, కమ్యూనిటీ ఆధారిత లీడర్‌షిప్ ఫోరమ్‌గా ప్రారంభమవుతోంది — ఇది ఇప్పటికే అధికారికంగా ఏర్పడిన MST మేనేజ్‌మెంట్ బాడీ కాదు.",
+    "APTL అనేది ఆంధ్రప్రదేశ్ మరియు తెలంగాణలో ఒక ఇన్ఫార్మల్, కమ్యూనిటీ ఆధారిత లీడర్‌షిప్ ఫోరమ్‌గా ప్రారంభమవుతోంది — ఇది ఇప్పటికే అధికారికంగా ఏర్పడిన APTL మేనేజ్‌మెంట్ బాడీ కాదు.",
   aboutNote:
     "పాల్గొనేవారికి కృషి, యాక్టివ్ పార్టిసిపేషన్, సహకారం, ప్రవర్తన, నమ్మకం మరియు నిబద్ధత ఆధారంగా ప్రాధాన్యత ఉంటుంది — కేవలం ర్యాంక్ మాత్రమే ప్రమాణం కాదు.",
   aboutCta: "మన లీడర్‌షిప్ నెట్‌వర్క్‌లో భాగం అవ్వండి",
@@ -414,7 +414,7 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   networkBadge: "ప్రతిపాదిత / కాన్సెప్ట్ • చర్చ కోసం",
   networkHeading: "అనుసంధానించబడిన లీడర్‌షిప్ నెట్‌వర్క్",
   networkDesc:
-    "కఠినమైన పై-స్థాయి అధికారంలా కాకుండా, ఎంఎస్‌టి-ఏటీఎల్‌సి అనేది ప్రాంతీయ సమన్వయం మరియు విభాగాలను కలిపే ఒక సహకార నెట్‌వర్క్‌గా రూపొందించబడింది.",
+    "కఠినమైన పై-స్థాయి అధికారంలా కాకుండా, ఏపీటీఎల్ (APTL) అనేది ప్రాంతీయ సమన్వయం మరియు విభాగాలను కలిపే ఒక సహకార నెట్‌వర్క్‌గా రూపొందించబడింది.",
   networkSelectedLabel: "ఎంచుకున్న చర్చా విభాగం",
   networkDisclaimerLabel: "గమనిక:",
   networkDisclaimerText:
@@ -423,7 +423,7 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
 
   // Retreat Section
   retreatEyebrow: "మొదటి సమావేశం",
-  retreatHeading: "ఎంఎస్‌టి ఏపీ & తెలంగాణ ఫౌండింగ్ లీడర్‌షిప్ రిట్రీట్ – 2026",
+  retreatHeading: "ఏపీటీఎల్ ఏపీ & తెలంగాణ ఫౌండింగ్ లీడర్‌షిప్ రిట్రీట్ – 2026",
   retreatDesc:
     "విశాఖపట్నం (వైజాగ్)లో జరిగే మన మొదటి రెండు రాత్రులు, రెండు రోజుల రిట్రీట్ బలమైన సంబంధాలు, బహిరంగ చర్చలు మరియు ఉమ్మడి దార్శనికత కోసం ఉద్దేశించబడింది.",
   retreatConfirmedBadge: "ఖరారైన వివరాలు",
@@ -447,7 +447,7 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   joinBannerEyebrow: "ఇనిషియేటివ్‌లో చేరండి",
   joinBannerHeading: "మన లీడర్‌షిప్ నెట్‌వర్క్‌లో భాగం అవ్వండి",
   joinBannerDesc:
-    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ MST బ్లాక్‌చెయిన్ కమ్యూనిటీ లీడర్స్ కోసం. మీ ప్రాంతీయ వివరాలు మరియు ఆసక్తిని పంచుకోవడానికి ప్రత్యేక జాయిన్ అస్ పేజీని పూర్తి చేయండి.",
+    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ APTL కమ్యూనిటీ లీడర్స్ కోసం. మీ ప్రాంతీయ వివరాలు మరియు ఆసక్తిని పంచుకోవడానికి ప్రత్యేక జాయిన్ అస్ పేజీని పూర్తి చేయండి.",
   joinBannerCta: "జాయిన్ అవ్వండి",
 
   // Contact & Footer
@@ -496,17 +496,17 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   jumpToMaps: "ఇంటరాక్టివ్ మ్యాప్స్‌కు వెళ్ళండి",
 
   // Join Us Page (/join-us)
-  joinHeroBadge: "MST లీడర్‌షిప్ కనెక్ట్ – గెట్ టుగెదర్",
+  joinHeroBadge: "APTL లీడర్‌షిప్ కనెక్ట్ – గెట్ టుగెదర్",
   joinHeroTitle: "మరింత గొప్ప ప్రయాణంలో భాగం అవ్వండి.",
   joinHeroTagline: "ఒకే కుటుంబం. ఒకే దార్శనికత. ఒకే లీడర్‌షిప్ నెట్‌వర్క్.",
   joinHeroDesc:
-    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని తోటి MST కమ్యూనిటీ లీడర్స్‌తో కనెక్ట్ అవ్వండి. ఆలోచనలను పంచుకోండి, ప్రాంతీయ బంధాలను బలోపేతం చేయండి మరియు కలిసి ఎదగండి.",
+    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని తోటి APTL కమ్యూనిటీ లీడర్స్‌తో కనెక్ట్ అవ్వండి. ఆలోచనలను పంచుకోండి, ప్రాంతీయ బంధాలను బలోపేతం చేయండి మరియు కలిసి ఎదగండి.",
   joinHeroCta: "మీ ఆసక్తిని తెలియజేయండి",
   whyJoinEyebrow: "ఎందుకు చేరాలి",
   whyJoinHeading: "సహకారం మరియు సమిష్టి వృద్ధి కోసం",
   formHeading: "ఈ నెట్‌వర్క్‌ను కలిసి నిర్మిద్దాం.",
   formDesc:
-    "మీ గురించి, మీ MST కమ్యూనిటీ భాగస్వామ్యం మరియు మీ ప్రాంతీయ కనెక్షన్ గురించి మాకు తెలియజేయండి.",
+    "మీ గురించి, మీ APTL కమ్యూనిటీ భాగస్వామ్యం మరియు మీ ప్రాంతీయ కనెక్షన్ గురించి మాకు తెలియజేయండి.",
   stepOf: "స్టెప్",
   ofSteps: "లో 5",
   step1Title: "స్టెప్ 01 — వ్యక్తిగత ఇన్ఫర్మేషన్",
@@ -530,16 +530,16 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   lblMandal: "మండలం",
   phFilterMandals: "మండలాన్ని సెర్చ్ చేయండి...",
   phSelectMandal: "మండలాన్ని ఎంచుకోండి...",
-  lblRank: "ప్రస్తుత MST కమ్యూనిటీ స్థాయి / ర్యాంక్",
+  lblRank: "ప్రస్తుత APTL కమ్యూనిటీ స్థాయి / ర్యాంక్",
   phRank: "ఉదా. అవెంజర్స్ & ఆపై స్థాయి, యాక్టివ్ కంట్రిబ్యూటర్",
   lblAreas: "ఆసక్తి గల విభాగాలు",
-  lblMotivation: "MST-ATLC తో ఎందుకు కనెక్ట్ అవ్వాలనుకుంటున్నారు?",
+  lblMotivation: "APTL తో ఎందుకు కనెక్ట్ అవ్వాలనుకుంటున్నారు?",
   phMotivation: "మీ ఆలోచనలు, అనుభవం లేదా మీరు ఎలా సహకరించాలనుకుంటున్నారో రాయండి...",
   privacyDeclTitle: "ప్రైవసీ & డేటా వినియోగ ప్రకటన",
   privacyDeclBody:
-    "మీ వివరాలు కేవలం MST-ATLC లీడర్‌షిప్ నెట్‌వర్క్‌పై ఆసక్తిని పరిశీలించడానికి మరియు అప్‌డేట్స్ తెలియజేయడానికి మాత్రమే సేకరించబడతాయి. అధీకృత అడ్మినిస్ట్రేటర్స్ మాత్రమే ఈ వివరాలను చూడగలరు; ఇవి పబ్లిక్‌గా ప్రచురించబడవు.",
+    "మీ వివరాలు కేవలం APTL లీడర్‌షిప్ నెట్‌వర్క్‌పై ఆసక్తిని పరిశీలించడానికి మరియు అప్‌డేట్స్ తెలియజేయడానికి మాత్రమే సేకరించబడతాయి. అధీకృత అడ్మినిస్ట్రేటర్స్ మాత్రమే ఈ వివరాలను చూడగలరు; ఇవి పబ్లిక్‌గా ప్రచురించబడవు.",
   consentCheckboxText:
-    "నేను ప్రైవసీ & డేటా వినియోగ ప్రకటనను చదివాను మరియు అధీకృత MST-ATLC అడ్మినిస్ట్రేటర్స్ నా సబ్మిషన్‌ను సమీక్షించడానికి అంగీకరిస్తున్నాను.",
+    "నేను ప్రైవసీ & డేటా వినియోగ ప్రకటనను చదివాను మరియు అధీకృత APTL అడ్మినిస్ట్రేటర్స్ నా సబ్మిషన్‌ను సమీక్షించడానికి అంగీకరిస్తున్నాను.",
   btnEdit: "మార్చండి",
   btnPrevious: "వెనుకకు",
   btnNextStep: "తదుపరి స్టెప్",
@@ -559,8 +559,8 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   btnReturnHome: "హోమ్ పేజీకి తిరిగి వెళ్ళండి",
 
   // Admin Panel (/admin)
-  adminTitle: "MST-ATLC అడ్మిన్ ప్యానెల్",
-  adminLoginTitle: "MST-ATLC అడ్మిన్ లాగిన్",
+  adminTitle: "APTL అడ్మిన్ ప్యానెల్",
+  adminLoginTitle: "APTL అడ్మిన్ లాగిన్",
   adminLoginSub: "అధీకృత అడ్మినిస్ట్రేటర్స్ కోసం మాత్రమే",
   adminEmailLabel: "అడ్మినిస్ట్రేటర్ ఈమెయిల్",
   adminPasswordLabel: "పాస్‌వర్డ్",
@@ -581,7 +581,7 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   adminViewSite: "పబ్లిక్ వెబ్‌సైట్ చూడండి",
   adminSignOut: "లాగౌట్",
   adminDashHeading: "డ్యాష్‌బోర్డ్ ఓవర్‌వ్యూ",
-  adminDashSub: "MST-ATLC డేటాబేస్ నుండి లైవ్ స్టేటస్.",
+  adminDashSub: "APTL డేటాబేస్ నుండి లైవ్ స్టేటస్.",
   adminTotalSubs: "మొత్తం సబ్మిషన్స్",
   adminPendingFollowups: "పెండింగ్ ఫాలో-అప్స్",
   adminWebsiteSections: "వెబ్‌సైట్ సెక్షన్స్",

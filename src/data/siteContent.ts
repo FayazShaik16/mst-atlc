@@ -47,14 +47,14 @@ export interface JourneyStage {
 }
 
 export const SITE_META = {
-  initiativeFull: "MST AP & Telangana Leadership Council",
-  abbreviation: "MST-ATLC",
-  programmeIdentity: "MST Leadership Connect – Get Together",
-  firstEventIdentity: "MST AP & Telangana Founding Leadership Retreat – 2026",
+  initiativeFull: "APTL — AP & Telangana Leadership Council",
+  abbreviation: "APTL",
+  programmeIdentity: "APTL Leadership Connect – Get Together",
+  firstEventIdentity: "APTL Founding Leadership Retreat – 2026",
   tagline: "ONE FAMILY. ONE VISION. ONE LEADERSHIP NETWORK.",
   informalStatusBadge: "Informal, Community-Led Leadership Initiative",
   informalStatusStatement:
-    "MST-ATLC begins as an informal, community-led leadership forum across Andhra Pradesh and Telangana — not an already constituted official MST Management body.",
+    "APTL begins as an informal, community-led leadership forum across Andhra Pradesh and Telangana — not an already constituted official APTL Management body.",
   conceptualDisclaimer:
     "Conceptual structure for discussion. Roles, responsibilities, appointments and authority are subject to consultation and approval.",
 } as const;
@@ -110,7 +110,7 @@ export const VISION_PILLARS: VisionPillar[] = [
     title: "Connect Leaders",
     summary: "Build real human trust across districts and states.",
     detail:
-      "Bring active MST Blockchain community leaders from Andhra Pradesh and Telangana onto a shared, welcoming platform.",
+      "Bring active APTL community leaders from Andhra Pradesh and Telangana onto a shared, welcoming platform.",
   },
   {
     number: "02",
@@ -158,7 +158,7 @@ export const REGION_CITIES: CityNode[] = [
     state: "Andhra Pradesh",
     x: 325,
     y: 158,
-    note: "Confirmed venue for the MST AP & Telangana Founding Leadership Retreat – 2026.",
+    note: "Confirmed venue for the APTL Founding Leadership Retreat – 2026.",
   },
   {
     id: "rajahmundry",
@@ -292,8 +292,8 @@ export const LEADERSHIP_NETWORK_GROUPS: NetworkGroup[] = [
 ];
 
 export const RETREAT_CONFIRMED: RetreatFact[] = [
-  { label: "Event Identity", value: "MST AP & Telangana Founding Leadership Retreat – 2026" },
-  { label: "Programme", value: "MST Leadership Connect – Get Together" },
+  { label: "Event Identity", value: "APTL Founding Leadership Retreat – 2026" },
+  { label: "Programme", value: "APTL Leadership Connect – Get Together" },
   { label: "Confirmed Venue", value: "Visakhapatnam (Vizag), Andhra Pradesh" },
   { label: "Format & Duration", value: "Two-night, two-day retreat (travel/check-in may span 3 calendar days)" },
   { label: "Initial Cohort", value: "Approximately 20–30 active leaders" },
@@ -368,7 +368,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     stage: "Stage 04",
     title: "Collective Growth",
     description:
-      "Evolve thoughtfully through member consensus and any required MST Management guidance into a resilient leadership network.",
+      "Evolve thoughtfully through member consensus and any required APTL Management guidance into a resilient leadership network.",
   },
 ];
 
@@ -378,6 +378,6 @@ export const PRIVACY_SUMMARY = {
     "Data Minimisation: Only necessary details will be collected when an expression-of-interest route is enabled by the initiative owner.",
     "Access Control: Submitted information is restricted to named authorised administrators and is never published in a public directory.",
     "No Guarantee: Expressing interest does not guarantee selection, membership, appointment, or event admission.",
-    "Governance Boundary: Any future formal structure or official MST organisational designation requires member consensus and MST Management approval.",
+    "Governance Boundary: Any future formal structure or official APTL organisational designation requires member consensus and APTL Management approval.",
   ],
 } as const;

@@ -151,7 +151,7 @@ function seedInitialData(db: DatabaseSync, now: string) {
           headlineLead: "One Family. One Vision.",
           headlineAccent: "One Leadership Network.",
           description:
-            "Connecting active MST Blockchain community leaders across Andhra Pradesh and Telangana to build trust, exchange knowledge, and grow together.",
+            "Connecting active APTL community leaders across Andhra Pradesh and Telangana to build trust, exchange knowledge, and grow together.",
         },
       },
       {
@@ -161,15 +161,15 @@ function seedInitialData(db: DatabaseSync, now: string) {
           eyebrow: "Our Vision",
           heading: "A vision beyond a get-together",
           description:
-            "MST-ATLC is built to nurture long-term relationships, practical knowledge exchange, and shared leadership growth across Andhra Pradesh and Telangana.",
+            "APTL is built to nurture long-term relationships, practical knowledge exchange, and shared leadership growth across Andhra Pradesh and Telangana.",
           pillars: VISION_PILLARS,
         },
       },
       {
         id: "about",
-        title: "About MST-ATLC",
+        title: "About APTL",
         data: {
-          eyebrow: "About MST-ATLC",
+          eyebrow: "About APTL",
           heading: "Community before hierarchy",
           quote: SITE_META.informalStatusStatement,
           note: "Participation is guided by contribution, active engagement, collaboration, conduct, reliability, and commitment — rank alone is never the sole criterion.",

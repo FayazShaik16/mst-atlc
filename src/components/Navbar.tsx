@@ -111,18 +111,14 @@ export function Navbar() {
             className="flex items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5FF63]"
           >
             <span
-              className={`flex h-9 w-9 items-center justify-center rounded-full border p-1.5 shadow-sm transition-colors ${
+              aria-hidden="true"
+              className={`flex h-9 w-9 items-center justify-center rounded-full border text-[10px] font-bold tracking-tight transition-colors ${
                 scrolled
-                  ? "border-[#111111]/10 bg-white"
-                  : "border-white/60 bg-white/95"
+                  ? "border-[#087FC1]/30 bg-[#087FC1] text-[#FFFFFF]"
+                  : "border-white/50 bg-white/20 text-[#FFFFFF]"
               }`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/mst-logo.png"
-                alt="MST Blockchain"
-                className="h-full w-full object-contain"
-              />
+              APTL
             </span>
             <span className="flex flex-col leading-none">
               <span className="text-sm font-semibold tracking-tight">

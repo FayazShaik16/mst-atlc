@@ -224,7 +224,7 @@ export async function POST(request: Request) {
           ok: true,
           referenceId,
           message:
-            "Your expression of interest has been successfully received. The MST-ATLC initiative team can review your submission and reach out through the contact details you provided.",
+            "Your expression of interest has been successfully received. The APTL initiative team can review your submission and reach out through the contact details you provided.",
         },
         { status: 201 }
       );
@@ -278,7 +278,7 @@ export async function POST(request: Request) {
         ok: true,
         referenceId,
         message:
-          "Your expression of interest has been successfully received. The MST-ATLC initiative team can review your submission and reach out through the contact details you provided.",
+          "Your expression of interest has been successfully received. The APTL initiative team can review your submission and reach out through the contact details you provided.",
       },
       { status: 201 }
     );
