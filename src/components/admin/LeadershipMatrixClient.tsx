@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Trash2, UserPlus, X } from "lucide-react";
 import { getLeadershipStats, type GeoDistrictRecord } from "@/lib/geoStats";
 import { useLang } from "@/lib/i18n";
 
@@ -11,6 +12,11 @@ export function LeadershipMatrixClient() {
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [districtLeaderInput, setDistrictLeaderInput] = useState("");
+  const [newLeaderName, setNewLeaderName] = useState("");
+  const [newLeaderMandal, setNewLeaderMandal] = useState("");
+  const [savingLeaders, setSavingLeaders] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -35,15 +41,33 @@ export function LeadershipMatrixClient() {
     });
   }, [districts, stateFilter, query]);
 
+  const editingDistrict = useMemo(
+    () => districts.find((d) => d.id === editingId) || null,
+    [districts, editingId]
+  );
+
+  function openLeadersModal(d: GeoDistrictRecord) {
+    setEditingId(d.id);
+    setDistrictLeaderInput(d.approvedLeaderName || "");
+    setNewLeaderName("");
+    setNewLeaderMandal(d.mandals[0] || "");
+    setError("");
+    setMessage("");
+  }
+
   async function updateDistrict(
     d: GeoDistrictRecord,
     patch: Partial<
       Pick<
         GeoDistrictRecord,
-        "leaderIdentified" | "mandalLeadersIdentified" | "approvalStatus"
+        | "leaderIdentified"
+        | "mandalLeadersIdentified"
+        | "approvalStatus"
+        | "approvedLeaderName"
+        | "approvedLeaders"
       >
     >
-  ) {
+  ): Promise<boolean> {
     setError("");
     setMessage("");
     const next: GeoDistrictRecord = { ...d, ...patch };
@@ -59,17 +83,79 @@ export function LeadershipMatrixClient() {
         id: next.id,
         leaderIdentified: next.leaderIdentified,
         mandalLeadersIdentified: next.mandalLeadersIdentified,
+        approvedLeaderName: next.approvedLeaderName,
+        approvedLeaders: next.approvedLeaders,
         approvalStatus: next.approvalStatus,
       }),
     });
     const data = (await res.json()) as { error?: string };
     if (!res.ok) {
       setError(data.error || "Update failed.");
-      return;
+      return false;
     }
 
     setDistricts((prev) => prev.map((item) => (item.id === next.id ? next : item)));
     setMessage(`Saved ${next.name} (${next.approvalStatus}).`);
+    return true;
+  }
+
+  async function saveDistrictLeader(clear = false) {
+    if (!editingDistrict) return;
+    setSavingLeaders(true);
+    const trimmed = clear ? "" : districtLeaderInput.trim();
+    const ok = await updateDistrict(editingDistrict, {
+      approvedLeaderName: trimmed,
+      leaderIdentified: trimmed.length > 0,
+    });
+    if (ok && clear) setDistrictLeaderInput("");
+    setSavingLeaders(false);
+  }
+
+  async function addPlaceLeader(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingDistrict) return;
+    const cleanName = newLeaderName.trim();
+    if (!cleanName) return;
+    setSavingLeaders(true);
+    const existing = editingDistrict.approvedLeaders || [];
+    const mandalVal = newLeaderMandal.trim();
+    const alreadyExists = existing.some(
+      (item) =>
+        item.name.trim().toLowerCase() === cleanName.toLowerCase() &&
+        item.mandal.trim().toLowerCase() === mandalVal.toLowerCase()
+    );
+    const nextList = alreadyExists
+      ? existing
+      : [...existing, { name: cleanName, mandal: mandalVal }];
+    const nextMandalCount = Math.min(
+      editingDistrict.mandals.length,
+      Math.max(editingDistrict.mandalLeadersIdentified, nextList.length)
+    );
+    const ok = await updateDistrict(editingDistrict, {
+      approvedLeaders: nextList,
+      mandalLeadersIdentified: nextMandalCount,
+    });
+    if (ok) setNewLeaderName("");
+    setSavingLeaders(false);
+  }
+
+  async function removePlaceLeader(idx: number) {
+    if (!editingDistrict) return;
+    setSavingLeaders(true);
+    const existing = editingDistrict.approvedLeaders || [];
+    const nextList = existing.filter((_, i) => i !== idx);
+    const nextMandalCount = Math.max(
+      0,
+      Math.min(
+        editingDistrict.mandalLeadersIdentified,
+        nextList.length
+      )
+    );
+    await updateDistrict(editingDistrict, {
+      approvedLeaders: nextList,
+      mandalLeadersIdentified: nextMandalCount,
+    });
+    setSavingLeaders(false);
   }
 
   return (
@@ -184,10 +270,25 @@ export function LeadershipMatrixClient() {
               </div>
 
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#111111]/8">
-                <span className="text-xs text-[#595959]">
-                  Mandals: {d.mandalLeadersIdentified}/{req} (Pend {pend})
-                </span>
+                <div className="text-xs text-[#595959] min-w-0">
+                  <p>
+                    Mandals: {d.mandalLeadersIdentified}/{req} (Pend {pend})
+                  </p>
+                  {d.approvedLeaderName && (
+                    <p className="text-[#087A61] font-medium truncate">
+                      Leader: {d.approvedLeaderName}
+                    </p>
+                  )}
+                </div>
                 <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => openLeadersModal(d)}
+                    className="min-h-[44px] rounded-xl bg-[#F1F3F5] px-3 text-xs font-medium text-[#111111] inline-flex items-center gap-1"
+                  >
+                    <UserPlus className="h-3.5 w-3.5" />
+                    Leaders ({(d.approvedLeaders || []).length})
+                  </button>
                   <button
                     type="button"
                     onClick={() =>
@@ -226,6 +327,7 @@ export function LeadershipMatrixClient() {
               <th className="py-3 px-4 text-center">District Leader</th>
               <th className="py-3 px-4 text-center">Mandal Identified</th>
               <th className="py-3 px-4 text-center">Pending</th>
+              <th className="py-3 px-4 text-center">Place Leaders</th>
               <th className="py-3 px-4 text-center">Visibility Status</th>
             </tr>
           </thead>
@@ -294,6 +396,18 @@ export function LeadershipMatrixClient() {
                   <td className="py-3 px-4 text-center">
                     <button
                       type="button"
+                      onClick={() => openLeadersModal(d)}
+                      className="min-h-[34px] rounded-full bg-[#F1F3F5] hover:bg-[#e5e8eb] px-3 text-xs font-medium text-[#111111] inline-flex items-center gap-1.5"
+                    >
+                      <UserPlus className="h-3.5 w-3.5 text-[#087FC1]" />
+                      {d.approvedLeaderName
+                        ? `${d.approvedLeaderName}${(d.approvedLeaders || []).length > 0 ? ` (+${(d.approvedLeaders || []).length})` : ""}`
+                        : `Manage (${(d.approvedLeaders || []).length})`}
+                    </button>
+                  </td>
+                  <td className="py-3 px-4 text-center">
+                    <button
+                      type="button"
                       onClick={() =>
                         updateDistrict(d, {
                           approvalStatus:
@@ -315,6 +429,150 @@ export function LeadershipMatrixClient() {
           </tbody>
         </table>
       </div>
+
+      {/* Manage Place Leaders Modal */}
+      {editingDistrict && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#111111]/45 p-0 sm:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Manage leaders for ${editingDistrict.name}`}
+        >
+          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#FFFFFF] p-5 sm:p-6 shadow-2xl space-y-5">
+            <div className="flex items-start justify-between gap-3 border-b border-[#111111]/8 pb-3">
+              <div>
+                <p className="text-xs font-medium text-[#087FC1]">
+                  {editingDistrict.state} • {editingDistrict.zone}
+                </p>
+                <h2 className="text-lg font-semibold text-[#111111]">
+                  Manage Leaders — {editingDistrict.name}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingId(null)}
+                aria-label="Close modal"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F1F3F5] text-[#111111]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* District Leader Assignment */}
+            <div className="rounded-2xl border border-[#111111]/8 bg-[#F8FAFC] p-4 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#595959]">
+                District Leader (Shown on Map Hover)
+              </p>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  value={districtLeaderInput}
+                  onChange={(e) => setDistrictLeaderInput(e.target.value)}
+                  placeholder="Enter District Leader full name..."
+                  className="flex-1 min-h-[44px] rounded-xl border border-[#111111]/12 bg-white px-3.5 text-sm"
+                />
+                <button
+                  type="button"
+                  disabled={savingLeaders}
+                  onClick={() => saveDistrictLeader(false)}
+                  className="min-h-[44px] rounded-full bg-[#087FC1] px-4 text-xs font-semibold text-white hover:bg-[#06699F] disabled:opacity-60"
+                >
+                  Save Leader
+                </button>
+                {editingDistrict.approvedLeaderName && (
+                  <button
+                    type="button"
+                    disabled={savingLeaders}
+                    onClick={() => saveDistrictLeader(true)}
+                    className="min-h-[44px] rounded-full bg-red-50 border border-red-200 px-3.5 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-60"
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Add Mandal / Place Leader */}
+            <form
+              onSubmit={addPlaceLeader}
+              className="rounded-2xl border border-[#111111]/8 bg-[#F8FAFC] p-4 space-y-3"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#595959]">
+                Add Mandal / Place Leader
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input
+                  type="text"
+                  required
+                  value={newLeaderName}
+                  onChange={(e) => setNewLeaderName(e.target.value)}
+                  placeholder="Leader full name"
+                  className="min-h-[44px] rounded-xl border border-[#111111]/12 bg-white px-3.5 text-sm"
+                />
+                <select
+                  value={newLeaderMandal}
+                  onChange={(e) => setNewLeaderMandal(e.target.value)}
+                  className="min-h-[44px] rounded-xl border border-[#111111]/12 bg-white px-3 text-sm"
+                >
+                  {editingDistrict.mandals.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                  <option value="">General / District-wide</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                disabled={savingLeaders || !newLeaderName.trim()}
+                className="w-full min-h-[44px] rounded-full bg-[#D5FF63] px-5 text-sm font-semibold text-[#111111] inline-flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                <UserPlus className="h-4 w-4" />
+                Add Leader to {editingDistrict.name}
+              </button>
+            </form>
+
+            {/* Existing Place Leaders List */}
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#595959]">
+                Assigned Place Leaders ({(editingDistrict.approvedLeaders || []).length})
+              </p>
+              {(editingDistrict.approvedLeaders || []).length === 0 ? (
+                <p className="rounded-xl bg-[#F8FAFC] p-3.5 text-xs text-[#595959]">
+                  No place leaders added for this district yet.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {(editingDistrict.approvedLeaders || []).map((leader, idx) => (
+                    <div
+                      key={`${leader.name}-${leader.mandal}-${idx}`}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[#111111]/8 bg-white px-3.5 py-2.5"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-[#111111] truncate">
+                          {leader.name}
+                        </p>
+                        <p className="text-xs text-[#595959] truncate">
+                          {leader.mandal || "District-wide"}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={savingLeaders}
+                        onClick={() => removePlaceLeader(idx)}
+                        aria-label={`Delete ${leader.name}`}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-700 hover:bg-red-100 disabled:opacity-60"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

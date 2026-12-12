@@ -5,6 +5,30 @@ import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
 import { getLeadershipStats, type GeoDistrictRecord } from "@/lib/geoStats";
 import geoManifest from "@/data/geo/geo-manifest.json";
 
+function parseApprovedLeaders(raw: unknown): Array<{ name: string; mandal: string }> {
+  let arr: unknown[] = [];
+  if (Array.isArray(raw)) {
+    arr = raw;
+  } else if (typeof raw === "string") {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) arr = parsed;
+    } catch {
+      arr = [];
+    }
+  }
+  return arr
+    .filter(
+      (item): item is { name: string; mandal?: string } =>
+        Boolean(item) && typeof item === "object" && typeof (item as { name?: unknown }).name === "string"
+    )
+    .map((item) => ({
+      name: String(item.name).trim(),
+      mandal: String(item.mandal ?? "").trim(),
+    }))
+    .filter((item) => item.name.length > 0);
+}
+
 function mapRow(r: Record<string, unknown>): GeoDistrictRecord {
   return {
     id: String(r.id),
@@ -19,6 +43,8 @@ function mapRow(r: Record<string, unknown>): GeoDistrictRecord {
       : (JSON.parse(String(r.mandals_json)) as string[]),
     leaderIdentified: Boolean(r.leader_identified),
     mandalLeadersIdentified: Number(r.mandal_leaders_identified),
+    approvedLeaderName: String(r.approved_leader_name ?? ""),
+    approvedLeaders: parseApprovedLeaders(r.approved_leaders_json),
     approvalStatus: r.approval_status as "draft" | "approved",
     isVisible: Boolean(r.is_visible),
   };
@@ -53,6 +79,8 @@ export async function PATCH(request: Request) {
     id?: string;
     leaderIdentified?: boolean;
     mandalLeadersIdentified?: number;
+    approvedLeaderName?: string;
+    approvedLeaders?: Array<{ name: string; mandal: string }>;
     mandals?: string[];
     approvalStatus?: "draft" | "approved";
     isVisible?: boolean;
@@ -103,19 +131,38 @@ export async function PATCH(request: Request) {
 
     const nextVisible =
       typeof body.isVisible === "boolean" ? body.isVisible : existing.isVisible;
+    const nextApprovedLeaderName =
+      typeof body.approvedLeaderName === "string"
+        ? body.approvedLeaderName.trim()
+        : existing.approvedLeaderName || "";
+    const nextApprovedLeaders = Array.isArray(body.approvedLeaders)
+      ? parseApprovedLeaders(body.approvedLeaders)
+      : existing.approvedLeaders || [];
 
-    await sb
+    const { error: updateErr } = await sb
       .from("geo_districts")
       .update({
         mandals_json: nextMandals,
         leader_identified: nextLeader,
         mandal_leaders_identified: clampedMandalCount,
+        approved_leader_name: nextApprovedLeaderName,
+        approved_leaders_json: nextApprovedLeaders,
         approval_status: nextApproval,
         is_visible: nextVisible,
         updated_at: new Date().toISOString(),
         updated_by: auth.admin.email,
       })
       .eq("id", body.id);
+
+    if (updateErr) {
+      return NextResponse.json({ error: updateErr.message }, { status: 500 });
+    }
+
+    await logAudit(
+      auth.admin.email,
+      "LEADERSHIP_MATRIX_UPDATE",
+      `${body.id}: leader=${nextLeader} (${nextApprovedLeaderName || "none"}), mandalID=${clampedMandalCount}, leaders=${nextApprovedLeaders.length}, status=${nextApproval}`
+    );
 
     return NextResponse.json({ ok: true });
   }
@@ -155,16 +202,26 @@ export async function PATCH(request: Request) {
 
   const nextVisible =
     typeof body.isVisible === "boolean" ? (body.isVisible ? 1 : 0) : existing.isVisible ? 1 : 0;
+  const nextApprovedLeaderName =
+    typeof body.approvedLeaderName === "string"
+      ? body.approvedLeaderName.trim()
+      : existing.approvedLeaderName || "";
+  const nextApprovedLeaders = Array.isArray(body.approvedLeaders)
+    ? parseApprovedLeaders(body.approvedLeaders)
+    : existing.approvedLeaders || [];
 
   db.prepare(
     `UPDATE geo_districts
      SET mandals_json = ?, leader_identified = ?, mandal_leaders_identified = ?,
+         approved_leader_name = ?, approved_leaders_json = ?,
          approval_status = ?, is_visible = ?, updated_at = ?, updated_by = ?
      WHERE id = ?`
   ).run(
     JSON.stringify(nextMandals),
     nextLeader ? 1 : 0,
     clampedMandalCount,
+    nextApprovedLeaderName,
+    JSON.stringify(nextApprovedLeaders),
     nextApproval,
     nextVisible,
     new Date().toISOString(),
@@ -172,10 +229,10 @@ export async function PATCH(request: Request) {
     body.id
   );
 
-  logAudit(
+  await logAudit(
     auth.admin.email,
     "LEADERSHIP_MATRIX_UPDATE",
-    `${body.id}: leader=${nextLeader}, mandalID=${clampedMandalCount}, status=${nextApproval}`
+    `${body.id}: leader=${nextLeader} (${nextApprovedLeaderName || "none"}), mandalID=${clampedMandalCount}, leaders=${nextApprovedLeaders.length}, status=${nextApproval}`
   );
 
   return NextResponse.json({ ok: true });
