@@ -6,7 +6,7 @@ Official web platform for the **MST AP & Telangana Leadership Council (MST-ATLC)
 
 - **Public Bilingual Website (`EN | తెలుగు`)**: Mobile-first landing page (`/`), interactive geographical maps (`/maps`), searchable statewide district & mandal directory (`/directory`), and dedicated Expression of Interest portal (`/join-us`).
 - **Interactive GeoJSON Maps & Dynamic Leader Sync**: D3-geo vector maps for all 61 districts across Andhra Pradesh (28) and Telangana (33), dynamically displaying approved district and mandal leaders on hover and in detail sheets.
-- **Admin Dashboard (`/admin`)**: Role-based authenticated panel for managing content, retreat details, leadership matrix (add/delete district & place leaders), expression-of-interest submissions (including one-click **Accept & Sync to Website Map**), media, and administrators.
+- **Admin Dashboard (`/admin`)**: Role-based authenticated panel for managing content, retreat details, leadership matrix (add/delete district & place leaders), expression-of-interest submissions (including one-click **Accept & Sync to Website Map**), media, and administrators. See [ADMIN_README.md](./ADMIN_README.md) for the complete admin guide.
 
 ## Project Structure
 
