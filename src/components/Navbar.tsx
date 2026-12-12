@@ -84,20 +84,23 @@ export function Navbar() {
               : "nav-hero-transparent text-[#FFFFFF]"
           }`}
         >
-          {/* Owner Logo Slot: Replace emblem with official white MST Blockchain SVG/PNG once supplied */}
           <a
             href="#home"
             className="flex items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5FF63]"
           >
             <span
-              aria-hidden="true"
-              className={`flex h-9 w-9 items-center justify-center rounded-full border text-xs font-semibold tracking-tight transition-colors ${
+              className={`flex h-9 w-9 items-center justify-center rounded-full border p-1.5 shadow-sm transition-colors ${
                 scrolled
-                  ? "border-[#087FC1]/30 bg-[#087FC1] text-[#FFFFFF]"
-                  : "border-white/50 bg-white/20 text-[#FFFFFF]"
+                  ? "border-[#111111]/10 bg-white"
+                  : "border-white/60 bg-white/95"
               }`}
             >
-              MST
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/mst-logo.png"
+                alt="MST Blockchain"
+                className="h-full w-full object-contain"
+              />
             </span>
             <span className="flex flex-col leading-none">
               <span className="text-sm font-semibold tracking-tight">
