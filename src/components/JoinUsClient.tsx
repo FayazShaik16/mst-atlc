@@ -300,7 +300,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
 
         {mobileMenuOpen && (
           <div className="border-t border-[#F1F3F5] bg-[#FFFFFF] px-4 py-4 space-y-2 lg:hidden">
-            <Link href="/" className="block py-2 text-sm font-medium text-[#111111]">{t("navHome")}</Link>
+            <Link href="/" scroll={true} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-[#111111]">{t("navHome")}</Link>
             <Link href="/maps" className="block py-2 text-sm text-[#595959]">{t("navMaps")}</Link>
             <Link href="/directory" className="block py-2 text-sm text-[#595959]">{t("navDirectory")}</Link>
             <Link href="/#about" className="block py-2 text-sm text-[#595959]">{t("navAbout")}</Link>

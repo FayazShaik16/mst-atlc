@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, Noto_Sans_Telugu } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n";
+import { ScrollManager } from "@/components/ScrollManager";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -69,7 +70,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakarta.variable} ${inter.variable} ${notoTelugu.variable} antialiased`}
     >
       <body className="min-h-screen bg-[#FFFFFF] text-[#111111] selection:bg-[#D5FF63] selection:text-[#111111]">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <ScrollManager />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );
