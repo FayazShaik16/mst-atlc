@@ -1,0 +1,7 @@
+{
+  "version": "2026.12-CCLA-Voronoi",
+  "source": "CCLA Revenue Gazette District Reference (28 AP + 33 Telangana) with Geographic HQ Voronoi Tessellation",
+  "verificationDate": "2026-12-12",
+  "license": "Open Community Reference — Replaceable with Official Survey of India / State GIS Shapefile",
+  "notes": "Boundary geometry is stored separately from editable district/mandal/leadership records."
+}

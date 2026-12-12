@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { Mail, ShieldAlert } from "lucide-react";
+import { NAV_ITEMS, PRIVACY_SUMMARY, SITE_META } from "@/data/siteContent";
+import { useLang } from "@/lib/i18n";
+
+interface ContactFooterProps {
+  verifiedEmail?: string;
+  verifiedPhone?: string;
+}
+
+export function ContactFooterSection({
+  verifiedEmail = "",
+  verifiedPhone = "",
+}: ContactFooterProps) {
+  const { t } = useLang();
+  const hasVerified = Boolean(verifiedEmail || verifiedPhone);
+
+  const navLabelMap: Record<string, string> = {
+    vision: t("navVision"),
+    region: t("navRegions"),
+    about: t("navAbout"),
+    network: t("navNetwork"),
+    retreat: t("navRetreat"),
+    activities: t("navActivities"),
+    journey: t("navJourney"),
+    contact: t("navContact"),
+  };
+
+  return (
+    <>
+      <section id="contact" className="bg-[#FFFFFF] py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="rounded-[28px] aeline-blue-card p-6 sm:p-10 text-[#FFFFFF] flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-xl">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#D5FF63]">
+                {t("contactEyebrow")}
+              </p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-normal tracking-tight text-white">
+                {t("contactHeading")}
+              </h2>
+              <p className="mt-2 text-sm sm:text-base leading-relaxed text-white/90">
+                {t("contactDesc")}
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#FFFFFF] p-5 text-[#111111] sm:min-w-[290px]">
+              <div className="flex items-center gap-2.5 text-sm font-medium text-[#111111]">
+                <Mail className="h-4 w-4 text-[#0569A0]" aria-hidden="true" />
+                <span>
+                  {hasVerified ? t("contactVerifiedTitle") : t("contactPendingTitle")}
+                </span>
+              </div>
+              {hasVerified ? (
+                <div className="mt-2 space-y-1 text-xs text-[#111111]">
+                  {verifiedEmail && <p>Email: {verifiedEmail}</p>}
+                  {verifiedPhone && <p>Phone / WhatsApp: {verifiedPhone}</p>}
+                </div>
+              ) : (
+                <p className="mt-1.5 text-xs leading-relaxed text-[#595959]">
+                  {t("contactPendingBody")}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="privacy" className="bg-[#F1F3F5] pt-14 pb-10 safe-bottom text-[#111111]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 pb-10 border-b border-[#111111]/10">
+            <div className="md:col-span-5">
+              <p className="text-sm font-semibold tracking-tight text-[#111111]">
+                {t("heroInitiativeFull")}
+              </p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-wider text-[#0569A0]">
+                {t("joinHeroTagline")}
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-[#595959]">
+                {t("aboutQuote")}
+              </p>
+              <div className="mt-4">
+                <Link
+                  href="/join-us"
+                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#D5FF63] px-4 text-xs font-medium text-[#111111] hover:bg-[#e1ff85]"
+                >
+                  {t("joinHeroCta")} →
+                </Link>
+              </div>
+            </div>
+
+            <div className="md:col-span-3">
+              <h3 className="text-xs font-medium uppercase tracking-wider text-[#111111]">
+                {t("footerExplore")}
+              </h3>
+              <ul className="mt-3 grid grid-cols-2 gap-2 text-sm text-[#595959]">
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className="inline-block py-1 hover:text-[#111111] transition-colors"
+                    >
+                      {navLabelMap[item.id] || item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="md:col-span-4">
+              <h3 className="text-xs font-medium uppercase tracking-wider text-[#111111]">
+                {t("footerPrivacyTitle")}
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#595959]">
+                {PRIVACY_SUMMARY.points.map((point) => (
+                  <li key={point}>• {point}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#595959]">
+            <p className="flex items-center gap-2">
+              <ShieldAlert className="h-4 w-4 shrink-0 text-[#0569A0]" aria-hidden="true" />
+              <span>{t("networkDisclaimerText")}</span>
+            </p>
+            <p className="shrink-0 font-medium text-[#111111]">
+              {SITE_META.abbreviation} • {SITE_META.programmeIdentity}
+            </p>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}

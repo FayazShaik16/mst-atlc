@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MST-ATLC Website (Phase 2 Implementation)
+
+Mobile-first, single-page Next.js (App Router) + TypeScript + Tailwind CSS website for the **MST AP & Telangana Leadership Council (MST-ATLC)** — *One Family. One Vision. One Leadership Network.*
+
+## Tech Stack
+- **Framework:** Next.js 16 (App Router, `src/` directory)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 + CSS design tokens in `src/app/globals.css`
+- **Motion:** Framer Motion (`src/components/Reveal.tsx`, respects `prefers-reduced-motion`)
+- **Icons:** `lucide-react`
+- **Fonts:** `Plus Jakarta Sans` & `Inter` via `next/font/google`
+
+## Project Structure
+- `src/data/siteContent.ts` — Single source of truth for all initiative copy, confirmed vs. pending retreat facts, AP & Telangana cities, conceptual leadership model, and disclaimers.
+- `src/components/` — Modular, reusable section components (`Navbar`, `HeroSection`, `TrustStrip`, `VisionSection`, `RegionalMapSection`, `AboutSection`, `LeadershipNetworkSection`, `RetreatSection`, `ActivitiesSection`, `JourneySection`, `JoinSection`, `ContactFooterSection`).
+- `src/app/layout.tsx` & `src/app/globals.css` — Root metadata, viewport safe-area config, and design tokens.
 
 ## Getting Started
-
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open [http://localhost:3000](http://localhost:3000) to view the site.
+
+## Production Build & Lint
+```bash
+npm run lint
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
+See `.env.example`. No client-side secrets are used. Form submission endpoints remain disabled until owner approval of recipient, consent wording, and retention policy.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Outstanding Owner-Supplied Inputs (Pending Phase 3 / Launch)
+1. Official **MST Blockchain logo** (SVG/PNG) to replace the `MST` slot in `src/components/Navbar.tsx`.
+2. **Verified contact details** (email, phone/WhatsApp, social links) for `src/components/ContactFooterSection.tsx`.
+3. **EOI form activation approval** (recipient, consent wording, spam protection, retention policy).
+4. **Confirmed Retreat logistics** (exact dates, Visakhapatnam property name, cost, deadline) in `src/data/siteContent.ts`.

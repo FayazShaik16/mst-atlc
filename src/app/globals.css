@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --azure-primary: #087fc1;
+  --sky-vibrant: #079fe0;
+  --cyan-bright: #19bceb;
+  --sky-light: #65d5f5;
+  --pure-white: #ffffff;
+  --off-white: #f8fafc;
+  --light-grey: #f1f3f5;
+  --charcoal: #171717;
+  --muted-grey: #858585;
+  --lime-bright: #d5ff63;
+  --dark-text: #111111;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-azure-primary: var(--azure-primary);
+  --color-sky-vibrant: var(--sky-vibrant);
+  --color-cyan-bright: var(--cyan-bright);
+  --color-sky-light: var(--sky-light);
+  --color-pure-white: var(--pure-white);
+  --color-off-white: var(--off-white);
+  --color-light-grey: var(--light-grey);
+  --color-charcoal: var(--charcoal);
+  --color-muted-grey: var(--muted-grey);
+  --color-lime-bright: var(--lime-bright);
+  --color-dark-text: var(--dark-text);
+  --font-sans: var(--font-jakarta), var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--pure-white);
+  color: var(--dark-text);
+  font-family: var(--font-jakarta), var(--font-inter), var(--font-telugu), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Telugu typography & line-height adjustments (LTR preserved, zero letter-spacing clipping) */
+html[lang="te"] body {
+  font-family: var(--font-telugu), var(--font-jakarta), var(--font-inter), sans-serif;
+  line-height: 1.75;
+}
+
+html[lang="te"] h1,
+html[lang="te"] h2,
+html[lang="te"] h3,
+html[lang="te"] h4,
+html[lang="te"] p,
+html[lang="te"] span,
+html[lang="te"] button,
+html[lang="te"] a {
+  letter-spacing: 0 !important;
+}
+
+/* Vibrant Aeline-inspired sky-blue atmospheric gradient */
+.aeline-hero-sky {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, #087fc1 0%, transparent 70%),
+    radial-gradient(ellipse 75% 55% at 85% 40%, #65d5f5 0%, transparent 65%),
+    radial-gradient(ellipse 80% 55% at 15% 45%, #19bceb 0%, transparent 65%),
+    linear-gradient(180deg, #087fc1 0%, #079fe0 45%, #19bceb 78%, #65d5f5 100%);
+}
+
+/* Blue atmospheric card gradient */
+.aeline-blue-card {
+  background: linear-gradient(145deg, #087fc1 0%, #079fe0 55%, #19bceb 100%);
+}
+
+/* Soft cloud & glass animations (GPU-composited) */
+@keyframes cloudFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(16px, -8px, 0);
+  }
+}
+
+@keyframes panelFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-cloud-float {
+  animation: cloudFloatSlow 16s ease-in-out infinite;
+}
+
+.animate-panel-float {
+  animation: panelFloat 6.5s ease-in-out infinite;
+}
+
+/* Translucent hero glassmorphism panels */
+.hero-glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 20px 40px -15px rgba(8, 127, 193, 0.35);
+}
+
+@supports (backdrop-filter: blur(18px)) {
+  .hero-glass-card {
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
+
+/* Minimal translucent navbar */
+.nav-translucent {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  box-shadow: 0 8px 30px -10px rgba(17, 17, 17, 0.12);
+}
+
+@supports (backdrop-filter: blur(16px)) {
+  .nav-translucent {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+.nav-hero-transparent {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+@supports (backdrop-filter: blur(14px)) {
+  .nav-hero-transparent {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+/* Safe area helpers for iOS notches & home indicators */
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cloud-float,
+  .animate-panel-float {
+    animation: none !important;
+  }
 }
