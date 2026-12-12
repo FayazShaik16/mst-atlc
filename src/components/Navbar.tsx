@@ -24,6 +24,20 @@ export function Navbar() {
   };
 
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const resetTopIfNoHash = () => {
+      if (!window.location.hash || window.location.hash === "#home") {
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      }
+    };
+    resetTopIfNoHash();
+    window.addEventListener("popstate", resetTopIfNoHash);
+    return () => window.removeEventListener("popstate", resetTopIfNoHash);
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 80);
     };
@@ -86,6 +100,14 @@ export function Navbar() {
         >
           <a
             href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileOpen(false);
+              if (window.location.hash) {
+                window.history.replaceState(null, "", "/");
+              }
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             className="flex items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5FF63]"
           >
             <span
@@ -118,6 +140,29 @@ export function Navbar() {
 
           {/* Minimal Navigation Links */}
           <ul className="hidden lg:flex items-center gap-1">
+            <li>
+              <a
+                href="#home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (window.location.hash) {
+                    window.history.replaceState(null, "", "/");
+                  }
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className={`rounded-full px-3.5 py-2 text-sm font-normal transition-colors ${
+                  scrolled
+                    ? activeId === "home"
+                      ? "bg-[#F1F3F5] text-[#111111] font-medium"
+                      : "text-[#595959] hover:bg-[#F8FAFC] hover:text-[#111111]"
+                    : activeId === "home"
+                    ? "bg-white/25 text-white font-medium"
+                    : "text-white/90 hover:bg-white/15 hover:text-white"
+                }`}
+              >
+                {t("navHome")}
+              </a>
+            </li>
             <li>
               <Link
                 href="/maps"
@@ -223,6 +268,23 @@ export function Navbar() {
           </div>
 
           <ul className="flex flex-col gap-1.5">
+            <li>
+              <a
+                href="#home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick();
+                  if (window.location.hash) {
+                    window.history.replaceState(null, "", "/");
+                  }
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base text-[#111111] font-medium bg-[#F8FAFC]"
+              >
+                <span>{t("navHome")}</span>
+                <span>↑</span>
+              </a>
+            </li>
             <li>
               <Link
                 href="/maps"

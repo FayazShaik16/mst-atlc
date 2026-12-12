@@ -72,6 +72,7 @@ export function MapsExplorerClient({
           <div className="flex items-center gap-2.5">
             <Link
               href="/"
+              scroll={true}
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#F1F3F5] px-3.5 text-xs font-medium text-[#111111] hover:bg-[#e5e8eb]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

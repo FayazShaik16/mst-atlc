@@ -251,7 +251,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
     <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
       <header className="sticky top-0 z-40 border-b border-[#F1F3F5] bg-[#FFFFFF]/90 backdrop-blur-md safe-top">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" scroll={true} className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#111111]/10 bg-white p-1.5 shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -264,7 +264,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
           </Link>
 
           <nav aria-label="Join Page Navigation" className="hidden lg:flex items-center gap-5 text-sm text-[#595959]">
-            <Link href="/" className="hover:text-[#111111]">{t("navHome")}</Link>
+            <Link href="/" scroll={true} className="hover:text-[#111111]">{t("navHome")}</Link>
             <Link href="/maps" className="hover:text-[#111111]">{t("navMaps")}</Link>
             <Link href="/directory" className="hover:text-[#111111]">{t("navDirectory")}</Link>
             <Link href="/#about" className="hover:text-[#111111]">{t("navAbout")}</Link>
