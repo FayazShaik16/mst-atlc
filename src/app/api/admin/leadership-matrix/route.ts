@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
 import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
+import { ensureSupabaseGeoDistrictsSeeded } from "@/lib/supabaseGeoSeed";
 import { getLeadershipStats, type GeoDistrictRecord } from "@/lib/geoStats";
 import geoManifest from "@/data/geo/geo-manifest.json";
 
@@ -56,6 +57,7 @@ export async function GET() {
 
   let districts: GeoDistrictRecord[] = [];
   if (isSupabaseEnabled()) {
+    await ensureSupabaseGeoDistrictsSeeded();
     const sb = getSupabaseAdmin();
     const { data } = await sb.from("geo_districts").select("*").order("id");
     districts = ((data || []) as Array<Record<string, unknown>>).map(mapRow);
@@ -91,6 +93,7 @@ export async function PATCH(request: Request) {
   }
 
   if (isSupabaseEnabled()) {
+    await ensureSupabaseGeoDistrictsSeeded();
     const sb = getSupabaseAdmin();
     const { data: row } = await sb
       .from("geo_districts")

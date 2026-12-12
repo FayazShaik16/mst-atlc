@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
 import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
+import { ensureSupabaseGeoDistrictsSeeded } from "@/lib/supabaseGeoSeed";
 
 interface ApprovedLeaderEntry {
   name: string;
@@ -84,6 +85,7 @@ export async function POST(request: Request) {
   const now = new Date().toISOString();
 
   if (isSupabaseEnabled()) {
+    await ensureSupabaseGeoDistrictsSeeded();
     const supabase = getSupabaseAdmin();
     const { data: sub, error: subErr } = await supabase
       .from("interest_submissions")
