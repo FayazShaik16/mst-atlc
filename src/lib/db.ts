@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
+import { getSupabaseAdmin, isSupabaseEnabled } from "./supabase";
 import {
   ACTIVITIES_LIST,
   ABOUT_PRINCIPLES,
@@ -326,10 +327,27 @@ function seedInitialData(db: DatabaseSync, now: string) {
   }
 }
 
-export function logAudit(actorEmail: string, action: string, target: string) {
-  const db = getDb();
-  db.prepare(
-    `INSERT INTO audit_logs (id, actor_email, action, target, created_at)
-     VALUES (?, ?, ?, ?, ?)`
-  ).run(crypto.randomUUID(), actorEmail, action, target, new Date().toISOString());
+export async function logAudit(actorEmail: string, action: string, target: string) {
+  const id = crypto.randomUUID();
+  const createdAt = new Date().toISOString();
+  try {
+    if (isSupabaseEnabled()) {
+      const sb = getSupabaseAdmin();
+      await sb.from("audit_logs").insert({
+        id,
+        actor_email: actorEmail,
+        action,
+        target,
+        created_at: createdAt,
+      });
+      return;
+    }
+    const db = getDb();
+    db.prepare(
+      `INSERT INTO audit_logs (id, actor_email, action, target, created_at)
+       VALUES (?, ?, ?, ?, ?)`
+    ).run(id, actorEmail, action, target, createdAt);
+  } catch {
+    // Audit logging must never break primary mutations
+  }
 }

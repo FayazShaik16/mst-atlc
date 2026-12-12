@@ -1,10 +1,24 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
+import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
 
 export async function GET() {
   const auth = await requireAdmin("manage_regions");
   if ("error" in auth) return auth.error;
+
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseAdmin();
+    const { data, error } = await sb
+      .from("region_cities")
+      .select("*")
+      .order("state", { ascending: true })
+      .order("name", { ascending: true });
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    return NextResponse.json({ cities: data || [] });
+  }
 
   const db = getDb();
   const cities = db
@@ -33,6 +47,27 @@ export async function POST(request: Request) {
   }
 
   const id = body.name.trim().toLowerCase().replace(/[^a-z0-9]/g, "-");
+  const now = new Date().toISOString();
+
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseAdmin();
+    const { error } = await sb.from("region_cities").insert({
+      id,
+      name: body.name.trim(),
+      state: body.state,
+      x: Number(body.x ?? 200),
+      y: Number(body.y ?? 200),
+      note: body.note.trim(),
+      is_visible: true,
+      updated_at: now,
+    });
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    await logAudit(auth.admin.email, "REGION_CREATE", body.name);
+    return NextResponse.json({ ok: true, id }, { status: 201 });
+  }
+
   const db = getDb();
   db.prepare(
     `INSERT INTO region_cities (id, name, state, x, y, note, is_visible, updated_at)
@@ -44,10 +79,10 @@ export async function POST(request: Request) {
     Number(body.x ?? 200),
     Number(body.y ?? 200),
     body.note.trim(),
-    new Date().toISOString()
+    now
   );
 
-  logAudit(auth.admin.email, "REGION_CREATE", body.name);
+  await logAudit(auth.admin.email, "REGION_CREATE", body.name);
   return NextResponse.json({ ok: true, id }, { status: 201 });
 }
 
@@ -64,6 +99,34 @@ export async function PATCH(request: Request) {
 
   if (!body.id) {
     return NextResponse.json({ error: "City id is required." }, { status: 400 });
+  }
+
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseAdmin();
+    const { data: existing } = await sb
+      .from("region_cities")
+      .select("*")
+      .eq("id", body.id)
+      .maybeSingle();
+    if (!existing) {
+      return NextResponse.json({ error: "City not found." }, { status: 404 });
+    }
+    const nextVis =
+      typeof body.isVisible === "boolean" ? body.isVisible : Boolean(existing.is_visible);
+    const { error } = await sb
+      .from("region_cities")
+      .update({
+        name: body.name?.trim() || existing.name,
+        note: body.note?.trim() || existing.note,
+        is_visible: nextVis,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", body.id);
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    await logAudit(auth.admin.email, "REGION_UPDATE", body.id);
+    return NextResponse.json({ ok: true });
   }
 
   const db = getDb();
@@ -90,7 +153,7 @@ export async function PATCH(request: Request) {
     body.id
   );
 
-  logAudit(auth.admin.email, "REGION_UPDATE", body.id);
+  await logAudit(auth.admin.email, "REGION_UPDATE", body.id);
   return NextResponse.json({ ok: true });
 }
 
@@ -104,8 +167,15 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "City id is required." }, { status: 400 });
   }
 
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseAdmin();
+    await sb.from("region_cities").delete().eq("id", id);
+    await logAudit(auth.admin.email, "REGION_DELETE", id);
+    return NextResponse.json({ ok: true });
+  }
+
   const db = getDb();
   db.prepare("DELETE FROM region_cities WHERE id = ?").run(id);
-  logAudit(auth.admin.email, "REGION_DELETE", id);
+  await logAudit(auth.admin.email, "REGION_DELETE", id);
   return NextResponse.json({ ok: true });
 }

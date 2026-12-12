@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
+import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
 
 const ALLOWED_TYPES: Record<string, string> = {
   "image/png": "png",
@@ -15,6 +16,18 @@ const ALLOWED_TYPES: Record<string, string> = {
 export async function GET() {
   const auth = await requireAdmin("manage_media");
   if ("error" in auth) return auth.error;
+
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseAdmin();
+    const { data, error } = await sb
+      .from("media_assets")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    return NextResponse.json({ assets: data || [] });
+  }
 
   const db = getDb();
   const assets = db
@@ -58,10 +71,6 @@ export async function POST(request: Request) {
     }
 
     const id = crypto.randomUUID();
-    const filename = `${id}.${ext}`;
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    fs.mkdirSync(uploadDir, { recursive: true });
-
     const buffer = Buffer.from(await file.arrayBuffer());
     if (ext === "svg") {
       const svgText = buffer.toString("utf8");
@@ -72,13 +81,39 @@ export async function POST(request: Request) {
         );
       }
     }
-    fs.writeFileSync(path.join(uploadDir, filename), buffer);
 
-    const db = getDb();
     const validCat = ["logo", "gallery", "banner"].includes(category)
       ? category
       : "gallery";
+    const now = new Date().toISOString();
 
+    if (isSupabaseEnabled()) {
+      const dataUrl = `data:${file.type};base64,${buffer.toString("base64")}`;
+      const sb = getSupabaseAdmin();
+      const { error } = await sb.from("media_assets").insert({
+        id,
+        title,
+        alt_text: altText,
+        category: validCat,
+        file_url: dataUrl,
+        has_permission: hasPermission,
+        status: "draft",
+        uploaded_by: auth.admin.email,
+        created_at: now,
+      });
+      if (error) {
+        return NextResponse.json({ error: error.message }, { status: 500 });
+      }
+      await logAudit(auth.admin.email, "MEDIA_UPLOAD", `${title} (${validCat})`);
+      return NextResponse.json({ ok: true, id, fileUrl: dataUrl }, { status: 201 });
+    }
+
+    const filename = `${id}.${ext}`;
+    const uploadDir = path.join(process.cwd(), "public", "uploads");
+    fs.mkdirSync(uploadDir, { recursive: true });
+    fs.writeFileSync(path.join(uploadDir, filename), buffer);
+
+    const db = getDb();
     db.prepare(
       `INSERT INTO media_assets (id, title, alt_text, category, file_url, has_permission, status, uploaded_by, created_at)
        VALUES (?, ?, ?, ?, ?, ?, 'draft', ?, ?)`
@@ -90,10 +125,10 @@ export async function POST(request: Request) {
       `/uploads/${filename}`,
       hasPermission ? 1 : 0,
       auth.admin.email,
-      new Date().toISOString()
+      now
     );
 
-    logAudit(auth.admin.email, "MEDIA_UPLOAD", `${title} (${validCat})`);
+    await logAudit(auth.admin.email, "MEDIA_UPLOAD", `${title} (${validCat})`);
     return NextResponse.json({ ok: true, id, fileUrl: `/uploads/${filename}` }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Upload failed." }, { status: 500 });
@@ -113,6 +148,43 @@ export async function PATCH(request: Request) {
 
   if (!body.id) {
     return NextResponse.json({ error: "Asset id is required." }, { status: 400 });
+  }
+
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseAdmin();
+    const { data: existing } = await sb
+      .from("media_assets")
+      .select("alt_text, has_permission, status")
+      .eq("id", body.id)
+      .maybeSingle();
+    if (!existing) {
+      return NextResponse.json({ error: "Asset not found." }, { status: 404 });
+    }
+    const nextPerm =
+      typeof body.hasPermission === "boolean"
+        ? body.hasPermission
+        : Boolean(existing.has_permission);
+
+    if (body.status === "published" && !nextPerm) {
+      return NextResponse.json(
+        { error: "Cannot publish media without confirmed usage permission." },
+        { status: 400 }
+      );
+    }
+
+    const { error } = await sb
+      .from("media_assets")
+      .update({
+        alt_text: body.altText?.trim() || existing.alt_text,
+        has_permission: nextPerm,
+        status: body.status || existing.status,
+      })
+      .eq("id", body.id);
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    await logAudit(auth.admin.email, "MEDIA_UPDATE", `${body.id} -> ${body.status || existing.status}`);
+    return NextResponse.json({ ok: true });
   }
 
   const db = getDb();
@@ -149,7 +221,7 @@ export async function PATCH(request: Request) {
     body.id
   );
 
-  logAudit(auth.admin.email, "MEDIA_UPDATE", `${body.id} -> ${body.status || existing.status}`);
+  await logAudit(auth.admin.email, "MEDIA_UPDATE", `${body.id} -> ${body.status || existing.status}`);
   return NextResponse.json({ ok: true });
 }
 
@@ -163,6 +235,13 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "Asset id is required." }, { status: 400 });
   }
 
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseAdmin();
+    await sb.from("media_assets").delete().eq("id", id);
+    await logAudit(auth.admin.email, "MEDIA_DELETE", id);
+    return NextResponse.json({ ok: true });
+  }
+
   const db = getDb();
   const asset = db
     .prepare("SELECT file_url FROM media_assets WHERE id = ?")
@@ -174,6 +253,6 @@ export async function DELETE(request: Request) {
   }
 
   db.prepare("DELETE FROM media_assets WHERE id = ?").run(id);
-  logAudit(auth.admin.email, "MEDIA_DELETE", id);
+  await logAudit(auth.admin.email, "MEDIA_DELETE", id);
   return NextResponse.json({ ok: true });
 }
