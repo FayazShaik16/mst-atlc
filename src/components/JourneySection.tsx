@@ -1,11 +1,13 @@
 "use client";
 
 import { JOURNEY_STAGES } from "@/data/siteContent";
+import { TE_CONTENT } from "@/data/teContent";
 import { useLang } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 export function JourneySection() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const stages = lang === "te" ? TE_CONTENT.journeyStages : JOURNEY_STAGES;
 
   return (
     <section id="journey" className="bg-[#FFFFFF] py-16 sm:py-24">
@@ -24,7 +26,7 @@ export function JourneySection() {
 
         {/* Mobile: Vertical Left-Rail Timeline; Desktop: 4-Stage Horizontal Track */}
         <div className="mt-10 relative border-l-2 border-[#087FC1]/25 pl-6 space-y-6 lg:border-l-0 lg:pl-0 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-5">
-          {JOURNEY_STAGES.map((stage, idx) => (
+          {stages.map((stage, idx) => (
             <Reveal key={stage.stage} delay={idx * 0.07}>
               <div
                 className={`relative h-full rounded-[24px] p-6 ${

@@ -7,14 +7,17 @@ import {
   LEADERSHIP_NETWORK_GROUPS,
   type NetworkGroup,
 } from "@/data/siteContent";
+import { TE_CONTENT } from "@/data/teContent";
 import { useLang } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 export function LeadershipNetworkSection() {
-  const { t } = useLang();
-  const [activeGroup, setActiveGroup] = useState<NetworkGroup>(
-    LEADERSHIP_NETWORK_GROUPS[0]
-  );
+  const { lang, t } = useLang();
+  const groups = (
+    lang === "te" ? TE_CONTENT.networkGroups : LEADERSHIP_NETWORK_GROUPS
+  ) as unknown as NetworkGroup[];
+  const [selectedId, setSelectedId] = useState<string>(LEADERSHIP_NETWORK_GROUPS[0].id);
+  const activeGroup = groups.find((g) => g.id === selectedId) ?? groups[0];
 
   return (
     <section id="network" className="bg-[#F8FAFC] py-16 sm:py-24 border-y border-[#F1F3F5]">
@@ -35,13 +38,13 @@ export function LeadershipNetworkSection() {
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
           {/* Interactive Conceptual Node Grid */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {LEADERSHIP_NETWORK_GROUPS.map((group) => {
+            {groups.map((group) => {
               const isSelected = activeGroup.id === group.id;
               return (
                 <button
                   key={group.id}
                   type="button"
-                  onClick={() => setActiveGroup(group)}
+                  onClick={() => setSelectedId(group.id)}
                   aria-pressed={isSelected}
                   className={`text-left rounded-[22px] p-5 transition-all min-h-[96px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087FC1] ${
                     group.id === "wider" ? "sm:col-span-2" : ""
@@ -57,7 +60,7 @@ export function LeadershipNetworkSection() {
                         isSelected ? "text-[#D5FF63]" : "text-[#0569A0]"
                       }`}
                     >
-                      {group.roleType} • Conceptual
+                      {lang === "te" ? group.roleType : `${group.roleType} • Conceptual`}
                     </span>
                     <span
                       className={`h-2.5 w-2.5 rounded-full ${

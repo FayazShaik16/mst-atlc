@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Search, Trash2 } from "lucide-react";
+import { CheckCircle2, Download, Search, Trash2 } from "lucide-react";
 import type { AdminRole } from "@/lib/auth";
 import { useLang } from "@/lib/i18n";
 
@@ -33,6 +33,12 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
   const [stateFilter, setStateFilter] = useState("All");
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<SubmissionRow["status"]>("New");
+  const [roleType, setRoleType] = useState<"district" | "mandal">("district");
+  const [approving, setApproving] = useState(false);
+  const [approveFeedback, setApproveFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   async function load() {
     const params = new URLSearchParams();
@@ -67,6 +73,45 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
     setSelected(row);
     setNotes(row.admin_notes || "");
     setStatus(row.status);
+    setApproveFeedback(null);
+  }
+
+  async function approveAndSyncSelected() {
+    if (!selected) return;
+    setApproving(true);
+    setApproveFeedback(null);
+    try {
+      const res = await fetch("/api/admin/submissions/approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ submissionId: selected.id, roleType }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        districtName?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setApproveFeedback({
+          type: "error",
+          message: data.error || "Failed to approve and sync submission.",
+        });
+      } else {
+        setStatus("Contacted");
+        await load();
+        setApproveFeedback({
+          type: "success",
+          message: `Approved and synced ${selected.full_name} to ${data.districtName} on the public map.`,
+        });
+      }
+    } catch {
+      setApproveFeedback({
+        type: "error",
+        message: "Network error while approving submission.",
+      });
+    } finally {
+      setApproving(false);
+    }
   }
 
   async function saveSelected() {
@@ -289,6 +334,58 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
                 >
                   Save Status &amp; Notes
                 </button>
+
+                <div className="rounded-xl border border-[#087FC1]/20 bg-[#F8FAFC] p-3.5 space-y-2.5">
+                  <p className="text-xs font-semibold text-[#087FC1]">
+                    Approve &amp; Sync Leader to Public Map
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setRoleType("district")}
+                      className={`min-h-[40px] rounded-lg px-3 text-xs font-medium border transition-colors ${
+                        roleType === "district"
+                          ? "bg-[#087FC1] text-white border-[#087FC1]"
+                          : "bg-white text-[#171717] border-[#111111]/12"
+                      }`}
+                    >
+                      District Leader
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRoleType("mandal")}
+                      className={`min-h-[40px] rounded-lg px-3 text-xs font-medium border transition-colors ${
+                        roleType === "mandal"
+                          ? "bg-[#087FC1] text-white border-[#087FC1]"
+                          : "bg-white text-[#171717] border-[#111111]/12"
+                      }`}
+                    >
+                      Mandal Leader
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={approving}
+                    onClick={approveAndSyncSelected}
+                    className="w-full min-h-[46px] rounded-full bg-[#087FC1] px-5 text-sm font-semibold text-white inline-flex items-center justify-center gap-2 hover:bg-[#06699F] disabled:opacity-60"
+                  >
+                    <CheckCircle2 className="h-4 w-4" />
+                    {approving
+                      ? "Syncing to Map..."
+                      : "Accept & Sync to Website Map"}
+                  </button>
+                  {approveFeedback && (
+                    <p
+                      className={`text-xs font-medium ${
+                        approveFeedback.type === "success"
+                          ? "text-[#087A61]"
+                          : "text-red-700"
+                      }`}
+                    >
+                      {approveFeedback.message}
+                    </p>
+                  )}
+                </div>
               </div>
             </>
           ) : (

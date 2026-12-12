@@ -2,6 +2,7 @@
 
 import { CheckCircle2, Clock } from "lucide-react";
 import { RETREAT_CONFIRMED, RETREAT_PENDING, type RetreatFact } from "@/data/siteContent";
+import { TE_CONTENT } from "@/data/teContent";
 import { useLang } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
@@ -14,7 +15,9 @@ export function RetreatSection({
   confirmed = RETREAT_CONFIRMED,
   pending = RETREAT_PENDING,
 }: RetreatSectionProps) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const shownConfirmed = lang === "te" ? TE_CONTENT.retreatConfirmed : confirmed;
+  const shownPending = lang === "te" ? TE_CONTENT.retreatPending : pending;
 
   return (
     <section id="retreat" className="bg-[#FFFFFF] py-16 sm:py-24">
@@ -40,7 +43,7 @@ export function RetreatSection({
               </div>
 
               <dl className="mt-6 space-y-4">
-                {confirmed.map((fact) => (
+                {shownConfirmed.map((fact) => (
                   <div
                     key={fact.label}
                     className="border-b border-white/20 pb-3.5 last:border-none last:pb-0"
@@ -66,7 +69,7 @@ export function RetreatSection({
                 </div>
 
                 <dl className="mt-6 space-y-4">
-                  {pending.map((fact) => (
+                  {shownPending.map((fact) => (
                     <div
                       key={fact.label}
                       className="border-b border-[#111111]/10 pb-3.5 last:border-none last:pb-0"

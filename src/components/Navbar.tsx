@@ -101,7 +101,7 @@ export function Navbar() {
             </span>
             <span className="flex flex-col leading-none">
               <span className="text-sm font-semibold tracking-tight">
-                {SITE_META.abbreviation}
+                {t("brandName")}
               </span>
               <span
                 className={`hidden sm:block text-[10px] font-normal ${
@@ -115,7 +115,31 @@ export function Navbar() {
 
           {/* Minimal Navigation Links */}
           <ul className="hidden lg:flex items-center gap-1">
-            {NAV_ITEMS.slice(0, 6).map((item) => {
+            <li>
+              <Link
+                href="/maps"
+                className={`rounded-full px-3.5 py-2 text-sm font-normal transition-colors ${
+                  scrolled
+                    ? "text-[#595959] hover:bg-[#F8FAFC] hover:text-[#111111]"
+                    : "text-white/90 hover:bg-white/15 hover:text-white"
+                }`}
+              >
+                {t("navMaps")}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/directory"
+                className={`rounded-full px-3.5 py-2 text-sm font-normal transition-colors ${
+                  scrolled
+                    ? "text-[#595959] hover:bg-[#F8FAFC] hover:text-[#111111]"
+                    : "text-white/90 hover:bg-white/15 hover:text-white"
+                }`}
+              >
+                {t("navDirectory")}
+              </Link>
+            </li>
+            {NAV_ITEMS.filter((i) => i.id !== "region").slice(0, 4).map((item) => {
               const isActive = activeId === item.id;
               return (
                 <li key={item.id}>
@@ -196,6 +220,26 @@ export function Navbar() {
           </div>
 
           <ul className="flex flex-col gap-1.5">
+            <li>
+              <Link
+                href="/maps"
+                onClick={handleNavClick}
+                className="flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base text-[#0569A0] font-medium bg-[#F8FAFC]"
+              >
+                <span>{t("navMaps")}</span>
+                <span>→</span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/directory"
+                onClick={handleNavClick}
+                className="flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base text-[#0569A0] font-medium bg-[#F8FAFC]"
+              >
+                <span>{t("navDirectory")}</span>
+                <span>→</span>
+              </Link>
+            </li>
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -229,7 +273,7 @@ export function Navbar() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <p className="text-center text-xs text-[#595959]">
-              {SITE_META.informalStatusBadge}
+              {t("informalStatusBadge")}
             </p>
           </div>
         </div>

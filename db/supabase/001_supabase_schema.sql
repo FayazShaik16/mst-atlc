@@ -93,6 +93,8 @@ CREATE TABLE IF NOT EXISTS geo_districts (
   mandals_json JSONB NOT NULL,
   leader_identified BOOLEAN NOT NULL DEFAULT FALSE,
   mandal_leaders_identified INTEGER NOT NULL DEFAULT 0,
+  approved_leader_name TEXT DEFAULT '',
+  approved_leaders_json JSONB NOT NULL DEFAULT '[]'::jsonb,
   approval_status TEXT NOT NULL DEFAULT 'approved' CHECK (approval_status IN ('draft', 'approved')),
   is_visible BOOLEAN NOT NULL DEFAULT TRUE,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),

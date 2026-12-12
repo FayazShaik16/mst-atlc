@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, Presentation, Info } from "lucide-react";
+import Link from "next/link";
+import { Search, Presentation, Info, ExternalLink } from "lucide-react";
 import apGeoJson from "@/data/geo/ap-districts.json";
 import tgGeoJson from "@/data/geo/tg-districts.json";
 import geoManifest from "@/data/geo/geo-manifest.json";
@@ -59,7 +60,7 @@ export function StatewideDirectorySection({
   return (
     <section id="region" className="bg-[#F8FAFC] py-16 sm:py-24 border-y border-[#F1F3F5]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
-        {/* Header & Live Derived Stats Strip */}
+        {/* Header & Controls */}
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#0569A0]">
@@ -73,17 +74,26 @@ export function StatewideDirectorySection({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setDeckOpen(true)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#FFFFFF] border border-[#111111]/12 px-5 text-sm font-medium text-[#111111] hover:bg-[#F1F3F5] self-start"
-          >
-            <Presentation className="h-4 w-4 text-[#0569A0]" aria-hidden="true" />
-            {t("presentationMode")}
-          </button>
+          <div className="flex flex-wrap gap-2 self-start">
+            <button
+              type="button"
+              onClick={() => setDeckOpen(true)}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#FFFFFF] border border-[#111111]/12 px-5 text-sm font-medium text-[#111111] hover:bg-[#F1F3F5]"
+            >
+              <Presentation className="h-4 w-4 text-[#0569A0]" aria-hidden="true" />
+              {t("presentationMode")}
+            </button>
+            <Link
+              href="/directory"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#D5FF63] px-5 text-sm font-medium text-[#111111] hover:bg-[#e1ff85]"
+            >
+              <span>{t("openDirectoryCta")}</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
-        {/* Live Derived Statistics (Single Source of Truth) */}
+        {/* Live Derived Statistics */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-2xl bg-[#FFFFFF] border border-[#111111]/8 p-4">
             <p className="text-xs text-[#595959]">{t("districts")}</p>
@@ -91,7 +101,7 @@ export function StatewideDirectorySection({
               {stats.totalDistricts}
             </p>
             <p className="text-[11px] text-[#0569A0]">
-              AP {stats.apDistricts} • TG {stats.tsDistricts}
+              {t("stateAP")} {stats.apDistricts} • {t("stateTS")} {stats.tsDistricts}
             </p>
           </div>
           <div className="rounded-2xl bg-[#FFFFFF] border border-[#111111]/8 p-4">
@@ -100,7 +110,7 @@ export function StatewideDirectorySection({
               {stats.totalMandals}
             </p>
             <p className="text-[11px] text-[#0569A0]">
-              AP {stats.apMandals} • TG {stats.tsMandals}
+              {t("stateAP")} {stats.apMandals} • {t("stateTS")} {stats.tsMandals}
             </p>
           </div>
           <div className="rounded-2xl bg-[#D5FF63] p-4">
@@ -166,7 +176,7 @@ export function StatewideDirectorySection({
           </select>
         </div>
 
-        {/* Dual GeoJSON Maps (Mobile: Active Tab; Desktop: Side-by-Side) */}
+        {/* Clean Dual GeoJSON Maps with Actual District Names */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className={mobileStateTab === "TS" ? "block" : "hidden lg:block"}>
             <GeoStateMap
@@ -254,7 +264,8 @@ export function StatewideDirectorySection({
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <span className="text-[11px] font-medium text-[#0569A0]">
-                          {d.state} • {lang === "te" ? d.zoneTe : d.zone}
+                          {d.state === "AP" ? t("stateAP") : t("stateTS")} •{" "}
+                          {lang === "te" ? d.zoneTe : d.zone}
                         </span>
                         <h4 className="mt-0.5 text-base font-semibold text-[#111111]">
                           {lang === "te" ? d.nameTe : d.name}
@@ -295,34 +306,24 @@ export function StatewideDirectorySection({
               ))}
             </div>
           )}
-
-          {!searchQuery && filteredDistricts.length > 12 && (
-            <p className="text-xs text-center text-[#595959]">
-              Showing 12 of {filteredDistricts.length} districts. Search above or select any
-              district on the maps to inspect all {stats.totalDistricts} districts.
-            </p>
-          )}
         </div>
 
-        {/* Data Source & Verification Note */}
         <div className="flex items-start gap-2.5 rounded-2xl bg-[#F1F3F5] p-4 text-xs text-[#595959]">
           <Info className="h-4 w-4 shrink-0 text-[#0569A0] mt-0.5" aria-hidden="true" />
           <span>
-            Dataset: {geoManifest.source} (Version {geoManifest.version}, verified{" "}
-            {geoManifest.verificationDate}). Only owner-approved district/mandal leadership
-            records are displayed publicly.
+            {lang === "te"
+              ? `జియో డేటాసెట్: ${geoManifest.version}`
+              : `${geoManifest.source} (${geoManifest.version})`}
           </span>
         </div>
       </div>
 
-      {/* District Drill-Down Sheet / Modal */}
       <DistrictDetailSheet
         district={selectedDistrict}
         searchQuery={searchQuery}
         onClose={() => setSelectedDistrict(null)}
       />
 
-      {/* Optional Overview Presentation Deck */}
       <OverviewPresentationModal
         open={deckOpen}
         onClose={() => setDeckOpen(false)}

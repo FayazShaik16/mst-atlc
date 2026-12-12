@@ -285,11 +285,44 @@ export const EN_DICT = {
   adminDelete: "Delete",
   adminExportCsv: "Export CSV",
   adminLoading: "Loading...",
+
+  // Maps & Directory Dedicated Pages
+  navMaps: "Maps",
+  navDirectory: "Directory",
+  mapsTitle: "AP & Telangana Satellite Explorer",
+  mapsLayerSatellite: "Satellite",
+  mapsLayerStreet: "Street",
+  mapsLayerTerrain: "Terrain",
+  mapsBothStates: "Both States",
+  mapsFitBoth: "Fit Both States",
+  mapsResetView: "Reset View",
+  mapsLegendTitle: "Map Legend",
+  mapsLegendBoundary: "District Boundary",
+  mapsLegendSelected: "Selected District",
+  mapsLegendIdentified: "District Leader Identified",
+  mapsLegendPending: "Pending Identification",
+  mapsViewMandals: "View Mandals",
+  mapsHideMandals: "Hide Mandals",
+  mapsOpenInDirectory: "Open in Directory",
+  mapsOpenOnMap: "Open on Map",
+  mapsProgress: "Leadership Progress",
+  mapsMandalBoundaryNote:
+    "Verified mandal polygon shapefiles are not bundled; explore the verified mandal list below.",
+  mapsProviderError: "Map tile provider is temporarily unreachable. Interactive district boundaries remain available.",
+  dirClearFilters: "Clear Filters",
+  dirStatusAll: "All Statuses",
+  dirStatusIdentified: "Leader Identified",
+  dirStatusPending: "Pending",
+  dirSortName: "Sort: Name (A–Z)",
+  dirSortMandals: "Sort: Most Mandals",
+  dirSortProgress: "Sort: Highest Progress",
+  exploreMapsCta: "Explore Satellite Maps",
+  openDirectoryCta: "Open Statewide Directory",
 } as const;
 
 export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   // Navigation & Global
-  brandName: "MST-ATLC",
+  brandName: "ఎంఎస్‌టి-ఏటీఎల్‌సి",
   brandSub: "ఏపీ & తెలంగాణ",
   navHome: "హోమ్",
   navVision: "మా దార్శనికత",
@@ -307,11 +340,11 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   informalStatusBadge: "కమ్యూనిటీ ఆధారిత లీడర్‌షిప్ నెట్‌వర్క్",
 
   // Hero
-  heroInitiativeFull: "MST ఏపీ & తెలంగాణ లీడర్‌షిప్ కౌన్సిల్ (MST-ATLC)",
+  heroInitiativeFull: "ఎంఎస్‌టి ఏపీ & తెలంగాణ లీడర్‌షిప్ కౌన్సిల్",
   heroTitleLead: "ఒకే కుటుంబం. ఒకే దార్శనికత.",
   heroTitleAccent: "ఒకే లీడర్‌షిప్ నెట్‌వర్క్.",
   heroSubtitle:
-    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ MST బ్లాక్‌చెయిన్ కమ్యూనిటీ లీడర్స్ అందరినీ కలిపి, పరస్పర నమ్మకాన్ని పెంచుకుంటూ, జ్ఞానాన్ని పంచుకోవడానికి మరియు కలిసి ఎదగడానికి ఏర్పాటు చేసిన వేదిక.",
+    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ ఎంఎస్‌టి బ్లాక్‌చెయిన్ కమ్యూనిటీ లీడర్స్ అందరినీ కలిపి, పరస్పర నమ్మకాన్ని పెంచుకుంటూ, జ్ఞానాన్ని పంచుకోవడానికి మరియు కలిసి ఎదగడానికి ఏర్పాటు చేసిన వేదిక.",
   heroPrimaryCta: "జాయిన్ అవ్వండి",
   heroSecondaryCta: "విజన్ చూడండి",
   heroCard1Eyebrow: "మొదటి రిట్రీట్",
@@ -381,16 +414,16 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   networkBadge: "ప్రతిపాదిత / కాన్సెప్ట్ • చర్చ కోసం",
   networkHeading: "అనుసంధానించబడిన లీడర్‌షిప్ నెట్‌వర్క్",
   networkDesc:
-    "కఠినమైన పై-స్థాయి అధికారంలా కాకుండా, MST-ATLC అనేది ప్రాంతీయ సమన్వయం మరియు విభాగాలను కలిపే ఒక సహకార నెట్‌వర్క్‌గా రూపొందించబడింది.",
+    "కఠినమైన పై-స్థాయి అధికారంలా కాకుండా, ఎంఎస్‌టి-ఏటీఎల్‌సి అనేది ప్రాంతీయ సమన్వయం మరియు విభాగాలను కలిపే ఒక సహకార నెట్‌వర్క్‌గా రూపొందించబడింది.",
   networkSelectedLabel: "ఎంచుకున్న చర్చా విభాగం",
-  networkDisclaimerLabel: "గమనిక (Disclaimer):",
+  networkDisclaimerLabel: "గమనిక:",
   networkDisclaimerText:
     "ఇది చర్చ కోసం రూపొందించిన కాన్సెప్ట్ మాత్రమే. బాధ్యతలు, నియామకాలు మరియు అధికారాలు పరస్పర చర్చ మరియు ఆమోదానికి లోబడి ఉంటాయి.",
   networkCta: "లీడర్‌షిప్ కనెక్ట్‌లో జాయిన్ అవ్వండి",
 
   // Retreat Section
   retreatEyebrow: "మొదటి సమావేశం",
-  retreatHeading: "MST ఏపీ & తెలంగాణ ఫౌండింగ్ లీడర్‌షిప్ రిట్రీట్ – 2026",
+  retreatHeading: "ఎంఎస్‌టి ఏపీ & తెలంగాణ ఫౌండింగ్ లీడర్‌షిప్ రిట్రీట్ – 2026",
   retreatDesc:
     "విశాఖపట్నం (వైజాగ్)లో జరిగే మన మొదటి రెండు రాత్రులు, రెండు రోజుల రిట్రీట్ బలమైన సంబంధాలు, బహిరంగ చర్చలు మరియు ఉమ్మడి దార్శనికత కోసం ఉద్దేశించబడింది.",
   retreatConfirmedBadge: "ఖరారైన వివరాలు",
@@ -451,7 +484,7 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   backToOverview: "రాష్ట్ర అవలోకనానికి తిరిగి వెళ్ళండి",
   completeMandalRoster: "పూర్తి అధికారిక మండలాల జాబితా",
   directoryHeading: "రాష్ట్రవ్యాప్త జిల్లా & మండల డైరెక్టరీ",
-  searchPlaceholder: "జిల్లా, ప్రధాన కార్యాలయం లేదా మండలం సెర్చ్ చేయండి (English / తెలుగు)...",
+  searchPlaceholder: "జిల్లా, ప్రధాన కార్యాలయం లేదా మండలం సెర్చ్ చేయండి...",
   noMatches: "సరిపోయే జిల్లాలు లేదా మండలాలు కనుగొనబడలేదు.",
   resetSearch: "సెర్చ్ రీసెట్ చేయండి",
   tapDistrictHint:
@@ -572,6 +605,39 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   adminDelete: "తొలగించండి",
   adminExportCsv: "CSV ఎక్స్‌పోర్ట్",
   adminLoading: "లోడ్ అవుతోంది...",
+
+  // Maps & Directory Dedicated Pages
+  navMaps: "మ్యాప్స్",
+  navDirectory: "డైరెక్టరీ",
+  mapsTitle: "ఏపీ & తెలంగాణ శాటిలైట్ మ్యాప్",
+  mapsLayerSatellite: "శాటిలైట్",
+  mapsLayerStreet: "స్ట్రీట్",
+  mapsLayerTerrain: "టెరైన్",
+  mapsBothStates: "రెండు రాష్ట్రాలు",
+  mapsFitBoth: "రెండు రాష్ట్రాలు చూపండి",
+  mapsResetView: "వ్యూ రీసెట్",
+  mapsLegendTitle: "మ్యాప్ వివరాలు",
+  mapsLegendBoundary: "జిల్లా సరిహద్దు",
+  mapsLegendSelected: "ఎంచుకున్న జిల్లా",
+  mapsLegendIdentified: "లీడర్ గుర్తించబడింది",
+  mapsLegendPending: "పెండింగ్",
+  mapsViewMandals: "మండలాలు చూడండి",
+  mapsHideMandals: "మండలాలు దాచండి",
+  mapsOpenInDirectory: "డైరెక్టరీలో చూడండి",
+  mapsOpenOnMap: "మ్యాప్‌లో చూడండి",
+  mapsProgress: "లీడర్‌షిప్ పురోగతి",
+  mapsMandalBoundaryNote:
+    "మండల సరిహద్దు ఫైళ్ళు అందుబాటులో లేవు; ధృవీకరించిన మండలాల జాబితాను క్రింద చూడండి.",
+  mapsProviderError: "మ్యాప్ టైల్స్ తాత్కాలికంగా లోడ్ కాలేదు. జిల్లా సరిహద్దులు అందుబాటులో ఉన్నాయి.",
+  dirClearFilters: "ఫిల్టర్స్ క్లియర్",
+  dirStatusAll: "అన్ని స్థితులు",
+  dirStatusIdentified: "లీడర్ గుర్తించబడింది",
+  dirStatusPending: "పెండింగ్",
+  dirSortName: "పేరు ప్రకారం (A–Z)",
+  dirSortMandals: "ఎక్కువ మండలాలు",
+  dirSortProgress: "అత్యధిక పురోగతి",
+  exploreMapsCta: "శాటిలైట్ మ్యాప్ చూడండి",
+  openDirectoryCta: "స్టేట్‌వైడ్ డైరెక్టరీ",
 };
 
 export type DictKey = keyof typeof EN_DICT;

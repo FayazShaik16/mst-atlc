@@ -173,13 +173,16 @@ export function GeoStateMap({
             );
           })}
 
-          {/* Subtle District Code / Short Labels on Centroids */}
+          {/* Actual District Names on Centroids (Never AP01/TS01 codes) */}
           {paths.map(({ id }) => {
             const dist = districtMap.get(id);
             const c = centroids.get(id);
             if (!dist || !c) return null;
             const isSelected = selectedId === id;
             const isHovered = hoveredId === id;
+            const rawName = lang === "te" ? dist.nameTe : dist.name;
+            const shortName =
+              rawName.length > 12 ? `${rawName.slice(0, 11)}…` : rawName;
             return (
               <text
                 key={`lbl-${id}`}
@@ -188,15 +191,21 @@ export function GeoStateMap({
                 textAnchor="middle"
                 dominantBaseline="central"
                 pointerEvents="none"
-                className={`text-[7.5px] font-semibold ${
+                style={{
+                  paintOrder: "stroke",
+                  stroke: isHovered ? "#079FE0" : "#FFFFFF",
+                  strokeWidth: "2.2px",
+                  strokeLinejoin: "round",
+                }}
+                className={`text-[6.2px] font-semibold ${
                   isSelected
                     ? "fill-[#111111]"
                     : isHovered
                     ? "fill-[#FFFFFF]"
-                    : "fill-[#111111]/85"
+                    : "fill-[#111111]"
                 }`}
               >
-                {id}
+                {shortName}
               </text>
             );
           })}
@@ -215,6 +224,23 @@ export function GeoStateMap({
                 {lang === "te" ? activeDistrict.zoneTe : activeDistrict.zone} • HQ:{" "}
                 {activeDistrict.hq}
               </p>
+              {(activeDistrict.approvedLeaderName ||
+                (activeDistrict.approvedLeaders &&
+                  activeDistrict.approvedLeaders.length > 0)) && (
+                <p className="mt-0.5 text-xs font-medium text-[#087A61] truncate">
+                  {lang === "te" ? "నాయకుడు: " : "Leader: "}
+                  {activeDistrict.approvedLeaderName ||
+                    `${activeDistrict.approvedLeaders![0].name}${
+                      activeDistrict.approvedLeaders![0].mandal
+                        ? ` (${activeDistrict.approvedLeaders![0].mandal})`
+                        : ""
+                    }`}
+                  {activeDistrict.approvedLeaders &&
+                  activeDistrict.approvedLeaders.length > 1
+                    ? ` +${activeDistrict.approvedLeaders.length - 1}`
+                    : ""}
+                </p>
+              )}
             </div>
             <button
               type="button"

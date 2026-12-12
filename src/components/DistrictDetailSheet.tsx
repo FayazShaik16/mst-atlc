@@ -103,7 +103,11 @@ export function DistrictDetailSheet({
                 {t("districtLeader")}
               </p>
               <p className="mt-1 text-sm font-semibold text-[#111111]">
-                {district.leaderIdentified ? t("identified") : t("vacant")}
+                {district.approvedLeaderName
+                  ? district.approvedLeaderName
+                  : district.leaderIdentified
+                  ? t("identified")
+                  : t("vacant")}
               </p>
             </div>
             <div className="rounded-2xl bg-[#F8FAFC] border border-[#111111]/8 p-3.5">
@@ -125,6 +129,27 @@ export function DistrictDetailSheet({
               <p className="mt-1 text-lg font-semibold text-[#111111]">{pend}</p>
             </div>
           </div>
+
+          {district.approvedLeaders && district.approvedLeaders.length > 0 && (
+            <div className="rounded-2xl border border-[#087A61]/20 bg-[#F8FAFC] p-4 space-y-2">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#087A61]">
+                {lang === "te" ? "ఆమోదించబడిన నాయకులు" : "Approved Leaders"}
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {district.approvedLeaders.map((leader, idx) => (
+                  <span
+                    key={`${leader.name}-${leader.mandal}-${idx}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#111111]/10 px-3 py-1 text-xs font-medium text-[#111111]"
+                  >
+                    <span>{leader.name}</span>
+                    {leader.mandal && (
+                      <span className="text-[#595959]">• {leader.mandal}</span>
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Complete Mandal Roster */}
           <div>

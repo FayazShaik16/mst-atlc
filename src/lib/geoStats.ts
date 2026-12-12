@@ -1,3 +1,8 @@
+export interface ApprovedLeaderEntry {
+  name: string;
+  mandal: string;
+}
+
 export interface GeoDistrictRecord {
   id: string;
   state: "AP" | "TS";
@@ -9,6 +14,8 @@ export interface GeoDistrictRecord {
   mandals: string[];
   leaderIdentified: boolean;
   mandalLeadersIdentified: number;
+  approvedLeaderName?: string;
+  approvedLeaders?: ApprovedLeaderEntry[];
   approvalStatus: "draft" | "approved";
   isVisible: boolean;
 }

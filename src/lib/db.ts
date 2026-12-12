@@ -76,6 +76,28 @@ export function getDb(): DatabaseSync {
     }
   }
 
+  const migration4Applied = db
+    .prepare("SELECT 1 FROM schema_migrations WHERE id = 4")
+    .get();
+  if (!migration4Applied) {
+    const migration4Path = path.join(
+      process.cwd(),
+      "db",
+      "migrations",
+      "004_approved_leaders.sql"
+    );
+    if (fs.existsSync(migration4Path)) {
+      try {
+        db.exec(fs.readFileSync(migration4Path, "utf8"));
+      } catch {
+        // Columns may already exist
+      }
+      db.prepare(
+        "INSERT OR IGNORE INTO schema_migrations (id, name, applied_at) VALUES (4, '004_approved_leaders.sql', ?)"
+      ).run(new Date().toISOString());
+    }
+  }
+
   const now = new Date().toISOString();
   db.prepare(
     "INSERT OR IGNORE INTO schema_migrations (id, name, applied_at) VALUES (1, '001_initial.sql', ?)"

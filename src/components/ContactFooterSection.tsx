@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Mail, ShieldAlert } from "lucide-react";
 import { NAV_ITEMS, PRIVACY_SUMMARY, SITE_META } from "@/data/siteContent";
+import { TE_CONTENT } from "@/data/teContent";
 import { useLang } from "@/lib/i18n";
 
 interface ContactFooterProps {
@@ -14,8 +15,10 @@ export function ContactFooterSection({
   verifiedEmail = "",
   verifiedPhone = "",
 }: ContactFooterProps) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const hasVerified = Boolean(verifiedEmail || verifiedPhone);
+  const privacyPoints =
+    lang === "te" ? TE_CONTENT.privacyPoints : PRIVACY_SUMMARY.points;
 
   const navLabelMap: Record<string, string> = {
     vision: t("navVision"),
@@ -113,7 +116,7 @@ export function ContactFooterSection({
                 {t("footerPrivacyTitle")}
               </h3>
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#595959]">
-                {PRIVACY_SUMMARY.points.map((point) => (
+                {privacyPoints.map((point) => (
                   <li key={point}>• {point}</li>
                 ))}
               </ul>
@@ -126,7 +129,9 @@ export function ContactFooterSection({
               <span>{t("networkDisclaimerText")}</span>
             </p>
             <p className="shrink-0 font-medium text-[#111111]">
-              {SITE_META.abbreviation} • {SITE_META.programmeIdentity}
+              {lang === "te"
+                ? `${t("brandName")} • ${t("joinHeroBadge")}`
+                : `${SITE_META.abbreviation} • ${SITE_META.programmeIdentity}`}
             </p>
           </div>
         </div>

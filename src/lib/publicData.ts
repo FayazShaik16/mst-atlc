@@ -72,6 +72,10 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
                 : (JSON.parse(String(r.mandals_json)) as string[]),
               leaderIdentified: Boolean(r.leader_identified),
               mandalLeadersIdentified: Number(r.mandal_leaders_identified),
+              approvedLeaderName: String(r.approved_leader_name || ""),
+              approvedLeaders: Array.isArray(r.approved_leaders_json)
+                ? (r.approved_leaders_json as Array<{ name: string; mandal: string }>)
+                : JSON.parse(String(r.approved_leaders_json || "[]")),
               approvalStatus: r.approval_status as "draft" | "approved",
               isVisible: Boolean(r.is_visible),
             }))
@@ -156,7 +160,9 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
   const geoRows = db
     .prepare(
       `SELECT id, state, zone, zone_te, name, name_te, hq, mandals_json,
-              leader_identified, mandal_leaders_identified, approval_status, is_visible
+              leader_identified, mandal_leaders_identified,
+              approved_leader_name, approved_leaders_json,
+              approval_status, is_visible
        FROM geo_districts
        WHERE approval_status = 'approved' AND is_visible = 1
        ORDER BY id ASC`
@@ -174,6 +180,11 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
     mandals: JSON.parse(String(r.mandals_json)) as string[],
     leaderIdentified: Number(r.leader_identified) === 1,
     mandalLeadersIdentified: Number(r.mandal_leaders_identified),
+    approvedLeaderName: String(r.approved_leader_name || ""),
+    approvedLeaders: JSON.parse(String(r.approved_leaders_json || "[]")) as Array<{
+      name: string;
+      mandal: string;
+    }>,
     approvalStatus: r.approval_status as "draft" | "approved",
     isVisible: Number(r.is_visible) === 1,
   }));

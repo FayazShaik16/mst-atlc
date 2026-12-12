@@ -18,13 +18,14 @@ import {
 import type { GeoDistrictRecord } from "@/lib/geoStats";
 import { useLang } from "@/lib/i18n";
 import { getMandalLabel } from "@/data/mandalsTe";
+import { TE_CONTENT } from "@/data/teContent";
 
 interface JoinUsClientProps {
   districts: GeoDistrictRecord[];
   eoiEnabled: boolean;
 }
 
-const CONTRIBUTION_OPTIONS = [
+const CONTRIBUTION_EN = [
   "Events & Operations",
   "Education & Knowledge",
   "Growth & Strategy",
@@ -36,7 +37,6 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
   const { lang, setLang, t } = useLang();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // 5-Step Form State (Preserved across steps & language switches)
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -53,7 +53,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
   const [motivation, setMotivation] = useState("");
   const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState(""); // Honeypot
+  const [website, setWebsite] = useState("");
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
@@ -71,7 +71,6 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
   const mandalRef = useRef<HTMLSelectElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
 
-  // Dependent District & Mandal filtering
   const availableDistricts = useMemo(() => {
     if (!stateName) return [];
     const code = stateName === "Andhra Pradesh" ? "AP" : "TS";
@@ -110,23 +109,14 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
 
     if (targetStep === 1) {
       if (!fullName.trim() || fullName.trim().length < 2) {
-        errs.fullName =
-          lang === "te"
-            ? "దయచేసి మీ పూర్తి పేరును నమోదు చేయండి."
-            : "Please enter your full name (minimum 2 characters).";
+        errs.fullName = t("errName");
       }
       const cleanPhone = phone.trim().replace(/\s+/g, "");
       if (!cleanPhone || !/^[+]?[\d-]{10,16}$/.test(cleanPhone)) {
-        errs.phone =
-          lang === "te"
-            ? "దయచేసి చెల్లుబాటు అయ్యే 10-15 అంకెల మొబైల్ నంబర్ నమోదు చేయండి."
-            : "Please enter a valid 10–15 digit mobile or WhatsApp number.";
+        errs.phone = t("errPhone");
       }
       if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-        errs.email =
-          lang === "te"
-            ? "దయచేసి చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామాను నమోదు చేయండి."
-            : "Please enter a valid email address.";
+        errs.email = t("errEmail");
       }
       setFieldErrors(errs);
       if (errs.fullName) nameRef.current?.focus();
@@ -136,15 +126,9 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
     }
 
     if (targetStep === 2) {
-      if (!stateName) {
-        errs.state = "Please select Andhra Pradesh or Telangana.";
-      }
-      if (!districtName) {
-        errs.district = "Please select your district.";
-      }
-      if (!mandalName) {
-        errs.mandal = "Please select your mandal.";
-      }
+      if (!stateName) errs.state = t("errState");
+      if (!districtName) errs.district = t("errDistrict");
+      if (!mandalName) errs.mandal = t("errMandal");
       setFieldErrors(errs);
       if (errs.state) stateRef.current?.focus();
       else if (errs.district) districtRef.current?.focus();
@@ -153,12 +137,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
     }
 
     if (targetStep === 4) {
-      if (!consent) {
-        errs.consent =
-          lang === "te"
-            ? "సమర్పించడానికి ముందు గోప్యతా సమ్మతి బాక్స్‌ను టిక్ చేయండి."
-            : "Please check the privacy consent declaration to continue.";
-      }
+      if (!consent) errs.consent = t("errConsent");
       setFieldErrors(errs);
       if (errs.consent) consentRef.current?.focus();
       return Object.keys(errs).length === 0;
@@ -212,42 +191,78 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
         setSuccessData({
           referenceId: data.referenceId || "",
           message:
-            data.message ||
-            "Your expression of interest has been successfully received.",
+            lang === "te"
+              ? "మీ వివరాలు విజయవంతంగా నమోదు చేయబడ్డాయి. మా బృందం త్వరలో మిమ్మల్ని సంప్రదిస్తుంది."
+              : data.message || "Your expression of interest has been successfully received.",
         });
       }
     } catch {
-      setSubmitError("Network error. Please check your connection and try again.");
+      setSubmitError(
+        lang === "te"
+          ? "నెట్‌వర్క్ లోపం. దయచేసి మళ్లీ ప్రయత్నించండి."
+          : "Network error. Please check your connection and try again."
+      );
     } finally {
       setSubmitting(false);
     }
   }
 
-  const stepLabels = [
-    { num: 1, title: lang === "te" ? "వ్యక్తిగత" : "Personal" },
-    { num: 2, title: lang === "te" ? "ప్రాంతీయ" : "Regional" },
-    { num: 3, title: lang === "te" ? "కమ్యూనిటీ" : "Community" },
-    { num: 4, title: lang === "te" ? "ఆసక్తి & సమ్మతి" : "Consent" },
-    { num: 5, title: lang === "te" ? "సమీక్ష" : "Review" },
+  const stepTitles = [
+    t("step1Title"),
+    t("step2Title"),
+    t("step3Title"),
+    t("step4Title"),
+    t("step5Title"),
+  ];
+
+  const areaOptions = CONTRIBUTION_EN.map((en, idx) => ({
+    value: en,
+    label: lang === "te" ? TE_CONTENT.contributionOptions[idx] : en,
+  }));
+
+  const whyCards = [
+    {
+      title: t("vision1Title"),
+      desc: t("vision1Summary"),
+      icon: Users,
+      style: "bg-[#FFFFFF] border border-[#111111]/10",
+    },
+    {
+      title: t("vision2Title"),
+      desc: t("vision2Summary"),
+      icon: MessageSquare,
+      style: "aeline-blue-card text-white",
+    },
+    {
+      title: t("vision3Title"),
+      desc: t("vision3Summary"),
+      icon: BookOpen,
+      style: "bg-[#F1F3F5]",
+    },
+    {
+      title: t("vision4Title"),
+      desc: t("vision4Summary"),
+      icon: TrendingUp,
+      style: "bg-[#D5FF63]",
+    },
   ];
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
-      {/* SECTION A — MINIMAL NAVIGATION */}
       <header className="sticky top-0 z-40 border-b border-[#F1F3F5] bg-[#FFFFFF]/90 backdrop-blur-md safe-top">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#087FC1] text-xs font-semibold text-white">
               MST
             </span>
-            <span className="text-sm font-semibold text-[#111111]">MST-ATLC</span>
+            <span className="text-sm font-semibold text-[#111111]">{t("brandName")}</span>
           </Link>
 
           <nav aria-label="Join Page Navigation" className="hidden lg:flex items-center gap-5 text-sm text-[#595959]">
             <Link href="/" className="hover:text-[#111111]">{t("navHome")}</Link>
+            <Link href="/maps" className="hover:text-[#111111]">{t("navMaps")}</Link>
+            <Link href="/directory" className="hover:text-[#111111]">{t("navDirectory")}</Link>
             <Link href="/#about" className="hover:text-[#111111]">{t("navAbout")}</Link>
-            <Link href="/#network" className="hover:text-[#111111]">{t("navNetwork")}</Link>
-            <Link href="/#region" className="hover:text-[#111111]">{t("brandSub")}</Link>
             <Link href="/#contact" className="hover:text-[#111111]">{t("navContact")}</Link>
           </nav>
 
@@ -280,16 +295,16 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
 
         {mobileMenuOpen && (
           <div className="border-t border-[#F1F3F5] bg-[#FFFFFF] px-4 py-4 space-y-2 lg:hidden">
-            <Link href="/" className="block py-2 text-sm font-medium text-[#111111]">Home</Link>
-            <Link href="/#about" className="block py-2 text-sm text-[#595959]">About Us</Link>
-            <Link href="/#network" className="block py-2 text-sm text-[#595959]">Leadership Network</Link>
-            <Link href="/#region" className="block py-2 text-sm text-[#595959]">AP &amp; Telangana</Link>
-            <Link href="/#contact" className="block py-2 text-sm text-[#595959]">Contact</Link>
+            <Link href="/" className="block py-2 text-sm font-medium text-[#111111]">{t("navHome")}</Link>
+            <Link href="/maps" className="block py-2 text-sm text-[#595959]">{t("navMaps")}</Link>
+            <Link href="/directory" className="block py-2 text-sm text-[#595959]">{t("navDirectory")}</Link>
+            <Link href="/#about" className="block py-2 text-sm text-[#595959]">{t("navAbout")}</Link>
+            <Link href="/#contact" className="block py-2 text-sm text-[#595959]">{t("navContact")}</Link>
           </div>
         )}
       </header>
 
-      {/* SECTION B — INTRODUCTORY HERO (Aeline Sky-Blue Rounded Container) */}
+      {/* Hero */}
       <section className="p-2 sm:p-4 bg-[#FFFFFF]">
         <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] aeline-hero-sky px-5 py-16 sm:py-24 text-center text-white">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -299,19 +314,17 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
           <div className="relative z-10 mx-auto max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/18 px-3.5 py-1 text-xs font-medium backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#D5FF63]" />
-              MST Leadership Connect – Get Together
+              {t("joinHeroBadge")}
             </span>
 
             <h1 className="mt-4 text-3xl sm:text-5xl font-light tracking-tight text-white">
-              {lang === "te" ? "మరింత పెద్ద ప్రయాణంలో భాగం అవ్వండి." : "Be Part of Something Bigger."}
+              {t("joinHeroTitle")}
             </h1>
             <p className="mt-2 text-xs sm:text-sm font-medium uppercase tracking-widest text-[#D5FF63]">
-              One Family. One Vision. One Leadership Network.
+              {t("joinHeroTagline")}
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-white/90 leading-relaxed">
-              {lang === "te"
-                ? "ఆంధ్రప్రదేశ్ మరియు తెలంగాణ అంతటా ఉన్న MST కమ్యూనిటీ నాయకులతో కనెక్ట్ అవ్వండి."
-                : "Connect with fellow MST community leaders across Andhra Pradesh and Telangana. Share ideas, strengthen regional connections and contribute to a growing network built on collaboration and collective growth."}
+              {t("joinHeroDesc")}
             </p>
 
             <div className="mt-8">
@@ -319,7 +332,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                 href="#eoi-form"
                 className="inline-flex min-h-[50px] items-center gap-2 rounded-full bg-[#D5FF63] px-7 text-base font-medium text-[#111111] shadow-lg transition-transform hover:bg-[#e1ff85] active:scale-[0.98]"
               >
-                {lang === "te" ? "మీ ఆసక్తిని తెలియజేయండి" : "Express Your Interest"}
+                {t("joinHeroCta")}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -327,45 +340,20 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
         </div>
       </section>
 
-      {/* SECTION C — WHY JOIN THE INITIATIVE? */}
+      {/* Why Join */}
       <section className="py-14 sm:py-20 bg-[#FFFFFF]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#0569A0]">
-              Why Join
+              {t("whyJoinEyebrow")}
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-normal text-[#111111]">
-              Built on collaboration and collective growth
+              {t("whyJoinHeading")}
             </h2>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                title: "Connect Leaders",
-                desc: "Build meaningful connections with fellow community leaders.",
-                icon: Users,
-                style: "bg-[#FFFFFF] border border-[#111111]/10",
-              },
-              {
-                title: "Strengthen Communication",
-                desc: "Encourage regional collaboration and information sharing.",
-                icon: MessageSquare,
-                style: "aeline-blue-card text-white",
-              },
-              {
-                title: "Share Knowledge",
-                desc: "Exchange experiences, ideas and opportunities.",
-                icon: BookOpen,
-                style: "bg-[#F1F3F5]",
-              },
-              {
-                title: "Grow Together",
-                desc: "Contribute to a connected and supportive leadership network.",
-                icon: TrendingUp,
-                style: "bg-[#D5FF63]",
-              },
-            ].map((card) => {
+            {whyCards.map((card) => {
               const Icon = card.icon;
               const isBlue = card.style.includes("aeline-blue-card");
               return (
@@ -389,18 +377,14 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
         </div>
       </section>
 
-      {/* SECTION D — MULTI-STEP EXPRESSION OF INTEREST FORM */}
+      {/* 5-Step Form */}
       <section id="eoi-form" className="bg-[#F8FAFC] py-14 sm:py-24 border-t border-[#F1F3F5]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="text-center">
             <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-[#111111]">
-              {lang === "te" ? "ఈ నెట్‌వర్క్‌ను కలిసి నిర్మిద్దాం." : "Let's Build This Network Together."}
+              {t("formHeading")}
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#595959]">
-              Tell us a little about yourself, your MST community involvement and your regional
-              connection. Your information will help us understand your interest in the MST-ATLC
-              initiative.
-            </p>
+            <p className="mt-3 text-sm sm:text-base text-[#595959]">{t("formDesc")}</p>
           </div>
 
           {!eoiEnabled ? (
@@ -408,15 +392,11 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
               <Lock className="h-5 w-5 shrink-0 text-[#0569A0] mt-0.5" aria-hidden="true" />
               <div className="text-sm text-[#595959]">
                 <p className="font-semibold text-[#111111]">
-                  Submissions Currently Paused by Owner
-                </p>
-                <p className="mt-1">
-                  Online expression-of-interest intake is temporarily disabled in Admin Settings.
+                  {lang === "te" ? "సబ్మిషన్స్ తాత్కాలికంగా నిలిపివేయబడ్డాయి" : "Submissions Currently Paused"}
                 </p>
               </div>
             </div>
           ) : successData ? (
-            /* DEDICATED SUBMISSION SUCCESS EXPERIENCE */
             <div
               role="status"
               className="mt-8 rounded-[28px] border border-[#111111]/10 bg-[#FFFFFF] p-8 sm:p-10 text-center shadow-sm"
@@ -425,7 +405,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                 <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
               </div>
               <h3 className="mt-5 text-2xl sm:text-3xl font-medium text-[#111111]">
-                {lang === "te" ? "సంప్రదించినందుకు ధన్యవాదాలు!" : "Thank You for Reaching Out!"}
+                {t("successHeading")}
               </h3>
               <p className="mx-auto mt-3 max-w-lg text-sm sm:text-base text-[#595959] leading-relaxed">
                 {successData.message}
@@ -434,7 +414,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
               {successData.referenceId && (
                 <div className="mt-6 inline-block rounded-2xl bg-[#F1F3F5] px-5 py-3">
                   <p className="text-[11px] uppercase tracking-wider text-[#595959]">
-                    Submission Reference ID
+                    {t("successRefLabel")}
                   </p>
                   <p className="mt-0.5 text-lg font-semibold text-[#0569A0]">
                     {successData.referenceId}
@@ -442,10 +422,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                 </div>
               )}
 
-              <p className="mt-5 text-xs text-[#595959]">
-                Note: Submitting an expression of interest does not guarantee automatic membership,
-                leadership appointment, or event admission.
-              </p>
+              <p className="mt-5 text-xs text-[#595959]">{t("successNote")}</p>
 
               <div className="mt-8">
                 <Link
@@ -453,26 +430,25 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#D5FF63] px-7 text-sm font-medium text-[#111111]"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  Return to Homepage
+                  {t("btnReturnHome")}
                 </Link>
               </div>
             </div>
           ) : (
             <div className="mt-8 rounded-[28px] border border-[#111111]/10 bg-[#FFFFFF] p-5 sm:p-8 shadow-xs">
-              {/* Progress Indicator */}
               <div aria-label="Form Progress" className="mb-8">
                 <div className="flex items-center justify-between text-xs text-[#595959] mb-2">
                   <span className="font-medium text-[#0569A0]">
-                    Step {step} of 5
+                    {t("stepOf")} {step} {t("ofSteps")}
                   </span>
-                  <span>{stepLabels[step - 1].title}</span>
+                  <span>{stepTitles[step - 1]}</span>
                 </div>
                 <div className="grid grid-cols-5 gap-1.5">
-                  {stepLabels.map((s) => (
+                  {[1, 2, 3, 4, 5].map((num) => (
                     <div
-                      key={s.num}
+                      key={num}
                       className={`h-2 rounded-full transition-colors ${
-                        s.num <= step ? "bg-[#087FC1]" : "bg-[#F1F3F5]"
+                        num <= step ? "bg-[#087FC1]" : "bg-[#F1F3F5]"
                       }`}
                     />
                   ))}
@@ -488,7 +464,6 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                 </div>
               )}
 
-              {/* Honeypot */}
               <input
                 type="text"
                 name="website"
@@ -500,16 +475,13 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                 aria-hidden="true"
               />
 
-              {/* STEP 01 — PERSONAL INFORMATION */}
               {step === 1 && (
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-[#111111]">
-                    Step 01 — Personal Information
-                  </h3>
+                  <h3 className="text-lg font-semibold text-[#111111]">{t("step1Title")}</h3>
 
                   <div>
                     <label htmlFor="j-name" className="block text-sm font-medium text-[#111111]">
-                      Full Name <span className="text-red-600">*</span>
+                      {t("lblFullName")} <span className="text-red-600">*</span>
                     </label>
                     <input
                       ref={nameRef}
@@ -518,7 +490,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Enter your full name"
+                      placeholder={t("phFullName")}
                       className="mt-1.5 w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
                     />
                     {fieldErrors.fullName && (
@@ -528,7 +500,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
 
                   <div>
                     <label htmlFor="j-phone" className="block text-sm font-medium text-[#111111]">
-                      Mobile / WhatsApp Number <span className="text-red-600">*</span>
+                      {t("lblPhone")} <span className="text-red-600">*</span>
                     </label>
                     <input
                       ref={phoneRef}
@@ -538,7 +510,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="e.g. 9876543210"
+                      placeholder={t("phPhone")}
                       className="mt-1.5 w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
                     />
                     {fieldErrors.phone && (
@@ -549,7 +521,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="j-email" className="block text-sm font-medium text-[#111111]">
-                        Email Address <span className="text-[#595959] font-normal">(Optional)</span>
+                        {t("lblEmail")} <span className="text-[#595959] font-normal">{t("lblOptional")}</span>
                       </label>
                       <input
                         ref={emailRef}
@@ -558,7 +530,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                         inputMode="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="name@example.com"
+                        placeholder={t("phEmail")}
                         className="mt-1.5 w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
                       />
                       {fieldErrors.email && (
@@ -568,7 +540,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
 
                     <div>
                       <label htmlFor="j-lang" className="block text-sm font-medium text-[#111111]">
-                        Preferred Language
+                        {t("lblPreferredLang")}
                       </label>
                       <select
                         id="j-lang"
@@ -579,23 +551,20 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                         className="mt-1.5 w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
                       >
                         <option value="en">English</option>
-                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="te">తెలుగు</option>
                       </select>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* STEP 02 — REGIONAL INFORMATION (State -> District -> Mandal) */}
               {step === 2 && (
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-[#111111]">
-                    Step 02 — Regional Information
-                  </h3>
+                  <h3 className="text-lg font-semibold text-[#111111]">{t("step2Title")}</h3>
 
                   <div>
                     <label htmlFor="j-state" className="block text-sm font-medium text-[#111111]">
-                      State <span className="text-red-600">*</span>
+                      {t("lblState")} <span className="text-red-600">*</span>
                     </label>
                     <select
                       ref={stateRef}
@@ -612,9 +581,9 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                       }}
                       className="mt-1.5 w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
                     >
-                      <option value="">Select state...</option>
-                      <option value="Andhra Pradesh">Andhra Pradesh (28 Districts)</option>
-                      <option value="Telangana">Telangana (33 Districts)</option>
+                      <option value="">{t("phSelectState")}</option>
+                      <option value="Andhra Pradesh">{t("stateAP")}</option>
+                      <option value="Telangana">{t("stateTS")}</option>
                     </select>
                     {fieldErrors.state && (
                       <p className="mt-1 text-xs text-red-700">{fieldErrors.state}</p>
@@ -624,7 +593,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                   {stateName && (
                     <div className="space-y-2">
                       <label htmlFor="j-dist" className="block text-sm font-medium text-[#111111]">
-                        District <span className="text-red-600">*</span>
+                        {t("lblDistrict")} <span className="text-red-600">*</span>
                       </label>
                       <div className="relative">
                         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#595959]" />
@@ -632,8 +601,8 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                           type="search"
                           value={districtSearch}
                           onChange={(e) => setDistrictSearch(e.target.value)}
-                          placeholder="Filter districts..."
-                          aria-label="Filter districts"
+                          placeholder={t("phFilterDistricts")}
+                          aria-label={t("phFilterDistricts")}
                           className="w-full min-h-[44px] rounded-xl border border-[#111111]/10 bg-[#FFFFFF] pl-10 pr-3 text-base"
                         />
                       </div>
@@ -649,13 +618,11 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                         className="w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
                       >
                         <option value="">
-                          {availableDistricts.length === 0
-                            ? "No matching districts"
-                            : "Select district..."}
+                          {availableDistricts.length === 0 ? t("noMatches") : t("phSelectDistrict")}
                         </option>
                         {availableDistricts.map((d) => (
                           <option key={d.id} value={d.name}>
-                            {lang === "te" ? `${d.nameTe} (${d.name})` : d.name}
+                            {lang === "te" ? d.nameTe : d.name}
                           </option>
                         ))}
                       </select>
@@ -668,7 +635,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                   {selectedDistrictObj && (
                     <div className="space-y-2">
                       <label htmlFor="j-mandal" className="block text-sm font-medium text-[#111111]">
-                        Mandal <span className="text-red-600">*</span>
+                        {t("lblMandal")} <span className="text-red-600">*</span>
                       </label>
                       <div className="relative">
                         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#595959]" />
@@ -676,8 +643,8 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                           type="search"
                           value={mandalSearch}
                           onChange={(e) => setMandalSearch(e.target.value)}
-                          placeholder="Filter mandals..."
-                          aria-label="Filter mandals"
+                          placeholder={t("phFilterMandals")}
+                          aria-label={t("phFilterMandals")}
                           className="w-full min-h-[44px] rounded-xl border border-[#111111]/10 bg-[#FFFFFF] pl-10 pr-3 text-base"
                         />
                       </div>
@@ -689,9 +656,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                         className="w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
                       >
                         <option value="">
-                          {availableMandals.length === 0
-                            ? "No matching mandals"
-                            : "Select mandal..."}
+                          {availableMandals.length === 0 ? t("noMatches") : t("phSelectMandal")}
                         </option>
                         {availableMandals.map((m) => (
                           <option key={m} value={m}>
@@ -707,41 +672,36 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                 </div>
               )}
 
-              {/* STEP 03 — MST COMMUNITY & BACKGROUND */}
               {step === 3 && (
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-[#111111]">
-                    Step 03 — Community &amp; Involvement
-                  </h3>
+                  <h3 className="text-lg font-semibold text-[#111111]">{t("step3Title")}</h3>
 
                   <div>
                     <label htmlFor="j-rank" className="block text-sm font-medium text-[#111111]">
-                      Current MST Involvement / Rank{" "}
-                      <span className="text-[#595959] font-normal">(Optional)</span>
+                      {t("lblRank")} <span className="text-[#595959] font-normal">{t("lblOptional")}</span>
                     </label>
                     <input
                       id="j-rank"
                       type="text"
                       value={mstRank}
                       onChange={(e) => setMstRank(e.target.value)}
-                      placeholder="e.g., Avengers & Above, Active Community Contributor"
+                      placeholder={t("phRank")}
                       className="mt-1.5 w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
                     />
                   </div>
 
                   <div>
                     <p className="block text-sm font-medium text-[#111111] mb-2">
-                      Areas of Interest{" "}
-                      <span className="text-[#595959] font-normal">(Optional)</span>
+                      {t("lblAreas")} <span className="text-[#595959] font-normal">{t("lblOptional")}</span>
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      {CONTRIBUTION_OPTIONS.map((area) => {
-                        const active = selectedAreas.includes(area);
+                      {areaOptions.map((opt) => {
+                        const active = selectedAreas.includes(opt.value);
                         return (
                           <button
-                            key={area}
+                            key={opt.value}
                             type="button"
-                            onClick={() => toggleArea(area)}
+                            onClick={() => toggleArea(opt.value)}
                             aria-pressed={active}
                             className={`min-h-[42px] rounded-full px-4 text-xs sm:text-sm font-medium transition-colors ${
                               active
@@ -749,7 +709,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                                 : "bg-[#F1F3F5] text-[#595959] hover:text-[#111111]"
                             }`}
                           >
-                            {area}
+                            {opt.label}
                           </button>
                         );
                       })}
@@ -758,17 +718,13 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                 </div>
               )}
 
-              {/* STEP 04 — INTEREST & CONSENT */}
               {step === 4 && (
                 <div className="space-y-5">
-                  <h3 className="text-lg font-semibold text-[#111111]">
-                    Step 04 — Interest &amp; Privacy Consent
-                  </h3>
+                  <h3 className="text-lg font-semibold text-[#111111]">{t("step4Title")}</h3>
 
                   <div>
                     <label htmlFor="j-motivation" className="block text-sm font-medium text-[#111111]">
-                      Why would you like to connect with MST-ATLC?{" "}
-                      <span className="text-[#595959] font-normal">(Optional)</span>
+                      {t("lblMotivation")} <span className="text-[#595959] font-normal">{t("lblOptional")}</span>
                     </label>
                     <textarea
                       id="j-motivation"
@@ -776,30 +732,14 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                       maxLength={1000}
                       value={motivation}
                       onChange={(e) => setMotivation(e.target.value)}
-                      placeholder="Share your thoughts, experience, or how you hope to contribute..."
+                      placeholder={t("phMotivation")}
                       className="mt-1.5 w-full rounded-xl border border-[#111111]/15 bg-[#F8FAFC] p-4 text-base"
                     />
                   </div>
 
                   <div className="rounded-2xl bg-[#F8FAFC] border border-[#111111]/10 p-4 text-xs sm:text-sm text-[#595959] space-y-2">
-                    <p className="font-semibold text-[#111111]">
-                      Privacy &amp; Data-Use Declaration
-                    </p>
-                    <p>
-                      Your details are collected solely to evaluate interest in the informal
-                      MST-ATLC leadership network and communicate initiative updates. Only
-                      authorised MST-ATLC administrators can access submissions; data is never
-                      published publicly. Submitting this form does not confer membership or
-                      appointment. View our{" "}
-                      <Link href="/#privacy" className="text-[#0569A0] underline">
-                        Privacy Notice
-                      </Link>{" "}
-                      or{" "}
-                      <Link href="/#contact" className="text-[#0569A0] underline">
-                        Contact
-                      </Link>
-                      .
-                    </p>
+                    <p className="font-semibold text-[#111111]">{t("privacyDeclTitle")}</p>
+                    <p>{t("privacyDeclBody")}</p>
                   </div>
 
                   <label className="flex min-h-[48px] items-start gap-3 rounded-xl border border-[#111111]/15 bg-[#FFFFFF] p-3.5 text-sm text-[#111111] cursor-pointer">
@@ -811,9 +751,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                       className="mt-1 h-4 w-4 rounded border-[#111111]/30"
                     />
                     <span>
-                      I have read the Privacy &amp; Data-Use Declaration and explicitly consent to
-                      authorised MST-ATLC administrators reviewing my submission.{" "}
-                      <span className="text-red-600">*</span>
+                      {t("consentCheckboxText")} <span className="text-red-600">*</span>
                     </span>
                   </label>
                   {fieldErrors.consent && (
@@ -822,20 +760,17 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                 </div>
               )}
 
-              {/* STEP 05 — REVIEW & SUBMIT */}
               {step === 5 && (
                 <div className="space-y-5">
-                  <h3 className="text-lg font-semibold text-[#111111]">
-                    Step 05 — Review &amp; Submit
-                  </h3>
+                  <h3 className="text-lg font-semibold text-[#111111]">{t("step5Title")}</h3>
 
                   <div className="space-y-3 text-sm">
                     <div className="rounded-2xl bg-[#F8FAFC] p-4 flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-medium text-[#0569A0]">Personal Information</p>
+                        <p className="text-xs font-medium text-[#0569A0]">{t("step1Title")}</p>
                         <p className="mt-1 font-medium text-[#111111]">{fullName}</p>
                         <p className="text-[#595959]">
-                          {phone} {email ? `• ${email}` : ""} ({preferredLanguage.toUpperCase()})
+                          {phone} {email ? `• ${email}` : ""} ({preferredLanguage === "te" ? "తెలుగు" : "EN"})
                         </p>
                       </div>
                       <button
@@ -843,35 +778,47 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                         onClick={() => setStep(1)}
                         className="text-xs font-medium text-[#0569A0] hover:underline py-1"
                       >
-                        Edit
+                        {t("btnEdit")}
                       </button>
                     </div>
 
                     <div className="rounded-2xl bg-[#F8FAFC] p-4 flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-medium text-[#0569A0]">Regional Information</p>
+                        <p className="text-xs font-medium text-[#0569A0]">{t("step2Title")}</p>
                         <p className="mt-1 font-medium text-[#111111]">
-                          {mandalName}, {districtName}
+                          {getMandalLabel(mandalName, lang)},{" "}
+                          {lang === "te" && selectedDistrictObj
+                            ? selectedDistrictObj.nameTe
+                            : districtName}
                         </p>
-                        <p className="text-[#595959]">{stateName}</p>
+                        <p className="text-[#595959]">
+                          {stateName === "Andhra Pradesh" ? t("stateAP") : t("stateTS")}
+                        </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => setStep(2)}
                         className="text-xs font-medium text-[#0569A0] hover:underline py-1"
                       >
-                        Edit
+                        {t("btnEdit")}
                       </button>
                     </div>
 
                     <div className="rounded-2xl bg-[#F8FAFC] p-4 flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-medium text-[#0569A0]">Community &amp; Interest</p>
-                        <p className="mt-1 text-[#111111]">
-                          Rank: {mstRank || "Not specified"}
-                        </p>
+                        <p className="text-xs font-medium text-[#0569A0]">{t("step3Title")}</p>
+                        <p className="mt-1 text-[#111111]">{mstRank || "—"}</p>
                         <p className="text-[#595959]">
-                          Areas: {selectedAreas.length > 0 ? selectedAreas.join(", ") : "None selected"}
+                          {selectedAreas.length > 0
+                            ? selectedAreas
+                                .map((a) => {
+                                  const idx = CONTRIBUTION_EN.indexOf(a as (typeof CONTRIBUTION_EN)[number]);
+                                  return lang === "te" && idx >= 0
+                                    ? TE_CONTENT.contributionOptions[idx]
+                                    : a;
+                                })
+                                .join(", ")
+                            : "—"}
                         </p>
                         {motivation && <p className="mt-1 text-[#595959]">{motivation}</p>}
                       </div>
@@ -880,14 +827,13 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                         onClick={() => setStep(3)}
                         className="text-xs font-medium text-[#0569A0] hover:underline py-1"
                       >
-                        Edit
+                        {t("btnEdit")}
                       </button>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* Navigation Footer */}
               <div className="mt-8 flex items-center justify-between gap-3 pt-5 border-t border-[#F1F3F5]">
                 {step > 1 ? (
                   <button

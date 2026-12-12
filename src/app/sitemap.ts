@@ -10,6 +10,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${siteUrl}/maps`,
+      lastModified: new Date("2026-12-12"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/directory`,
+      lastModified: new Date("2026-12-12"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${siteUrl}/join-us`,
       lastModified: new Date("2026-12-12"),
       changeFrequency: "weekly",

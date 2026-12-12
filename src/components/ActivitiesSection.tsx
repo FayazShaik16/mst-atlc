@@ -2,13 +2,15 @@
 
 import { Sparkles, Coffee, Lightbulb, MessageCircle, Calendar } from "lucide-react";
 import { ACTIVITIES_LIST } from "@/data/siteContent";
+import { TE_CONTENT } from "@/data/teContent";
 import { useLang } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 const ACTIVITY_ICONS = [Sparkles, Coffee, Lightbulb, MessageCircle, Calendar];
 
 export function ActivitiesSection() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const list = lang === "te" ? TE_CONTENT.activities : ACTIVITIES_LIST;
 
   return (
     <section id="activities" className="bg-[#F8FAFC] py-16 sm:py-24 border-y border-[#F1F3F5]">
@@ -27,7 +29,7 @@ export function ActivitiesSection() {
 
         {/* Mobile: Horizontal snap-scroll; Tablet/Desktop: 3+2 Bento Grid */}
         <div className="mt-10 flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory md:grid md:grid-cols-6 md:overflow-visible md:pb-0">
-          {ACTIVITIES_LIST.map((item, idx) => {
+          {list.map((item, idx) => {
             const Icon = ACTIVITY_ICONS[idx % ACTIVITY_ICONS.length];
             const spanClass = idx < 3 ? "md:col-span-2" : "md:col-span-3";
             const isLime = idx === 2;
