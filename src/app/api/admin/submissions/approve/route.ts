@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
 import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
 import { ensureSupabaseGeoDistrictsSeeded } from "@/lib/supabaseGeoSeed";
+import { sendLeaderAppointmentEmail } from "@/lib/mailer";
 
 interface ApprovedLeaderEntry {
   name: string;
@@ -89,7 +90,7 @@ export async function POST(request: Request) {
     const supabase = getSupabaseAdmin();
     const { data: sub, error: subErr } = await supabase
       .from("interest_submissions")
-      .select("id, full_name, city, state, district, mandal, status, admin_notes")
+      .select("id, full_name, email, city, state, district, mandal, status, admin_notes")
       .eq("id", submissionId)
       .single();
 
@@ -211,12 +212,32 @@ export async function POST(request: Request) {
       `${submissionId} -> ${matched.id} (${roleType})`
     );
 
+    const mailResult = await sendLeaderAppointmentEmail({
+      to: sub.email,
+      fullName: sub.full_name,
+      roleType,
+      districtName: matched.name,
+      mandalName: sub.mandal || sub.city || "",
+      stateName: sub.state || matched.state,
+    });
+
+    await logAudit(
+      auth.admin.email,
+      mailResult.sent
+        ? "LEADER_APPOINTMENT_EMAIL_SENT"
+        : "LEADER_APPOINTMENT_EMAIL_SKIPPED",
+      `${sub.email || "no-email"} -> ${matched.name} (${mailResult.provider || mailResult.reason || "ok"})`
+    );
+
     return NextResponse.json({
       ok: true,
       districtId: matched.id,
       districtName: matched.name,
       approvedLeaderName: newApprovedLeaderName,
       approvedLeaders: updatedLeaders,
+      emailSent: mailResult.sent,
+      emailTo: sub.email || "",
+      emailReason: mailResult.reason || "",
     });
   }
 
@@ -224,12 +245,13 @@ export async function POST(request: Request) {
   const db = getDb();
   const sub = db
     .prepare(
-      "SELECT id, full_name, city, state, district, mandal, status, admin_notes FROM interest_submissions WHERE id = ?"
+      "SELECT id, full_name, email, city, state, district, mandal, status, admin_notes FROM interest_submissions WHERE id = ?"
     )
     .get(submissionId) as
     | {
         id: string;
         full_name: string;
+        email: string;
         city: string;
         state: string;
         district: string;
@@ -353,11 +375,31 @@ export async function POST(request: Request) {
     `${submissionId} -> ${matched.id} (${roleType})`
   );
 
+  const mailResult = await sendLeaderAppointmentEmail({
+    to: sub.email,
+    fullName: sub.full_name,
+    roleType,
+    districtName: matched.name,
+    mandalName: sub.mandal || sub.city || "",
+    stateName: sub.state || matched.state,
+  });
+
+  await logAudit(
+    auth.admin.email,
+    mailResult.sent
+      ? "LEADER_APPOINTMENT_EMAIL_SENT"
+      : "LEADER_APPOINTMENT_EMAIL_SKIPPED",
+    `${sub.email || "no-email"} -> ${matched.name} (${mailResult.provider || mailResult.reason || "ok"})`
+  );
+
   return NextResponse.json({
     ok: true,
     districtId: matched.id,
     districtName: matched.name,
     approvedLeaderName: newApprovedLeaderName,
     approvedLeaders: updatedLeaders,
+    emailSent: mailResult.sent,
+    emailTo: sub.email || "",
+    emailReason: mailResult.reason || "",
   });
 }

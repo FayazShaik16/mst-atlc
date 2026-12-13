@@ -89,6 +89,9 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
       const data = (await res.json()) as {
         ok?: boolean;
         districtName?: string;
+        emailSent?: boolean;
+        emailTo?: string;
+        emailReason?: string;
         error?: string;
       };
       if (!res.ok || !data.ok) {
@@ -99,9 +102,12 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
       } else {
         setStatus("Contacted");
         await load();
+        const emailNote = data.emailSent
+          ? ` Appointment email sent to ${data.emailTo}.`
+          : ` (Email not sent: ${data.emailReason || "no email address"})`;
         setApproveFeedback({
           type: "success",
-          message: `Approved and synced ${selected.full_name} to ${data.districtName} on the public map.`,
+          message: `Approved and synced ${selected.full_name} to ${data.districtName} on the public map.${emailNote}`,
         });
       }
     } catch {
