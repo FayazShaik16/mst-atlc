@@ -14,6 +14,8 @@ export function Navbar() {
 
   const navLabelMap: Record<string, string> = {
     vision: t("navVision"),
+    mission: t("navMission"),
+    aspiration: t("navAspiration"),
     region: t("navRegions"),
     about: t("navAbout"),
     network: t("navNetwork"),

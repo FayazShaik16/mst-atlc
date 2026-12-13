@@ -2,10 +2,12 @@ export type Lang = "en" | "te";
 
 export const EN_DICT = {
   // Navigation & Global
-  brandName: "APTL",
+  brandName: "APTLC",
   brandSub: "AP & Telangana",
   navHome: "Home",
   navVision: "Vision",
+  navMission: "Mission",
+  navAspiration: "Aspiration",
   navRegions: "Maps & Directory",
   navAbout: "About",
   navNetwork: "Network",
@@ -17,38 +19,41 @@ export const EN_DICT = {
   joinInitiative: "Join Us",
   langSwitchLabel: "తెలుగు",
   navigationLabel: "Navigation",
-  informalStatusBadge: "Informal, Community-Led Leadership Initiative",
+  informalStatusBadge: "Organized Leadership Network • AP & Telangana",
 
   // Hero
-  heroInitiativeFull: "APTL — AP & Telangana Leadership Council",
-  heroTitleLead: "One Family. One Vision.",
-  heroTitleAccent: "One Leadership Network.",
+  heroInitiativeFull: "Andhra Pradesh & Telangana Leadership Council (APTLC)",
+  heroMainHeadline: "Building Leaders. Connecting Communities. Creating the Future.",
+  heroSupportingHeadline: "One Vision. Two States. One Leadership Family.",
+  heroTitleLead: "Building Leaders. Connecting Communities.",
+  heroTitleAccent: "Creating the Future.",
   heroSubtitle:
-    "Connecting active APTL community leaders across Andhra Pradesh and Telangana to build trust, exchange knowledge, and grow together.",
+    "APTLC is committed to building an organized, empowered, and accountable leadership network across every district, mandal, and village of Andhra Pradesh and Telangana.",
+  heroClosingStatement: "Together We Lead. Together We Grow.",
   heroPrimaryCta: "Join Us",
   heroSecondaryCta: "Explore Vision",
-  heroCard1Eyebrow: "Founding Retreat",
-  heroCard1Value: "Visakhapatnam",
-  heroCard1Meta: "Confirmed Venue • 2026",
-  heroCard2Eyebrow: "Initial Cohort",
-  heroCard2Value: "20–30 Leaders",
-  heroCard2Meta: "Avengers & Above + Active Contributors",
-  heroCard3Eyebrow: "Regional Scope",
+  heroCard1Eyebrow: "Retreat Venue",
+  heroCard1Value: "RB Resorts, Chirala",
+  heroCard1Meta: "Andhra Pradesh, India",
+  heroCard2Eyebrow: "Event Dates",
+  heroCard2Value: "7–9 Dec 2027",
+  heroCard2Meta: "3 Days • ~30 Active Leaders",
+  heroCard3Eyebrow: "Organisational Scope",
   heroCard3Value: "AP & Telangana",
-  heroCard3Meta: "All 61 Districts Connected",
-  heroCard4Eyebrow: "Future Rhythm",
-  heroCard4Value: "~Every 2 Months",
-  heroCard4Meta: "Different Cities Considered",
+  heroCard3Meta: "State → District → Mandal → Village",
+  heroCard4Eyebrow: "Retreat Registration",
+  heroCard4Value: "Registration Closed",
+  heroCard4Meta: "aptlc.connect@gmail.com",
 
   // Trust Strip
-  trust1Label: "Two States",
-  trust1Value: "Andhra Pradesh & Telangana",
-  trust2Label: "Starting Point",
-  trust2Value: "Informal & Community-Led",
-  trust3Label: "First Gathering",
-  trust3Value: "Visakhapatnam (Vizag)",
-  trust4Label: "Selection Principle",
-  trust4Value: "Contribution Over Rank Alone",
+  trust1Label: "Event",
+  trust1Value: "MST Leadership Connect – Get Together",
+  trust2Label: "Venue / Property",
+  trust2Value: "RB Resorts, Chirala, AP",
+  trust3Label: "Event Dates",
+  trust3Value: "7–9 December 2027 (3 Days)",
+  trust4Label: "Expected Participation",
+  trust4Value: "Approximately 30 Active Leaders",
 
   // Vision Section
   visionEyebrow: "Our Vision",
@@ -102,14 +107,33 @@ export const EN_DICT = {
   networkCta: "Join the Leadership Connect",
 
   // Retreat Section
-  retreatEyebrow: "First Gathering",
-  retreatHeading: "APTL Founding Leadership Retreat – 2026",
+  retreatEyebrow: "Official Retreat Event",
+  retreatHeading: "MST Leadership Connect – Get Together",
   retreatDesc:
-    "Our inaugural two-night, two-day retreat in Visakhapatnam (Vizag) is designed for deep relationship building, open dialogue, and shared vision.",
-  retreatConfirmedBadge: "Confirmed Baseline Details",
-  retreatPendingBadge: "Pending Owner Confirmation",
+    "Organised by APTLC at RB Resorts, Chirala, Andhra Pradesh from 7th to 9th December 2027 (3 days) for approximately 30 active leaders.",
+  retreatConfirmedBadge: "Official Event Details",
+  retreatPendingBadge: "Additional Updates",
   retreatPendingNote:
-    "Unconfirmed logistics are intentionally withheld until finalised and approved by the initiative owner.",
+    "For event-related enquiries, please contact aptlc.connect@gmail.com.",
+  retreatRegClosedBadge: "Registration Closed",
+  retreatRegClosedTitle: "Registration Completed",
+  retreatRegClosedBody:
+    "Registration for MST Leadership Connect – Get Together has been completed. For event-related enquiries, please contact aptlc.connect@gmail.com.",
+  retreatDatesLabel: "Event Dates",
+  retreatDatesValue: "7th – 9th December 2027",
+  retreatDurationValue: "Duration: 3 days",
+  retreatVenueLabel: "Venue / Property",
+  retreatLocationValue: "Chirala, Andhra Pradesh, India",
+  retreatContributionLabel: "Cost / Contribution",
+  retreatContributionValue: "₹5,000 per person",
+  retreatPerPersonNote: "Contribution per participant",
+  retreatParticipationLabel: "Expected Participation",
+  retreatParticipationValue: "~30 Active Leaders",
+  retreatExpectedNote: "Approximately 30 active leaders",
+  retreatIllustrativeTag: "Location Preview",
+  retreatVenueNote:
+    "Scheduled venue: RB Resorts, Chirala, Andhra Pradesh, India (7–9 December 2027).",
+  retreatEnquiryLabel: "Event Enquiries",
 
   // Activities Section
   activitiesEyebrow: "Activities & Experience",
@@ -121,24 +145,25 @@ export const EN_DICT = {
   journeyEyebrow: "The Future Journey",
   journeyHeading: "Four stages of collective growth",
   journeyDesc:
-    "From an informal founding retreat in Visakhapatnam to an enduring two-state leadership network.",
+    "From MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December 2027) to an enduring two-state leadership network.",
 
   // Homepage Join Banner
   joinBannerEyebrow: "Join the Initiative",
   joinBannerHeading: "Join our growing leadership network",
   joinBannerDesc:
-    "Intended for active APTL community leaders across Andhra Pradesh and Telangana. Complete our dedicated expression-of-interest form to share your regional connection and areas of interest.",
+    "Intended for active community leaders across Andhra Pradesh and Telangana. Complete our dedicated expression-of-interest form to share your regional connection and areas of interest.",
   joinBannerCta: "Join Us",
 
   // Contact & Footer
   contactEyebrow: "Contact",
-  contactHeading: "Verified communication channels",
+  contactHeading: "Official communication channel",
   contactDesc:
-    "Per project governance, only owner-verified email, phone, WhatsApp, or official social channels may be published here. No unverified or placeholder contact details are displayed.",
-  contactPendingTitle: "Owner Contact Details Pending",
+    "For enquiries regarding APTLC or MST Leadership Connect – Get Together, please reach out to our official email address.",
+  contactPendingTitle: "Official APTLC Email",
   contactPendingBody:
-    "Verified community contact links will be published here immediately upon owner sign-off.",
-  contactVerifiedTitle: "Verified Community Contact",
+    "For enquiries, please contact aptlc.connect@gmail.com.",
+  contactVerifiedTitle: "Official Contact",
+  contactEmailLabel: "Email:",
   footerExplore: "Explore",
   footerPrivacyTitle: "Privacy, Consent & Governance Notice",
 
@@ -322,10 +347,12 @@ export const EN_DICT = {
 
 export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   // Navigation & Global
-  brandName: "ఏపీటీఎల్ (APTL)",
+  brandName: "APTLC",
   brandSub: "ఏపీ & తెలంగాణ",
   navHome: "హోమ్",
-  navVision: "మా దార్శనికత",
+  navVision: "మా విజన్",
+  navMission: "మా మిషన్",
+  navAspiration: "ఆకాంక్ష",
   navRegions: "మ్యాప్స్ & డైరెక్టరీ",
   navAbout: "మా గురించి",
   navNetwork: "నెట్‌వర్క్",
@@ -337,38 +364,41 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   joinInitiative: "జాయిన్ అవ్వండి",
   langSwitchLabel: "English",
   navigationLabel: "నావిగేషన్",
-  informalStatusBadge: "కమ్యూనిటీ ఆధారిత లీడర్‌షిప్ నెట్‌వర్క్",
+  informalStatusBadge: "వ్యవస్థీకృత లీడర్‌షిప్ నెట్‌వర్క్ • ఏపీ & తెలంగాణ",
 
   // Hero
-  heroInitiativeFull: "ఏపీటీఎల్ ఏపీ & తెలంగాణ లీడర్‌షిప్ కౌన్సిల్",
-  heroTitleLead: "ఒకే కుటుంబం. ఒకే దార్శనికత.",
-  heroTitleAccent: "ఒకే లీడర్‌షిప్ నెట్‌వర్క్.",
+  heroInitiativeFull: "ఆంధ్రప్రదేశ్ & తెలంగాణ లీడర్‌షిప్ కౌన్సిల్ (APTLC)",
+  heroMainHeadline: "లీడర్స్‌ను నిర్మిద్దాం. కమ్యూనిటీలను కనెక్ట్ చేద్దాం. భవిష్యత్తును సృష్టిద్దాం.",
+  heroSupportingHeadline: "ఒకే విజన్. రెండు రాష్ట్రాలు. ఒకే లీడర్‌షిప్ కుటుంబం.",
+  heroTitleLead: "లీడర్స్‌ను నిర్మిద్దాం. కమ్యూనిటీలను కనెక్ట్ చేద్దాం.",
+  heroTitleAccent: "భవిష్యత్తును సృష్టిద్దాం.",
   heroSubtitle:
-    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ ఏపీటీఎల్ బ్లాక్‌చెయిన్ కమ్యూనిటీ లీడర్స్ అందరినీ కలిపి, పరస్పర నమ్మకాన్ని పెంచుకుంటూ, జ్ఞానాన్ని పంచుకోవడానికి మరియు కలిసి ఎదగడానికి ఏర్పాటు చేసిన వేదిక.",
+    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని ప్రతి జిల్లా, మండలం మరియు గ్రామంలో వ్యవస్థీకృతమైన, శక్తివంతమైన మరియు జవాబుదారీతనంతో కూడిన లీడర్‌షిప్ నెట్‌వర్క్‌ను నిర్మించడానికి APTLC కట్టుబడి ఉంది.",
+  heroClosingStatement: "కలిసి నడిపిద్దాం. కలిసి ఎదుగుదాం.",
   heroPrimaryCta: "జాయిన్ అవ్వండి",
   heroSecondaryCta: "విజన్ చూడండి",
-  heroCard1Eyebrow: "మొదటి రిట్రీట్",
-  heroCard1Value: "విశాఖపట్నం",
-  heroCard1Meta: "ఖరారైన వేదిక • 2026",
-  heroCard2Eyebrow: "మొదటి బ్యాచ్",
-  heroCard2Value: "20–30 లీడర్స్",
-  heroCard2Meta: "అవెంజర్స్ & ఆపై స్థాయి + యాక్టివ్ సభ్యులు",
-  heroCard3Eyebrow: "ప్రాంతీయ పరిధి",
+  heroCard1Eyebrow: "రిట్రీట్ వేదిక",
+  heroCard1Value: "RB Resorts, చీరాల",
+  heroCard1Meta: "ఆంధ్రప్రదేశ్, భారతదేశం",
+  heroCard2Eyebrow: "ఈవెంట్ తేదీలు",
+  heroCard2Value: "7–9 డిసెంబర్ 2027",
+  heroCard2Meta: "3 రోజులు • ~30 యాక్టివ్ లీడర్స్",
+  heroCard3Eyebrow: "సంస్థాగత పరిధి",
   heroCard3Value: "ఏపీ & తెలంగాణ",
-  heroCard3Meta: "మొత్తం 61 జిల్లాలు కనెక్ట్ అయ్యాయి",
-  heroCard4Eyebrow: "భవిష్యత్ ప్రణాళిక",
-  heroCard4Value: "~ప్రతి 2 నెలలకు",
-  heroCard4Meta: "వివిధ నగరాల్లో మీటింగ్స్",
+  heroCard3Meta: "రాష్ట్రం → జిల్లా → మండలం → గ్రామం",
+  heroCard4Eyebrow: "రిట్రీట్ రిజిస్ట్రేషన్",
+  heroCard4Value: "రిజిస్ట్రేషన్ క్లోజ్ అయింది",
+  heroCard4Meta: "aptlc.connect@gmail.com",
 
   // Trust Strip
-  trust1Label: "రెండు రాష్ట్రాలు",
-  trust1Value: "ఆంధ్రప్రదేశ్ & తెలంగాణ",
-  trust2Label: "ప్రారంభ స్థితి",
-  trust2Value: "ఇన్ఫార్మల్ & కమ్యూనిటీ-లెడ్",
-  trust3Label: "మొదటి సమావేశం",
-  trust3Value: "విశాఖపట్నం (వైజాగ్)",
-  trust4Label: "ఎంపిక సూత్రం",
-  trust4Value: "ర్యాంక్ కంటే కృషికి ప్రాధాన్యత",
+  trust1Label: "ఈవెంట్",
+  trust1Value: "MST Leadership Connect – Get Together",
+  trust2Label: "రిసార్ట్ / వేదిక",
+  trust2Value: "RB Resorts, చీరాల, ఏపీ",
+  trust3Label: "ఈవెంట్ తేదీలు",
+  trust3Value: "7–9 డిసెంబర్ 2027 (3 రోజులు)",
+  trust4Label: "అంచనా భాగస్వామ్యం",
+  trust4Value: "సుమారు 30 మంది యాక్టివ్ లీడర్స్",
 
   // Vision Section
   visionEyebrow: "మా దార్శనికత",
@@ -422,14 +452,33 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   networkCta: "లీడర్‌షిప్ కనెక్ట్‌లో జాయిన్ అవ్వండి",
 
   // Retreat Section
-  retreatEyebrow: "మొదటి సమావేశం",
-  retreatHeading: "ఏపీటీఎల్ ఏపీ & తెలంగాణ ఫౌండింగ్ లీడర్‌షిప్ రిట్రీట్ – 2026",
+  retreatEyebrow: "అధికారిక రిట్రీట్ ఈవెంట్",
+  retreatHeading: "MST Leadership Connect – Get Together",
   retreatDesc:
-    "విశాఖపట్నం (వైజాగ్)లో జరిగే మన మొదటి రెండు రాత్రులు, రెండు రోజుల రిట్రీట్ బలమైన సంబంధాలు, బహిరంగ చర్చలు మరియు ఉమ్మడి దార్శనికత కోసం ఉద్దేశించబడింది.",
-  retreatConfirmedBadge: "ఖరారైన వివరాలు",
-  retreatPendingBadge: "ఓనర్ ఆమోదం కోసం పెండింగ్",
+    "APTLC ఆధ్వర్యంలో ఆంధ్రప్రదేశ్‌లోని చీరాల RB Resorts లో 7 నుండి 9 డిసెంబర్ 2027 వరకు (3 రోజులు) సుమారు 30 మంది యాక్టివ్ లీడర్స్ కోసం నిర్వహించబడే ప్రత్యేక సమావేశం.",
+  retreatConfirmedBadge: "అధికారిక ఈవెంట్ వివరాలు",
+  retreatPendingBadge: "అదనపు అప్‌డేట్స్",
   retreatPendingNote:
-    "ఖరారు కాని తేదీలు, రిసార్ట్ పేరు మరియు ఇతర వివరాలు ఓనర్ ఆమోదం పొందే వరకు పెండింగ్‌లో ఉంచబడతాయి.",
+    "ఈవెంట్ సంబంధిత వివరాల కోసం aptlc.connect@gmail.com ను సంప్రదించండి.",
+  retreatRegClosedBadge: "రిజిస్ట్రేషన్ క్లోజ్ అయింది",
+  retreatRegClosedTitle: "రిజిస్ట్రేషన్ పూర్తయింది",
+  retreatRegClosedBody:
+    "MST Leadership Connect – Get Together కోసం రిజిస్ట్రేషన్ పూర్తయింది. ఈవెంట్ సంబంధిత వివరాల కోసం aptlc.connect@gmail.com ను సంప్రదించండి.",
+  retreatDatesLabel: "ఈవెంట్ తేదీలు",
+  retreatDatesValue: "7 – 9 డిసెంబర్ 2027",
+  retreatDurationValue: "వ్యవధి: 3 రోజులు",
+  retreatVenueLabel: "రిసార్ట్ / వేదిక",
+  retreatLocationValue: "చీరాల, ఆంధ్రప్రదేశ్, భారతదేశం",
+  retreatContributionLabel: "కాంట్రిబ్యూషన్",
+  retreatContributionValue: "ఒక్కొక్కరికి ₹5,000",
+  retreatPerPersonNote: "ఒక్కో సభ్యునికి కాంట్రిబ్యూషన్",
+  retreatParticipationLabel: "అంచనా భాగస్వామ్యం",
+  retreatParticipationValue: "~30 యాక్టివ్ లీడర్స్",
+  retreatExpectedNote: "సుమారు 30 మంది యాక్టివ్ లీడర్స్",
+  retreatIllustrativeTag: "ప్రదేశం ప్రివ్యూ",
+  retreatVenueNote:
+    "షెడ్యూల్ చేయబడిన వేదిక: RB Resorts, చీరాల, ఆంధ్రప్రదేశ్, భారతదేశం (7–9 డిసెంబర్ 2027).",
+  retreatEnquiryLabel: "ఈవెంట్ విచారణలు",
 
   // Activities Section
   activitiesEyebrow: "యాక్టివిటీస్ & అనుభవం",
@@ -441,24 +490,25 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   journeyEyebrow: "భవిష్యత్ ప్రయాణం",
   journeyHeading: "సమిష్టి వృద్ధిలో నాలుగు దశలు",
   journeyDesc:
-    "విశాఖపట్నంలో ప్రారంభ రిట్రీట్ నుండి రెండు రాష్ట్రాల బలమైన లీడర్‌షిప్ నెట్‌వర్క్ వరకు.",
+    "చీరాల RB Resorts లో MST Leadership Connect – Get Together (7–9 డిసెంబర్ 2027) నుండి రెండు రాష్ట్రాల బలమైన లీడర్‌షిప్ నెట్‌వర్క్ వరకు.",
 
   // Homepage Join Banner
   joinBannerEyebrow: "ఇనిషియేటివ్‌లో చేరండి",
   joinBannerHeading: "మన లీడర్‌షిప్ నెట్‌వర్క్‌లో భాగం అవ్వండి",
   joinBannerDesc:
-    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ APTL కమ్యూనిటీ లీడర్స్ కోసం. మీ ప్రాంతీయ వివరాలు మరియు ఆసక్తిని పంచుకోవడానికి ప్రత్యేక జాయిన్ అస్ పేజీని పూర్తి చేయండి.",
+    "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని యాక్టివ్ కమ్యూనిటీ లీడర్స్ కోసం. మీ ప్రాంతీయ వివరాలు మరియు ఆసక్తిని పంచుకోవడానికి ప్రత్యేక జాయిన్ అస్ పేజీని పూర్తి చేయండి.",
   joinBannerCta: "జాయిన్ అవ్వండి",
 
   // Contact & Footer
   contactEyebrow: "కాంటాక్ట్",
-  contactHeading: "ధృవీకరించిన కమ్యూనికేషన్ ఛానెల్స్",
+  contactHeading: "అధికారిక కమ్యూనికేషన్ ఛానెల్",
   contactDesc:
-    "ప్రాజెక్ట్ నియమాల ప్రకారం, ఓనర్ ధృవీకరించిన ఈమెయిల్, ఫోన్ లేదా వాట్సాప్ వివరాలు మాత్రమే ఇక్కడ ప్రచురించబడతాయి.",
-  contactPendingTitle: "ఓనర్ కాంటాక్ట్ వివరాలు పెండింగ్‌లో ఉన్నాయి",
+    "APTLC లేదా MST Leadership Connect – Get Together సంబంధిత వివరాల కోసం మా అధికారిక ఇమెయిల్ ద్వారా సంప్రదించండి.",
+  contactPendingTitle: "అధికారిక APTLC ఇమెయిల్",
   contactPendingBody:
-    "ఓనర్ ఆమోదం లభించిన వెంటనే ధృవీకరించిన కమ్యూనిటీ కాంటాక్ట్ లింక్‌లు ఇక్కడ అందుబాటులో ఉంటాయి.",
-  contactVerifiedTitle: "ధృవీకరించిన కమ్యూనిటీ కాంటాక్ట్",
+    "వివరాల కోసం aptlc.connect@gmail.com ను సంప్రదించండి.",
+  contactVerifiedTitle: "అధికారిక కాంటాక్ట్",
+  contactEmailLabel: "ఇమెయిల్:",
   footerExplore: "విభాగాలు",
   footerPrivacyTitle: "ప్రైవసీ, సమ్మతి & గవర్నెన్స్ నోటీసు",
 

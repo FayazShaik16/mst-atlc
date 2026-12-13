@@ -2,10 +2,32 @@
 
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
+import { HERO_CONTENT } from "@/data/siteContent";
 import { useLang } from "@/lib/i18n";
 
-export function HeroSection() {
-  const { t } = useLang();
+interface HeroSectionProps {
+  override?: Record<string, unknown>;
+}
+
+export function HeroSection({ override }: HeroSectionProps) {
+  const { lang, t } = useLang();
+
+  const mainHeadline =
+    lang === "en" && typeof override?.headline === "string" && override.headline.trim()
+      ? override.headline
+      : t("heroMainHeadline");
+  const supportingHeadline =
+    lang === "en" && typeof override?.supporting === "string" && override.supporting.trim()
+      ? override.supporting
+      : t("heroSupportingHeadline");
+  const description =
+    lang === "en" && typeof override?.description === "string" && override.description.trim()
+      ? override.description
+      : t("heroSubtitle");
+  const closing =
+    lang === "en" && typeof override?.closing === "string" && override.closing.trim()
+      ? override.closing
+      : t("heroClosingStatement");
 
   const heroCards = [
     {
@@ -15,7 +37,7 @@ export function HeroSection() {
       meta: t("heroCard1Meta"),
     },
     {
-      id: "cohort",
+      id: "dates",
       eyebrow: t("heroCard2Eyebrow"),
       value: t("heroCard2Value"),
       meta: t("heroCard2Meta"),
@@ -27,7 +49,7 @@ export function HeroSection() {
       meta: t("heroCard3Meta"),
     },
     {
-      id: "rhythm",
+      id: "registration",
       eyebrow: t("heroCard4Eyebrow"),
       value: t("heroCard4Value"),
       meta: t("heroCard4Meta"),
@@ -94,16 +116,19 @@ export function HeroSection() {
           </div>
 
           <p className="mt-5 text-xs sm:text-sm font-medium tracking-[0.14em] uppercase text-white/90">
-            {t("heroInitiativeFull")}
+            {supportingHeadline || HERO_CONTENT.supportingHeadline}
           </p>
 
-          <h1 className="mx-auto mt-3 max-w-4xl text-[2.15rem] leading-[1.08] font-light tracking-[-0.025em] text-[#FFFFFF] sm:text-5xl lg:text-[4.25rem]">
-            {t("heroTitleLead")}{" "}
-            <span className="font-medium">{t("heroTitleAccent")}</span>
+          <h1 className="mx-auto mt-3 max-w-4xl text-[2rem] leading-[1.1] font-light tracking-[-0.025em] text-[#FFFFFF] sm:text-5xl lg:text-[4rem]">
+            {mainHeadline || HERO_CONTENT.mainHeadline}
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed font-normal text-white/90 sm:text-lg">
-            {t("heroSubtitle")}
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed font-normal text-white/92 sm:text-lg">
+            {description || HERO_CONTENT.description}
+          </p>
+
+          <p className="mt-3 text-sm sm:text-base font-medium text-[#D5FF63]">
+            {closing || HERO_CONTENT.closingStatement}
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
@@ -125,23 +150,28 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto mt-10 sm:mt-12 w-full max-w-5xl px-4 sm:px-8 [perspective:1200px]">
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <div className="relative z-10 mx-auto mt-10 w-full max-w-5xl px-4 sm:px-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {heroCards.map((panel, idx) => (
               <div
                 key={panel.id}
-                className="animate-panel-float hero-glass-card rounded-2xl p-4 sm:p-5 text-left transition-transform duration-300 lg:hover:-translate-y-1"
-                style={{ animationDelay: `${idx * 0.7}s` }}
+                className="aeline-glass rounded-2xl p-4 text-left text-white transition-transform duration-300 hover:-translate-y-0.5"
+                style={{
+                  transform:
+                    idx === 1
+                      ? "translateY(-4px)"
+                      : idx === 2
+                      ? "translateY(4px)"
+                      : undefined,
+                }}
               >
-                <p className="text-[11px] font-medium tracking-wider uppercase text-[#111111]/70">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-white/80">
                   {panel.eyebrow}
                 </p>
-                <p className="mt-1.5 text-base sm:text-lg font-medium text-[#111111]">
+                <p className="mt-1 text-base sm:text-lg font-medium tracking-tight text-[#FFFFFF]">
                   {panel.value}
                 </p>
-                <p className="mt-0.5 text-xs text-[#111111]/75 leading-snug">
-                  {panel.meta}
-                </p>
+                <p className="mt-0.5 text-xs text-white/85 truncate">{panel.meta}</p>
               </div>
             ))}
           </div>

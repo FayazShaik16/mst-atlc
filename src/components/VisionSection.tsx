@@ -1,126 +1,74 @@
 "use client";
 
-import { Users, MessageSquare, BookOpen, TrendingUp } from "lucide-react";
+import { Compass, Layers, Sparkles } from "lucide-react";
+import { VISION_CONTENT } from "@/data/siteContent";
+import { TE_CONTENT } from "@/data/teContent";
 import { useLang } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
-const PILLAR_ICONS = [Users, MessageSquare, BookOpen, TrendingUp];
+interface VisionSectionProps {
+  override?: Record<string, unknown>;
+}
 
-export function VisionSection() {
-  const { t } = useLang();
+export function VisionSection({ override }: VisionSectionProps) {
+  const { lang } = useLang();
+  const base = lang === "te" ? TE_CONTENT.vision : VISION_CONTENT;
 
-  const pillars = [
-    {
-      number: "01",
-      title: t("vision1Title"),
-      summary: t("vision1Summary"),
-      detail: t("vision1Detail"),
-    },
-    {
-      number: "02",
-      title: t("vision2Title"),
-      summary: t("vision2Summary"),
-      detail: t("vision2Detail"),
-    },
-    {
-      number: "03",
-      title: t("vision3Title"),
-      summary: t("vision3Summary"),
-      detail: t("vision3Detail"),
-    },
-    {
-      number: "04",
-      title: t("vision4Title"),
-      summary: t("vision4Summary"),
-      detail: t("vision4Detail"),
-    },
-  ];
+  const eyebrow = base.eyebrow;
+  const heading =
+    lang === "en" && typeof override?.heading === "string" && override.heading.trim()
+      ? override.heading
+      : base.heading;
+  const primaryStatement =
+    lang === "en" &&
+    typeof override?.primaryStatement === "string" &&
+    override.primaryStatement.trim()
+      ? override.primaryStatement
+      : base.primaryStatement;
+  const supportingParagraphs =
+    lang === "en" && Array.isArray(override?.supportingParagraphs)
+      ? (override.supportingParagraphs as string[])
+      : base.supportingParagraphs;
 
   return (
     <section id="vision" className="bg-[#FFFFFF] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#0569A0]">
-            {t("visionEyebrow")}
-          </p>
-          <h2 className="mt-2 text-2xl sm:text-4xl font-normal tracking-tight text-[#111111]">
-            {t("visionHeading")}
-          </h2>
-          <p className="mt-3 text-base sm:text-lg leading-relaxed text-[#595959]">
-            {t("visionDesc")}
-          </p>
-        </Reveal>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 items-start">
+          <Reveal className="lg:col-span-5">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#0569A0]">
+              {eyebrow}
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-[#111111]">
+              {heading}
+            </h2>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
-          {pillars.map((pillar, idx) => {
-            const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
-            const isBlue = idx === 1;
-            const isLime = idx === 3;
-            const cardClasses = isBlue
-              ? "aeline-blue-card text-[#FFFFFF] border-transparent"
-              : isLime
-              ? "bg-[#D5FF63] text-[#111111] border-transparent"
-              : idx === 2
-              ? "bg-[#F1F3F5] text-[#111111] border-transparent"
-              : "bg-[#FFFFFF] text-[#111111] border-[#111111]/10 shadow-[0_12px_32px_-14px_rgba(17,17,17,0.08)]";
+            <div className="mt-6 rounded-[28px] aeline-blue-card p-6 sm:p-8 text-[#FFFFFF] shadow-[0_20px_50px_-15px_rgba(8,127,193,0.28)]">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#D5FF63] text-[#111111]">
+                <Compass className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <p className="mt-4 text-base sm:text-lg leading-relaxed font-normal text-white">
+                {primaryStatement}
+              </p>
+            </div>
+          </Reveal>
 
-            return (
-              <Reveal key={pillar.number} delay={idx * 0.06}>
-                <article
-                  className={`flex h-full flex-col justify-between rounded-[24px] border p-6 transition-transform duration-300 hover:-translate-y-0.5 ${cardClasses}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${
-                          isBlue
-                            ? "bg-white/20 text-white"
-                            : isLime
-                            ? "bg-[#111111]/10 text-[#111111]"
-                            : "bg-[#FFFFFF] text-[#0569A0] border border-[#111111]/8"
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span
-                        className={`text-2xl font-light tracking-tight ${
-                          isBlue ? "text-white/75" : "text-[#111111]/35"
-                        }`}
-                      >
-                        {pillar.number}
-                      </span>
-                    </div>
-                    <h3 className="mt-6 text-xl font-medium tracking-tight">
-                      {pillar.title}
-                    </h3>
-                    <p
-                      className={`mt-1.5 text-sm font-medium ${
-                        isBlue
-                          ? "text-white/90"
-                          : isLime
-                          ? "text-[#111111]/80"
-                          : "text-[#0569A0]"
-                      }`}
-                    >
-                      {pillar.summary}
+          <div className="lg:col-span-7 space-y-5 lg:pt-8">
+            {supportingParagraphs.map((para, idx) => {
+              const Icon = idx === 0 ? Layers : Sparkles;
+              return (
+                <Reveal key={idx} delay={idx * 0.08}>
+                  <article className="rounded-[24px] border border-[#111111]/8 bg-[#F8FAFC] p-6 sm:p-7 flex gap-4 items-start">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FFFFFF] text-[#0569A0] border border-[#111111]/8 shadow-xs">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <p className="text-base sm:text-lg leading-relaxed text-[#171717]">
+                      {para}
                     </p>
-                  </div>
-
-                  <p
-                    className={`mt-4 text-sm leading-relaxed ${
-                      isBlue
-                        ? "text-white/85"
-                        : isLime
-                        ? "text-[#111111]/80"
-                        : "text-[#595959]"
-                    }`}
-                  >
-                    {pillar.detail}
-                  </p>
-                </article>
-              </Reveal>
-            );
-          })}
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

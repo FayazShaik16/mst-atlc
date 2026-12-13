@@ -29,30 +29,30 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
-  title: "APTL | APTL — AP & Telangana Leadership Council",
+  title: "APTLC | Andhra Pradesh & Telangana Leadership Council",
   description:
-    "One Family. One Vision. One Leadership Network. An informal, community-led leadership network connecting active APTL leaders across Andhra Pradesh and Telangana.",
+    "Building Leaders. Connecting Communities. Creating the Future. One Vision. Two States. One Leadership Family.",
   keywords: [
-    "APTL",
-    "APTL — AP & Telangana Leadership Council",
-    "APTL Leadership Connect",
+    "APTLC",
+    "Andhra Pradesh & Telangana Leadership Council",
+    "MST Leadership Connect",
     "Andhra Pradesh",
     "Telangana",
-    "Visakhapatnam",
+    "Chirala",
   ],
   openGraph: {
-    title: "APTL | APTL — AP & Telangana Leadership Council",
+    title: "APTLC | Andhra Pradesh & Telangana Leadership Council",
     description:
-      "One Family. One Vision. One Leadership Network. Connecting active APTL leaders across Andhra Pradesh and Telangana.",
+      "One Vision. Two States. One Leadership Family. Building an organized, empowered, and accountable leadership network across AP & Telangana.",
     type: "website",
     locale: "en_IN",
-    siteName: "APTL",
+    siteName: "APTLC",
   },
   twitter: {
     card: "summary_large_image",
-    title: "APTL | APTL — AP & Telangana Leadership Council",
+    title: "APTLC | Andhra Pradesh & Telangana Leadership Council",
     description:
-      "One Family. One Vision. One Leadership Network. Informal, community-led leadership network across AP & Telangana.",
+      "One Vision. Two States. One Leadership Family. Together We Lead. Together We Grow.",
   },
 };
 

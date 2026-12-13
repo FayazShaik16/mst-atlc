@@ -5,6 +5,7 @@ import {
   REGION_CITIES,
   RETREAT_CONFIRMED,
   RETREAT_PENDING,
+  SITE_META,
   type CityNode,
   type NetworkGroup,
   type RetreatFact,
@@ -18,16 +19,32 @@ export interface PublicSiteData {
   cities: CityNode[];
   geoDistricts: GeoDistrictRecord[];
   networkNodes: NetworkGroup[];
+  sectionOverrides: Record<string, Record<string, unknown>>;
   eoiEnabled: boolean;
   verifiedEmail: string;
   verifiedPhone: string;
+}
+
+function parseSectionJson(raw: unknown): Record<string, unknown> {
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    return raw as Record<string, unknown>;
+  }
+  if (typeof raw === "string") {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : {};
+    } catch {
+      return {};
+    }
+  }
+  return {};
 }
 
 export async function getPublicSiteData(): Promise<PublicSiteData> {
   if (isSupabaseEnabled()) {
     try {
       const sb = getSupabaseAdmin();
-      const [retreatRes, geoRes, settingsRes] = await Promise.all([
+      const [retreatRes, geoRes, settingsRes, sectionsRes] = await Promise.all([
         sb.from("retreat_items").select("label,value,status").order("sort_order"),
         sb
           .from("geo_districts")
@@ -36,6 +53,11 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
           .eq("is_visible", true)
           .order("id"),
         sb.from("site_settings").select("key,value"),
+        sb
+          .from("site_sections")
+          .select("id,published_json")
+          .eq("status", "published")
+          .eq("is_visible", true),
       ]);
 
       const retreatRows = (retreatRes.data || []) as Array<{
@@ -93,14 +115,21 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
         )
       );
 
+      const sectionOverrides = Object.fromEntries(
+        ((sectionsRes.data || []) as Array<{ id: string; published_json: unknown }>).map(
+          (s) => [String(s.id), parseSectionJson(s.published_json)]
+        )
+      );
+
       return {
         retreatConfirmed,
         retreatPending,
         cities: REGION_CITIES,
         geoDistricts,
         networkNodes: LEADERSHIP_NETWORK_GROUPS,
+        sectionOverrides,
         eoiEnabled: settings.eoi_enabled !== "false",
-        verifiedEmail: settings.verified_email || "",
+        verifiedEmail: settings.verified_email || SITE_META.officialEmail,
         verifiedPhone: settings.verified_phone || "",
       };
     } catch {
@@ -189,14 +218,24 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
     isVisible: Number(r.is_visible) === 1,
   }));
 
+  const sectionRows = db
+    .prepare(
+      "SELECT id, published_json FROM site_sections WHERE status = 'published' AND is_visible = 1"
+    )
+    .all() as Array<{ id: string; published_json: string | null }>;
+  const sectionOverrides = Object.fromEntries(
+    sectionRows.map((s) => [s.id, parseSectionJson(s.published_json)])
+  );
+
   return {
-    retreatConfirmed,
-    retreatPending,
+    retreatConfirmed: retreatConfirmed.length > 0 ? retreatConfirmed : RETREAT_CONFIRMED,
+    retreatPending: retreatRows.length > 0 ? retreatPending : RETREAT_PENDING,
     cities: cityRows,
     geoDistricts,
     networkNodes,
+    sectionOverrides,
     eoiEnabled: settings.eoi_enabled === "true",
-    verifiedEmail: settings.verified_email || "",
+    verifiedEmail: settings.verified_email || SITE_META.officialEmail,
     verifiedPhone: settings.verified_phone || "",
   };
 }

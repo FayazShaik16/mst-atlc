@@ -4,6 +4,8 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { TrustStrip } from "@/components/TrustStrip";
 import { VisionSection } from "@/components/VisionSection";
+import { MissionSection } from "@/components/MissionSection";
+import { AspirationSection } from "@/components/AspirationSection";
 import { StatewideDirectorySection } from "@/components/StatewideDirectorySection";
 import { AboutSection } from "@/components/AboutSection";
 import { LeadershipNetworkSection } from "@/components/LeadershipNetworkSection";
@@ -26,18 +28,25 @@ const FALLBACK_DISTRICTS = GEO_DISTRICTS_SEED.map((d) => ({
 async function DynamicHomeContent() {
   await connection();
   const data = await getPublicSiteData();
+  const sections = data.sectionOverrides;
 
   return (
     <>
       <Navbar />
       <main id="main-content">
-        <HeroSection />
+        <HeroSection override={sections.hero} />
         <TrustStrip />
-        <VisionSection />
+        <VisionSection override={sections.vision} />
+        <MissionSection override={sections.mission} />
+        <AspirationSection override={sections.aspiration} />
         <StatewideDirectorySection districts={data.geoDistricts} />
-        <AboutSection />
+        <AboutSection override={sections.about} />
         <LeadershipNetworkSection />
-        <RetreatSection confirmed={data.retreatConfirmed} pending={data.retreatPending} />
+        <RetreatSection
+          confirmed={data.retreatConfirmed}
+          pending={data.retreatPending}
+          contactEmail={data.verifiedEmail}
+        />
         <ActivitiesSection />
         <JourneySection />
         <JoinSection />
@@ -60,6 +69,8 @@ export default function HomePage() {
             <HeroSection />
             <TrustStrip />
             <VisionSection />
+            <MissionSection />
+            <AspirationSection />
             <StatewideDirectorySection districts={FALLBACK_DISTRICTS} />
             <AboutSection />
             <LeadershipNetworkSection />

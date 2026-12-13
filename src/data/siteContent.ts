@@ -46,21 +46,31 @@ export interface JourneyStage {
   description: string;
 }
 
+export interface MissionObjective {
+  number: string;
+  title: string;
+  description: string;
+}
+
 export const SITE_META = {
-  initiativeFull: "APTL — AP & Telangana Leadership Council",
-  abbreviation: "APTL",
-  programmeIdentity: "APTL Leadership Connect – Get Together",
-  firstEventIdentity: "APTL Founding Leadership Retreat – 2026",
-  tagline: "ONE FAMILY. ONE VISION. ONE LEADERSHIP NETWORK.",
-  informalStatusBadge: "Informal, Community-Led Leadership Initiative",
+  initiativeFull: "Andhra Pradesh & Telangana Leadership Council (APTLC)",
+  abbreviation: "APTLC",
+  programmeIdentity: "MST Leadership Connect – Get Together",
+  firstEventIdentity: "MST Leadership Connect – Get Together",
+  tagline: "One Vision. Two States. One Leadership Family.",
+  closingStatement: "Together We Lead. Together We Grow.",
+  officialEmail: "aptlc.connect@gmail.com",
+  informalStatusBadge: "Organized Leadership Network • AP & Telangana",
   informalStatusStatement:
-    "APTL begins as an informal, community-led leadership forum across Andhra Pradesh and Telangana — not an already constituted official APTL Management body.",
+    "APTLC is an organized leadership initiative dedicated to building a strong, connected, and empowered leadership network across Andhra Pradesh and Telangana.",
   conceptualDisclaimer:
     "Conceptual structure for discussion. Roles, responsibilities, appointments and authority are subject to consultation and approval.",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
   { id: "vision", label: "Vision" },
+  { id: "mission", label: "Mission" },
+  { id: "aspiration", label: "Aspiration" },
   { id: "region", label: "Regions" },
   { id: "about", label: "About" },
   { id: "network", label: "Network" },
@@ -70,39 +80,148 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "contact", label: "Contact" },
 ];
 
+export const HERO_CONTENT = {
+  mainHeadline: "Building Leaders. Connecting Communities. Creating the Future.",
+  supportingHeadline: "One Vision. Two States. One Leadership Family.",
+  description:
+    "APTLC is committed to building an organized, empowered, and accountable leadership network across every district, mandal, and village of Andhra Pradesh and Telangana.",
+  closingStatement: "Together We Lead. Together We Grow.",
+} as const;
+
 export const HERO_GLASS_PANELS = [
   {
     id: "venue",
-    eyebrow: "Founding Retreat",
-    value: "Visakhapatnam",
-    meta: "Confirmed Venue • 2026",
+    eyebrow: "Retreat Venue",
+    value: "RB Resorts, Chirala",
+    meta: "Andhra Pradesh, India",
   },
   {
-    id: "cohort",
-    eyebrow: "Initial Cohort",
-    value: "20–30 Leaders",
-    meta: "Avengers & Above + Active Contributors",
+    id: "dates",
+    eyebrow: "Event Dates",
+    value: "7–9 Dec 2027",
+    meta: "3 Days • ~30 Active Leaders",
   },
   {
     id: "states",
-    eyebrow: "Regional Scope",
+    eyebrow: "Organisational Scope",
     value: "AP & Telangana",
-    meta: "8+ Example Community Cities",
+    meta: "State → District → Mandal → Village",
   },
   {
-    id: "rhythm",
-    eyebrow: "Future Rhythm",
-    value: "~Every 2 Months",
-    meta: "Different Cities Considered",
+    id: "registration",
+    eyebrow: "Retreat Registration",
+    value: "Registration Closed",
+    meta: "aptlc.connect@gmail.com",
   },
 ] as const;
 
 export const TRUST_STRIP_ITEMS = [
-  { label: "Two States", value: "Andhra Pradesh & Telangana" },
-  { label: "Starting Point", value: "Informal & Community-Led" },
-  { label: "First Gathering", value: "Visakhapatnam (Vizag)" },
-  { label: "Selection Principle", value: "Contribution Over Rank Alone" },
+  { label: "Event", value: "MST Leadership Connect – Get Together" },
+  { label: "Venue", value: "RB Resorts, Chirala, AP" },
+  { label: "Event Dates", value: "7–9 December 2027 (3 Days)" },
+  { label: "Expected Participation", value: "Approximately 30 Active Leaders" },
 ] as const;
+
+export const VISION_CONTENT = {
+  eyebrow: "Our Vision",
+  heading: "Our Vision",
+  primaryStatement:
+    "To build a strong, united, transparent, and highly organized leadership network across Andhra Pradesh and Telangana, empowering individuals at every level to become responsible leaders, creating opportunities for growth, and driving the collective success of the MST Blockchain ecosystem.",
+  supportingParagraphs: [
+    "We envision an organized community where every State, District, Mandal, and Village has capable and committed leadership, where every individual has a voice, every leader has a responsibility, and every contribution creates meaningful impact.",
+    "Through unity, teamwork, leadership development, strategic planning, and collective execution, we aim to transform our community into a powerful, self-driven organization that grows together and creates lasting value.",
+  ],
+} as const;
+
+export const MISSION_CONTENT = {
+  eyebrow: "Our Mission",
+  heading: "Our Mission",
+  intro:
+    "To establish a structured leadership ecosystem across Andhra Pradesh and Telangana by:",
+  objectives: [
+    {
+      number: "1",
+      title: "Building Leadership at Every Level",
+      description:
+        "Identifying, developing, and empowering leaders from State to Village level.",
+    },
+    {
+      number: "2",
+      title: "Creating Unity & Collaboration",
+      description:
+        "Bringing leaders together under one common vision and strengthening coordination across both states.",
+    },
+    {
+      number: "3",
+      title: "Empowering Individuals",
+      description:
+        "Providing opportunities for people to develop leadership, communication, organizational, and management skills.",
+    },
+    {
+      number: "4",
+      title: "Strengthening Community Engagement",
+      description:
+        "Ensuring every region is actively connected, represented, and involved.",
+    },
+    {
+      number: "5",
+      title: "Encouraging Innovation & Ideas",
+      description:
+        "Creating an environment where leaders can share ideas, develop strategies, and contribute to organizational growth.",
+    },
+    {
+      number: "6",
+      title: "Building Accountability",
+      description:
+        "Establishing clear roles, responsibilities, reporting systems, and measurable goals.",
+    },
+    {
+      number: "7",
+      title: "Driving Sustainable Growth",
+      description:
+        "Building a strong foundation for the long-term development of the MST Blockchain ecosystem.",
+    },
+  ] as MissionObjective[],
+} as const;
+
+export const ASPIRATION_CONTENT = {
+  eyebrow: "Our Long-Term Aspiration",
+  heading: "Our Long-Term Aspiration",
+  intro: "We aspire to create a model leadership organization where:",
+  levels: ["State", "District", "Mandal", "Village"] as const,
+  aspirations: [
+    "Every district has an active leadership team.",
+    "Every mandal has dedicated coordination.",
+    "Every village has community representation.",
+    "Every leader understands their role and responsibilities.",
+    "Every member gets an opportunity to learn, contribute, and grow.",
+    "Every initiative is driven by teamwork, transparency, and accountability.",
+  ],
+  concludingStatement:
+    "APTLC is not just a leadership council. It is a platform to identify potential, develop leaders, connect communities, and turn a shared vision into collective action.",
+} as const;
+
+export const ABOUT_CONTENT = {
+  eyebrow: "About APTLC",
+  heading: "About APTLC",
+  paragraphs: [
+    "The Andhra Pradesh & Telangana Leadership Council (APTLC) is an organized leadership initiative dedicated to building a strong, connected, and empowered leadership network across Andhra Pradesh and Telangana, with a shared commitment to the growth and development of the MST Blockchain ecosystem.",
+    "APTLC aims to bring together passionate individuals, committed community members, and capable leaders under one common vision. Through a structured organizational framework spanning State, District, Mandal, and Village levels, the council seeks to establish effective communication, regional coordination, leadership development, and collective participation.",
+    "We believe that the strength of any organization lies in its people and the quality of its leadership. Our focus is not simply on assigning positions, but on identifying potential, nurturing leadership qualities, encouraging ownership, and creating opportunities for individuals to take meaningful responsibilities.",
+    "APTLC provides a collaborative platform where leaders can exchange ideas, develop strategies, address regional challenges, coordinate initiatives, and work together towards common organizational objectives.",
+    "By promoting unity, transparency, accountability, discipline, and teamwork, we aspire to create a self-driven leadership ecosystem in which every region is represented, every leader understands their responsibilities, and every contribution moves the organization forward.",
+  ],
+  beliefHeading: "Our approach is built on a simple belief:",
+  beliefStatement:
+    "Strong leadership creates strong communities, and strong communities create a stronger future.",
+  commitmentParagraph:
+    "APTLC is committed to transforming this belief into action by connecting people, developing leaders, strengthening organizational structures, and building a sustainable foundation for the future of MST Blockchain in Andhra Pradesh and Telangana.",
+  closingLines: [
+    "One Vision. Two States. One Leadership Family.",
+    "Together We Lead. Together We Grow.",
+  ],
+  levels: ["State", "District", "Mandal", "Village"] as const,
+} as const;
 
 export const VISION_PILLARS: VisionPillar[] = [
   {
@@ -158,7 +277,7 @@ export const REGION_CITIES: CityNode[] = [
     state: "Andhra Pradesh",
     x: 325,
     y: 158,
-    note: "Confirmed venue for the APTL Founding Leadership Retreat – 2026.",
+    note: "Example city in North Coastal Andhra — active community leadership hub.",
   },
   {
     id: "rajahmundry",
@@ -291,21 +410,38 @@ export const LEADERSHIP_NETWORK_GROUPS: NetworkGroup[] = [
   },
 ];
 
+export const RETREAT_EVENT_DETAILS = {
+  eventTitle: "MST Leadership Connect – Get Together",
+  organisingInitiative: "APTLC",
+  venueProperty: "RB Resorts",
+  location: "Chirala, Andhra Pradesh, India",
+  venueFull: "RB Resorts, Chirala, Andhra Pradesh",
+  datesShort: "7–9 December 2027",
+  datesFull: "7th to 9th December 2027",
+  duration: "3 days",
+  expectedParticipation: "Approximately 30 active leaders",
+  contribution: "₹5,000 per person",
+  registrationStatus: "Registration Closed",
+  registrationDeadlineStatus: "Completed",
+  registrationMessage:
+    "Registration for MST Leadership Connect – Get Together has been completed. For event-related enquiries, please contact aptlc.connect@gmail.com.",
+  contactEmail: "aptlc.connect@gmail.com",
+} as const;
+
 export const RETREAT_CONFIRMED: RetreatFact[] = [
-  { label: "Event Identity", value: "APTL Founding Leadership Retreat – 2026" },
-  { label: "Programme", value: "APTL Leadership Connect – Get Together" },
-  { label: "Confirmed Venue", value: "Visakhapatnam (Vizag), Andhra Pradesh" },
-  { label: "Format & Duration", value: "Two-night, two-day retreat (travel/check-in may span 3 calendar days)" },
-  { label: "Initial Cohort", value: "Approximately 20–30 active leaders" },
-  { label: "Audience", value: "Avengers & Above, plus selected active leaders from other ranks" },
+  { label: "Event", value: "MST Leadership Connect – Get Together" },
+  { label: "Organising Initiative", value: "APTLC" },
+  { label: "Venue / Property", value: "RB Resorts, Chirala, Andhra Pradesh" },
+  { label: "Location", value: "Chirala, Andhra Pradesh, India" },
+  { label: "Event Dates", value: "7th to 9th December 2027 (7–9 December 2027)" },
+  { label: "Duration", value: "3 days" },
+  { label: "Expected Participation", value: "Approximately 30 active leaders" },
+  { label: "Cost / Contribution", value: "₹5,000 per person" },
+  { label: "Registration Status", value: "Completed — Registration Closed" },
+  { label: "Contact Email", value: "aptlc.connect@gmail.com" },
 ];
 
-export const RETREAT_PENDING: RetreatFact[] = [
-  { label: "Exact Event Dates", value: "Pending Confirmation — to be published after approval" },
-  { label: "Resort / Property Name", value: "Pending Confirmation — Visakhapatnam venue selection underway" },
-  { label: "Cost / Contribution", value: "Pending Confirmation — not yet finalised" },
-  { label: "Registration Deadline", value: "Pending Confirmation — subject to owner approval" },
-];
+export const RETREAT_PENDING: RetreatFact[] = [];
 
 export const ACTIVITIES_LIST: ActivityItem[] = [
   {
@@ -350,7 +486,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     stage: "Stage 01",
     title: "Foundation",
     description:
-      "Launch the informal community-led forum and convene the Founding Leadership Retreat in Visakhapatnam with 20–30 active leaders.",
+      "Establish the structured leadership network across AP & Telangana and convene MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December 2027) with approximately 30 active leaders.",
   },
   {
     stage: "Stage 02",

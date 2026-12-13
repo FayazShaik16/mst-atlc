@@ -12,11 +12,12 @@ interface ContactFooterProps {
 }
 
 export function ContactFooterSection({
-  verifiedEmail = "",
+  verifiedEmail = SITE_META.officialEmail,
   verifiedPhone = "",
 }: ContactFooterProps) {
   const { lang, t } = useLang();
-  const hasVerified = Boolean(verifiedEmail || verifiedPhone);
+  const displayEmail = verifiedEmail || SITE_META.officialEmail;
+  const hasVerified = Boolean(displayEmail || verifiedPhone);
   const privacyPoints =
     lang === "te" ? TE_CONTENT.privacyPoints : PRIVACY_SUMMARY.points;
 
@@ -56,8 +57,18 @@ export function ContactFooterSection({
                 </span>
               </div>
               {hasVerified ? (
-                <div className="mt-2 space-y-1 text-xs text-[#111111]">
-                  {verifiedEmail && <p>Email: {verifiedEmail}</p>}
+                <div className="mt-2 space-y-1.5 text-xs sm:text-sm text-[#111111]">
+                  {displayEmail && (
+                    <p>
+                      {t("contactEmailLabel")}{" "}
+                      <a
+                        href={`mailto:${displayEmail}`}
+                        className="font-semibold text-[#087FC1] hover:underline break-all"
+                      >
+                        {displayEmail}
+                      </a>
+                    </p>
+                  )}
                   {verifiedPhone && <p>Phone / WhatsApp: {verifiedPhone}</p>}
                 </div>
               ) : (

@@ -4,15 +4,18 @@ import crypto from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { getSupabaseAdmin, isSupabaseEnabled } from "./supabase";
 import {
+  ABOUT_CONTENT,
   ACTIVITIES_LIST,
-  ABOUT_PRINCIPLES,
+  ASPIRATION_CONTENT,
+  HERO_CONTENT,
   JOURNEY_STAGES,
   LEADERSHIP_NETWORK_GROUPS,
+  MISSION_CONTENT,
   REGION_CITIES,
   RETREAT_CONFIRMED,
   RETREAT_PENDING,
   SITE_META,
-  VISION_PILLARS,
+  VISION_CONTENT,
 } from "@/data/siteContent";
 import { GEO_DISTRICTS_SEED } from "@/data/geoDistricts";
 
@@ -146,34 +149,49 @@ function seedInitialData(db: DatabaseSync, now: string) {
         id: "hero",
         title: "Home / Hero",
         data: {
-          badge: SITE_META.informalStatusBadge,
-          eyebrow: `${SITE_META.initiativeFull} (${SITE_META.abbreviation})`,
-          headlineLead: "One Family. One Vision.",
-          headlineAccent: "One Leadership Network.",
-          description:
-            "Connecting active APTL community leaders across Andhra Pradesh and Telangana to build trust, exchange knowledge, and grow together.",
+          headline: HERO_CONTENT.mainHeadline,
+          supporting: HERO_CONTENT.supportingHeadline,
+          description: HERO_CONTENT.description,
+          closing: HERO_CONTENT.closingStatement,
         },
       },
       {
         id: "vision",
         title: "Our Vision",
         data: {
-          eyebrow: "Our Vision",
-          heading: "A vision beyond a get-together",
-          description:
-            "APTL is built to nurture long-term relationships, practical knowledge exchange, and shared leadership growth across Andhra Pradesh and Telangana.",
-          pillars: VISION_PILLARS,
+          heading: VISION_CONTENT.heading,
+          primaryStatement: VISION_CONTENT.primaryStatement,
+          supportingParagraphs: VISION_CONTENT.supportingParagraphs,
+        },
+      },
+      {
+        id: "mission",
+        title: "Our Mission",
+        data: {
+          heading: MISSION_CONTENT.heading,
+          intro: MISSION_CONTENT.intro,
+          objectives: MISSION_CONTENT.objectives,
+        },
+      },
+      {
+        id: "aspiration",
+        title: "Our Long-Term Aspiration",
+        data: {
+          heading: ASPIRATION_CONTENT.heading,
+          intro: ASPIRATION_CONTENT.intro,
+          aspirations: ASPIRATION_CONTENT.aspirations,
+          concludingStatement: ASPIRATION_CONTENT.concludingStatement,
         },
       },
       {
         id: "about",
-        title: "About APTL",
+        title: "About APTLC",
         data: {
-          eyebrow: "About APTL",
-          heading: "Community before hierarchy",
-          quote: SITE_META.informalStatusStatement,
-          note: "Participation is guided by contribution, active engagement, collaboration, conduct, reliability, and commitment — rank alone is never the sole criterion.",
-          principles: ABOUT_PRINCIPLES,
+          heading: ABOUT_CONTENT.heading,
+          paragraphs: ABOUT_CONTENT.paragraphs,
+          beliefHeading: ABOUT_CONTENT.beliefHeading,
+          beliefStatement: ABOUT_CONTENT.beliefStatement,
+          commitmentParagraph: ABOUT_CONTENT.commitmentParagraph,
         },
       },
       {
@@ -194,7 +212,7 @@ function seedInitialData(db: DatabaseSync, now: string) {
           eyebrow: "The Future Journey",
           heading: "Four stages of collective growth",
           description:
-            "From an informal founding retreat in Visakhapatnam to an enduring two-state leadership network.",
+            "From MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December 2027) to an enduring two-state leadership network.",
           stages: JOURNEY_STAGES,
         },
       },
@@ -203,9 +221,8 @@ function seedInitialData(db: DatabaseSync, now: string) {
         title: "Contact & Footer",
         data: {
           eyebrow: "Contact",
-          heading: "Verified communication channels",
-          description:
-            "Per project governance, only owner-verified email, phone, WhatsApp, or official social channels may be published here. No unverified or placeholder contact details are displayed.",
+          heading: "Official communication channel",
+          description: `For enquiries related to APTLC or MST Leadership Connect – Get Together, please contact ${SITE_META.officialEmail}.`,
         },
       },
     ];
@@ -288,7 +305,7 @@ function seedInitialData(db: DatabaseSync, now: string) {
     );
     const defaults: Record<string, string> = {
       eoi_enabled: "true",
-      verified_email: "",
+      verified_email: SITE_META.officialEmail,
       verified_phone: "",
       verified_whatsapp: "",
       retention_days: "180",
