@@ -98,8 +98,8 @@ export const HERO_GLASS_PANELS = [
   {
     id: "dates",
     eyebrow: "Event Dates",
-    value: "7–9 Dec 2027",
-    meta: "3 Days • ~30 Active Leaders",
+    value: "7–9 December",
+    meta: "3 Days • Completed",
   },
   {
     id: "states",
@@ -118,8 +118,8 @@ export const HERO_GLASS_PANELS = [
 export const TRUST_STRIP_ITEMS = [
   { label: "Event", value: "MST Leadership Connect – Get Together" },
   { label: "Venue", value: "RB Resorts, Chirala, AP" },
-  { label: "Event Dates", value: "7–9 December 2027 (3 Days)" },
-  { label: "Expected Participation", value: "Approximately 30 Active Leaders" },
+  { label: "Event Dates", value: "7–9 December (3 Days)" },
+  { label: "Event Status", value: "Completed • ~30 Active Leaders" },
 ] as const;
 
 export const VISION_CONTENT = {
@@ -416,28 +416,30 @@ export const RETREAT_EVENT_DETAILS = {
   venueProperty: "RB Resorts",
   location: "Chirala, Andhra Pradesh, India",
   venueFull: "RB Resorts, Chirala, Andhra Pradesh",
-  datesShort: "7–9 December 2027",
-  datesFull: "7th to 9th December 2027",
+  datesShort: "7–9 December",
+  datesFull: "7–9 December",
   duration: "3 days",
-  expectedParticipation: "Approximately 30 active leaders",
+  expectedParticipation: "Approximately 30 Active Leaders",
   contribution: "₹5,000 per person",
-  registrationStatus: "Registration Closed",
-  registrationDeadlineStatus: "Completed",
+  registrationStatus: "Closed",
+  eventStatus: "Completed",
+  registrationDeadlineStatus: "Closed",
   registrationMessage:
-    "Registration for MST Leadership Connect – Get Together has been completed. For event-related enquiries, please contact aptlc.connect@gmail.com.",
+    "MST Leadership Connect – Get Together has been successfully completed. Registration is closed. For event-related enquiries, please contact aptlc.connect@gmail.com.",
   contactEmail: "aptlc.connect@gmail.com",
 } as const;
 
 export const RETREAT_CONFIRMED: RetreatFact[] = [
-  { label: "Event", value: "MST Leadership Connect – Get Together" },
+  { label: "Event Name", value: "MST Leadership Connect – Get Together" },
   { label: "Organising Initiative", value: "APTLC" },
-  { label: "Venue / Property", value: "RB Resorts, Chirala, Andhra Pradesh" },
+  { label: "Venue", value: "RB Resorts" },
   { label: "Location", value: "Chirala, Andhra Pradesh, India" },
-  { label: "Event Dates", value: "7th to 9th December 2027 (7–9 December 2027)" },
+  { label: "Event Dates", value: "7–9 December" },
   { label: "Duration", value: "3 days" },
-  { label: "Expected Participation", value: "Approximately 30 active leaders" },
-  { label: "Cost / Contribution", value: "₹5,000 per person" },
-  { label: "Registration Status", value: "Completed — Registration Closed" },
+  { label: "Expected Participation", value: "Approximately 30 Active Leaders" },
+  { label: "Contribution", value: "₹5,000 per person" },
+  { label: "Registration Status", value: "Closed" },
+  { label: "Event Status", value: "Completed" },
   { label: "Contact Email", value: "aptlc.connect@gmail.com" },
 ];
 
@@ -486,7 +488,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     stage: "Stage 01",
     title: "Foundation",
     description:
-      "Establish the structured leadership network across AP & Telangana and convene MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December 2027) with approximately 30 active leaders.",
+      "Establish the structured leadership network across AP & Telangana and mark the successful completion of MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December) with approximately 30 active leaders.",
   },
   {
     stage: "Stage 02",

@@ -131,7 +131,15 @@ export function HeroSection({ override }: HeroSectionProps) {
             {closing || HERO_CONTENT.closingStatement}
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
+            <Link
+              href="/about"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/45 bg-white/18 px-6 text-sm sm:text-base font-normal text-white backdrop-blur-md transition-colors hover:bg-white/28 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <Compass className="h-4 w-4" aria-hidden="true" />
+              {t("heroExploreAptlcCta")}
+            </Link>
+
             <Link
               href="/join-us"
               className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#D5FF63] px-7 text-base font-medium text-[#111111] shadow-lg shadow-[#087FC1]/25 transition-all hover:bg-[#e1ff85] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
@@ -140,13 +148,13 @@ export function HeroSection({ override }: HeroSectionProps) {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
-            <a
-              href="#vision"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/45 bg-white/18 px-7 text-base font-normal text-white backdrop-blur-md transition-colors hover:bg-white/28 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            <Link
+              href="/leadership"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/45 bg-white/18 px-6 text-sm sm:text-base font-normal text-white backdrop-blur-md transition-colors hover:bg-white/28 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              {t("heroSecondaryCta")}
-            </a>
+              {t("heroExploreNetworkCta")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
 

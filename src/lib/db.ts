@@ -212,7 +212,7 @@ function seedInitialData(db: DatabaseSync, now: string) {
           eyebrow: "The Future Journey",
           heading: "Four stages of collective growth",
           description:
-            "From MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December 2027) to an enduring two-state leadership network.",
+            "From the completed MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December) to an enduring two-state leadership network.",
           stages: JOURNEY_STAGES,
         },
       },

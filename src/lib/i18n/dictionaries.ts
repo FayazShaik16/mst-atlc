@@ -31,13 +31,15 @@ export const EN_DICT = {
     "APTLC is committed to building an organized, empowered, and accountable leadership network across every district, mandal, and village of Andhra Pradesh and Telangana.",
   heroClosingStatement: "Together We Lead. Together We Grow.",
   heroPrimaryCta: "Join Us",
+  heroExploreAptlcCta: "Explore APTLC",
+  heroExploreNetworkCta: "Explore Leadership Network",
   heroSecondaryCta: "Explore Vision",
   heroCard1Eyebrow: "Retreat Venue",
   heroCard1Value: "RB Resorts, Chirala",
   heroCard1Meta: "Andhra Pradesh, India",
   heroCard2Eyebrow: "Event Dates",
-  heroCard2Value: "7–9 Dec 2027",
-  heroCard2Meta: "3 Days • ~30 Active Leaders",
+  heroCard2Value: "7–9 December",
+  heroCard2Meta: "3 Days • Event Completed",
   heroCard3Eyebrow: "Organisational Scope",
   heroCard3Value: "AP & Telangana",
   heroCard3Meta: "State → District → Mandal → Village",
@@ -51,9 +53,9 @@ export const EN_DICT = {
   trust2Label: "Venue / Property",
   trust2Value: "RB Resorts, Chirala, AP",
   trust3Label: "Event Dates",
-  trust3Value: "7–9 December 2027 (3 Days)",
-  trust4Label: "Expected Participation",
-  trust4Value: "Approximately 30 Active Leaders",
+  trust3Value: "7–9 December (3 Days)",
+  trust4Label: "Event Status",
+  trust4Value: "Completed • ~30 Active Leaders",
 
   // Vision Section
   visionEyebrow: "Our Vision",
@@ -107,32 +109,32 @@ export const EN_DICT = {
   networkCta: "Join the Leadership Connect",
 
   // Retreat Section
-  retreatEyebrow: "Official Retreat Event",
+  retreatEyebrow: "Completed Event",
   retreatHeading: "MST Leadership Connect – Get Together",
   retreatDesc:
-    "Organised by APTLC at RB Resorts, Chirala, Andhra Pradesh from 7th to 9th December 2027 (3 days) for approximately 30 active leaders.",
-  retreatConfirmedBadge: "Official Event Details",
-  retreatPendingBadge: "Additional Updates",
+    "Organised by APTLC at RB Resorts, Chirala, Andhra Pradesh from 7–9 December (3 days) with approximately 30 active leaders. This event has been successfully completed.",
+  retreatConfirmedBadge: "Completed Event Record",
+  retreatPendingBadge: "Additional Notes",
   retreatPendingNote:
     "For event-related enquiries, please contact aptlc.connect@gmail.com.",
-  retreatRegClosedBadge: "Registration Closed",
-  retreatRegClosedTitle: "Registration Completed",
+  retreatRegClosedBadge: "Event Completed • Registration Closed",
+  retreatRegClosedTitle: "Successfully Completed",
   retreatRegClosedBody:
-    "Registration for MST Leadership Connect – Get Together has been completed. For event-related enquiries, please contact aptlc.connect@gmail.com.",
+    "MST Leadership Connect – Get Together at RB Resorts, Chirala has been successfully completed and registration is closed. For enquiries, please contact aptlc.connect@gmail.com.",
   retreatDatesLabel: "Event Dates",
-  retreatDatesValue: "7th – 9th December 2027",
-  retreatDurationValue: "Duration: 3 days",
-  retreatVenueLabel: "Venue / Property",
+  retreatDatesValue: "7–9 December",
+  retreatDurationValue: "Duration: 3 days • Completed",
+  retreatVenueLabel: "Venue",
   retreatLocationValue: "Chirala, Andhra Pradesh, India",
-  retreatContributionLabel: "Cost / Contribution",
+  retreatContributionLabel: "Contribution",
   retreatContributionValue: "₹5,000 per person",
   retreatPerPersonNote: "Contribution per participant",
   retreatParticipationLabel: "Expected Participation",
   retreatParticipationValue: "~30 Active Leaders",
   retreatExpectedNote: "Approximately 30 active leaders",
-  retreatIllustrativeTag: "Location Preview",
+  retreatIllustrativeTag: "Event Location",
   retreatVenueNote:
-    "Scheduled venue: RB Resorts, Chirala, Andhra Pradesh, India (7–9 December 2027).",
+    "Completed venue: RB Resorts, Chirala, Andhra Pradesh, India (7–9 December).",
   retreatEnquiryLabel: "Event Enquiries",
 
   // Activities Section
@@ -145,7 +147,7 @@ export const EN_DICT = {
   journeyEyebrow: "The Future Journey",
   journeyHeading: "Four stages of collective growth",
   journeyDesc:
-    "From MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December 2027) to an enduring two-state leadership network.",
+    "From the completed MST Leadership Connect – Get Together at RB Resorts, Chirala (7–9 December) to an enduring two-state leadership network.",
 
   // Homepage Join Banner
   joinBannerEyebrow: "Join the Initiative",
@@ -376,13 +378,15 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
     "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని ప్రతి జిల్లా, మండలం మరియు గ్రామంలో వ్యవస్థీకృతమైన, శక్తివంతమైన మరియు జవాబుదారీతనంతో కూడిన లీడర్‌షిప్ నెట్‌వర్క్‌ను నిర్మించడానికి APTLC కట్టుబడి ఉంది.",
   heroClosingStatement: "కలిసి నడిపిద్దాం. కలిసి ఎదుగుదాం.",
   heroPrimaryCta: "జాయిన్ అవ్వండి",
+  heroExploreAptlcCta: "APTLC చూడండి",
+  heroExploreNetworkCta: "లీడర్‌షిప్ నెట్‌వర్క్ చూడండి",
   heroSecondaryCta: "విజన్ చూడండి",
   heroCard1Eyebrow: "రిట్రీట్ వేదిక",
   heroCard1Value: "RB Resorts, చీరాల",
   heroCard1Meta: "ఆంధ్రప్రదేశ్, భారతదేశం",
   heroCard2Eyebrow: "ఈవెంట్ తేదీలు",
-  heroCard2Value: "7–9 డిసెంబర్ 2027",
-  heroCard2Meta: "3 రోజులు • ~30 యాక్టివ్ లీడర్స్",
+  heroCard2Value: "7–9 డిసెంబర్",
+  heroCard2Meta: "3 రోజులు • పూర్తయింది",
   heroCard3Eyebrow: "సంస్థాగత పరిధి",
   heroCard3Value: "ఏపీ & తెలంగాణ",
   heroCard3Meta: "రాష్ట్రం → జిల్లా → మండలం → గ్రామం",
@@ -396,9 +400,9 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   trust2Label: "రిసార్ట్ / వేదిక",
   trust2Value: "RB Resorts, చీరాల, ఏపీ",
   trust3Label: "ఈవెంట్ తేదీలు",
-  trust3Value: "7–9 డిసెంబర్ 2027 (3 రోజులు)",
-  trust4Label: "అంచనా భాగస్వామ్యం",
-  trust4Value: "సుమారు 30 మంది యాక్టివ్ లీడర్స్",
+  trust3Value: "7–9 డిసెంబర్ (3 రోజులు)",
+  trust4Label: "ఈవెంట్ స్థితి",
+  trust4Value: "పూర్తయింది • ~30 యాక్టివ్ లీడర్స్",
 
   // Vision Section
   visionEyebrow: "మా దార్శనికత",
@@ -452,22 +456,22 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   networkCta: "లీడర్‌షిప్ కనెక్ట్‌లో జాయిన్ అవ్వండి",
 
   // Retreat Section
-  retreatEyebrow: "అధికారిక రిట్రీట్ ఈవెంట్",
+  retreatEyebrow: "పూర్తయిన ఈవెంట్",
   retreatHeading: "MST Leadership Connect – Get Together",
   retreatDesc:
-    "APTLC ఆధ్వర్యంలో ఆంధ్రప్రదేశ్‌లోని చీరాల RB Resorts లో 7 నుండి 9 డిసెంబర్ 2027 వరకు (3 రోజులు) సుమారు 30 మంది యాక్టివ్ లీడర్స్ కోసం నిర్వహించబడే ప్రత్యేక సమావేశం.",
-  retreatConfirmedBadge: "అధికారిక ఈవెంట్ వివరాలు",
-  retreatPendingBadge: "అదనపు అప్‌డేట్స్",
+    "APTLC ఆధ్వర్యంలో ఆంధ్రప్రదేశ్‌లోని చీరాల RB Resorts లో 7–9 డిసెంబర్ వరకు (3 రోజులు) సుమారు 30 మంది యాక్టివ్ లీడర్స్‌తో విజయవంతంగా పూర్తయిన సమావేశం.",
+  retreatConfirmedBadge: "పూర్తయిన ఈవెంట్ వివరాలు",
+  retreatPendingBadge: "అదనపు గమనికలు",
   retreatPendingNote:
     "ఈవెంట్ సంబంధిత వివరాల కోసం aptlc.connect@gmail.com ను సంప్రదించండి.",
-  retreatRegClosedBadge: "రిజిస్ట్రేషన్ క్లోజ్ అయింది",
-  retreatRegClosedTitle: "రిజిస్ట్రేషన్ పూర్తయింది",
+  retreatRegClosedBadge: "ఈవెంట్ పూర్తయింది • రిజిస్ట్రేషన్ క్లోజ్ అయింది",
+  retreatRegClosedTitle: "విజయవంతంగా పూర్తయింది",
   retreatRegClosedBody:
-    "MST Leadership Connect – Get Together కోసం రిజిస్ట్రేషన్ పూర్తయింది. ఈవెంట్ సంబంధిత వివరాల కోసం aptlc.connect@gmail.com ను సంప్రదించండి.",
+    "చీరాల RB Resorts లో MST Leadership Connect – Get Together విజయవంతంగా పూర్తయింది మరియు రిజిస్ట్రేషన్ క్లోజ్ చేయబడింది. వివరాల కోసం aptlc.connect@gmail.com ను సంప్రదించండి.",
   retreatDatesLabel: "ఈవెంట్ తేదీలు",
-  retreatDatesValue: "7 – 9 డిసెంబర్ 2027",
-  retreatDurationValue: "వ్యవధి: 3 రోజులు",
-  retreatVenueLabel: "రిసార్ట్ / వేదిక",
+  retreatDatesValue: "7–9 డిసెంబర్",
+  retreatDurationValue: "వ్యవధి: 3 రోజులు • పూర్తయింది",
+  retreatVenueLabel: "వేదిక",
   retreatLocationValue: "చీరాల, ఆంధ్రప్రదేశ్, భారతదేశం",
   retreatContributionLabel: "కాంట్రిబ్యూషన్",
   retreatContributionValue: "ఒక్కొక్కరికి ₹5,000",
@@ -475,9 +479,9 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   retreatParticipationLabel: "అంచనా భాగస్వామ్యం",
   retreatParticipationValue: "~30 యాక్టివ్ లీడర్స్",
   retreatExpectedNote: "సుమారు 30 మంది యాక్టివ్ లీడర్స్",
-  retreatIllustrativeTag: "ప్రదేశం ప్రివ్యూ",
+  retreatIllustrativeTag: "ఈవెంట్ ప్రదేశం",
   retreatVenueNote:
-    "షెడ్యూల్ చేయబడిన వేదిక: RB Resorts, చీరాల, ఆంధ్రప్రదేశ్, భారతదేశం (7–9 డిసెంబర్ 2027).",
+    "పూర్తయిన వేదిక: RB Resorts, చీరాల, ఆంధ్రప్రదేశ్, భారతదేశం (7–9 డిసెంబర్).",
   retreatEnquiryLabel: "ఈవెంట్ విచారణలు",
 
   // Activities Section
@@ -490,7 +494,7 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   journeyEyebrow: "భవిష్యత్ ప్రయాణం",
   journeyHeading: "సమిష్టి వృద్ధిలో నాలుగు దశలు",
   journeyDesc:
-    "చీరాల RB Resorts లో MST Leadership Connect – Get Together (7–9 డిసెంబర్ 2027) నుండి రెండు రాష్ట్రాల బలమైన లీడర్‌షిప్ నెట్‌వర్క్ వరకు.",
+    "చీరాల RB Resorts లో పూర్తయిన MST Leadership Connect – Get Together (7–9 డిసెంబర్) నుండి రెండు రాష్ట్రాల బలమైన లీడర్‌షిప్ నెట్‌వర్క్ వరకు.",
 
   // Homepage Join Banner
   joinBannerEyebrow: "ఇనిషియేటివ్‌లో చేరండి",

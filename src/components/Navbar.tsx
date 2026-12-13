@@ -185,27 +185,25 @@ export function Navbar() {
                 {t("navDirectory")}
               </Link>
             </li>
-            {NAV_ITEMS.filter((i) => i.id !== "region").slice(0, 4).map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className={`rounded-full px-3.5 py-2 text-sm font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5FF63] ${
-                      scrolled
-                        ? isActive
-                          ? "bg-[#F1F3F5] text-[#111111] font-medium"
-                          : "text-[#595959] hover:bg-[#F8FAFC] hover:text-[#111111]"
-                        : isActive
-                        ? "bg-white/25 text-white font-medium"
-                        : "text-white/85 hover:bg-white/15 hover:text-white"
-                    }`}
-                  >
-                    {navLabelMap[item.id] || item.label}
-                  </a>
-                </li>
-              );
-            })}
+            {[
+              { href: "/about", label: t("navAbout") },
+              { href: "/leadership", label: t("navNetwork") },
+              { href: "/retreat", label: t("navRetreat") },
+              { href: "/contact", label: t("navContact") },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`rounded-full px-3 py-2 text-sm font-normal transition-colors ${
+                    scrolled
+                      ? "text-[#595959] hover:bg-[#F8FAFC] hover:text-[#111111]"
+                      : "text-white/90 hover:bg-white/15 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
 
           {/* Bright Lime CTA & Language Switcher on the Right */}
