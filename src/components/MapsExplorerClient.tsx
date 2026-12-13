@@ -9,6 +9,7 @@ import geoManifest from "@/data/geo/geo-manifest.json";
 import { getLeadershipStats, type GeoDistrictRecord } from "@/lib/geoStats";
 import { useLang } from "@/lib/i18n";
 import { getMandalLabel } from "@/data/mandalsTe";
+import { matchesBilingualGeoQuery } from "@/data/geoLocalisation";
 import { GeoStateMap } from "./GeoStateMap";
 import { DistrictDetailSheet } from "./DistrictDetailSheet";
 
@@ -55,11 +56,10 @@ export function MapsExplorerClient({
     return districts
       .filter(
         (d) =>
-          d.name.toLowerCase().includes(q) ||
-          d.nameTe.includes(q) ||
+          matchesBilingualGeoQuery(d.name, d.nameTe, q) ||
           d.hq.toLowerCase().includes(q) ||
-          d.mandals.some(
-            (m) => m.toLowerCase().includes(q) || getMandalLabel(m, "te").includes(q)
+          d.mandals.some((m) =>
+            matchesBilingualGeoQuery(m, getMandalLabel(m, "te"), q)
           )
       )
       .slice(0, 8);

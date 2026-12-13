@@ -6,6 +6,7 @@ import { ArrowLeft, MapPin, Search, ExternalLink } from "lucide-react";
 import { getLeadershipStats, type GeoDistrictRecord } from "@/lib/geoStats";
 import { useLang } from "@/lib/i18n";
 import { getMandalLabel } from "@/data/mandalsTe";
+import { matchesBilingualGeoQuery } from "@/data/geoLocalisation";
 import { DistrictDetailSheet } from "./DistrictDetailSheet";
 
 interface DirectoryClientProps {
@@ -34,11 +35,10 @@ export function DirectoryClient({
       if (statusFilter === "PENDING" && d.leaderIdentified) return false;
       if (!q) return true;
       return (
-        d.name.toLowerCase().includes(q) ||
-        d.nameTe.includes(q) ||
+        matchesBilingualGeoQuery(d.name, d.nameTe, q) ||
         d.hq.toLowerCase().includes(q) ||
-        d.mandals.some(
-          (m) => m.toLowerCase().includes(q) || getMandalLabel(m, "te").includes(q)
+        d.mandals.some((m) =>
+          matchesBilingualGeoQuery(m, getMandalLabel(m, "te"), q)
         )
       );
     });

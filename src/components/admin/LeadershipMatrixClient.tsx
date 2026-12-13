@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Trash2, UserPlus, X } from "lucide-react";
 import { getLeadershipStats, type GeoDistrictRecord } from "@/lib/geoStats";
+import {
+  getDistrictPortalUrl,
+  getGeoVerificationSummary,
+} from "@/data/geoLocalisation";
 import { useLang } from "@/lib/i18n";
 
 export function LeadershipMatrixClient() {
@@ -32,6 +36,7 @@ export function LeadershipMatrixClient() {
   }, []);
 
   const stats = useMemo(() => getLeadershipStats(districts), [districts]);
+  const geoAudit = useMemo(() => getGeoVerificationSummary(), []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -201,6 +206,22 @@ export function LeadershipMatrixClient() {
             {stats.totalDistVacant} Dist • {stats.totalMandalPending} Mandals
           </p>
         </div>
+      </div>
+
+      {/* Telugu Geographical Verification Status */}
+      <div className="rounded-2xl border border-[#087FC1]/20 bg-[#F8FAFC] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+        <div>
+          <span className="font-semibold text-[#0569A0]">
+            Telugu Localisation Quality:
+          </span>{" "}
+          <span className="text-[#111111]">
+            {geoAudit.verifiedDistricts}/{geoAudit.totalDistricts} Districts Verified •{" "}
+            {geoAudit.verifiedMandals}/{geoAudit.totalMandals} Mandals Government-Verified
+          </span>
+        </div>
+        <span className="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 font-medium text-amber-900 self-start sm:self-auto">
+          {geoAudit.needsReviewMandals} Mandals Flagged for Gazette Review
+        </span>
       </div>
 
       {error && (
@@ -466,9 +487,19 @@ export function LeadershipMatrixClient() {
 
             {/* Verified Telugu Display Name */}
             <div className="rounded-2xl border border-[#111111]/8 bg-[#F8FAFC] p-4 space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#595959]">
-                Verified Telugu District Name (Map &amp; Directory)
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#595959]">
+                  Verified Telugu District Name (Map &amp; Directory)
+                </p>
+                <a
+                  href={getDistrictPortalUrl(editingDistrict.state, editingDistrict.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-[#087FC1] hover:underline"
+                >
+                  Official Portal ↗
+                </a>
+              </div>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
