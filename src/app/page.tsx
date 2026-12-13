@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
-import { TrustStrip } from "@/components/TrustStrip";
 import { VisionSection } from "@/components/VisionSection";
 import { MissionSection } from "@/components/MissionSection";
 import { AspirationSection } from "@/components/AspirationSection";
@@ -35,7 +34,6 @@ async function DynamicHomeContent() {
       <Navbar />
       <main id="main-content">
         <HeroSection override={sections.hero} />
-        <TrustStrip />
         <VisionSection override={sections.vision} />
         <MissionSection override={sections.mission} />
         <AspirationSection override={sections.aspiration} />
@@ -67,7 +65,6 @@ export default function HomePage() {
           <Navbar />
           <main id="main-content">
             <HeroSection />
-            <TrustStrip />
             <VisionSection />
             <MissionSection />
             <AspirationSection />
