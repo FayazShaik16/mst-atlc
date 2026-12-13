@@ -133,11 +133,11 @@ export function StatewideDirectorySection({
 
         {/* Mobile Segmented State Switcher + Quick District Picker */}
         <div className="space-y-3 lg:hidden">
-          <div className="grid grid-cols-2 gap-2 rounded-full bg-[#F1F3F5] p-1">
+          <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F1F3F5] p-1">
             <button
               type="button"
               onClick={() => setMobileStateTab("TS")}
-              className={`min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors ${
+              className={`min-h-[44px] rounded-xl px-2 text-xs sm:text-sm font-medium transition-colors truncate ${
                 mobileStateTab === "TS"
                   ? "bg-[#FFFFFF] text-[#111111] shadow-xs"
                   : "text-[#595959]"
@@ -148,7 +148,7 @@ export function StatewideDirectorySection({
             <button
               type="button"
               onClick={() => setMobileStateTab("AP")}
-              className={`min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors ${
+              className={`min-h-[44px] rounded-xl px-2 text-xs sm:text-sm font-medium transition-colors truncate ${
                 mobileStateTab === "AP"
                   ? "bg-[#FFFFFF] text-[#111111] shadow-xs"
                   : "text-[#595959]"

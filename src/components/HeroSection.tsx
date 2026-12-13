@@ -119,7 +119,7 @@ export function HeroSection({ override }: HeroSectionProps) {
             {supportingHeadline || HERO_CONTENT.supportingHeadline}
           </p>
 
-          <h1 className="mx-auto mt-3 max-w-4xl text-[2rem] leading-[1.1] font-light tracking-[-0.025em] text-[#FFFFFF] sm:text-5xl lg:text-[4rem]">
+          <h1 className="mx-auto mt-3 max-w-4xl text-[1.65rem] leading-[1.15] font-light tracking-[-0.02em] text-[#FFFFFF] sm:text-5xl lg:text-[4rem] break-words">
             {mainHeadline || HERO_CONTENT.mainHeadline}
           </h1>
 
@@ -150,12 +150,12 @@ export function HeroSection({ override }: HeroSectionProps) {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto mt-10 w-full max-w-5xl px-4 sm:px-6">
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="relative z-10 mx-auto mt-10 w-full max-w-5xl px-3 sm:px-6">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {heroCards.map((panel, idx) => (
               <div
                 key={panel.id}
-                className="aeline-glass rounded-2xl p-4 text-left text-white transition-transform duration-300 hover:-translate-y-0.5"
+                className="aeline-glass min-w-0 rounded-2xl p-4 text-left text-white transition-transform duration-300 hover:-translate-y-0.5"
                 style={{
                   transform:
                     idx === 1
@@ -168,10 +168,10 @@ export function HeroSection({ override }: HeroSectionProps) {
                 <p className="text-[11px] font-medium uppercase tracking-wider text-white/80">
                   {panel.eyebrow}
                 </p>
-                <p className="mt-1 text-base sm:text-lg font-medium tracking-tight text-[#FFFFFF]">
+                <p className="mt-1 text-base sm:text-lg font-medium tracking-tight text-[#FFFFFF] break-words">
                   {panel.value}
                 </p>
-                <p className="mt-0.5 text-xs text-white/85 truncate">{panel.meta}</p>
+                <p className="mt-0.5 text-xs text-white/85 break-words">{panel.meta}</p>
               </div>
             ))}
           </div>

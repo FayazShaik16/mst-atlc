@@ -125,27 +125,27 @@ export function AdminShell({ admin, children }: AdminShellProps) {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#111111] flex flex-col lg:flex-row">
       {/* Mobile Top Bar */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#111111]/8 bg-[#FFFFFF] px-4 lg:hidden safe-top">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-[#111111]/8 bg-[#FFFFFF] px-3 sm:px-4 lg:hidden safe-top">
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
           aria-label="Open admin menu"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#111111]/10 bg-[#F8FAFC] text-[#111111]"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#111111]/10 bg-[#F8FAFC] text-[#111111]"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <span className="text-sm font-semibold text-[#111111]">{ta("adminTitle")}</span>
-        <div className="flex items-center gap-1.5">
+        <span className="min-w-0 truncate text-xs sm:text-sm font-semibold text-[#111111]">{ta("adminTitle")}</span>
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={() => setAdminLang(adminLang === "en" ? "te" : "en")}
-            className="min-h-[36px] rounded-full bg-[#F1F3F5] px-2.5 text-xs font-medium text-[#111111]"
+            className="min-h-[36px] rounded-full bg-[#F1F3F5] px-2.5 text-[11px] sm:text-xs font-medium text-[#111111]"
           >
             {adminLang === "en" ? "తెలుగు" : "EN"}
           </button>
           <Link
             href="/"
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#F1F3F5] px-3 text-xs font-medium text-[#111111]"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#F1F3F5] px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium text-[#111111]"
           >
             Site
             <ExternalLink className="h-3 w-3" />

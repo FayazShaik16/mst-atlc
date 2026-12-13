@@ -91,10 +91,10 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 safe-top px-4 sm:px-8 pointer-events-none">
+      <header className="fixed inset-x-0 top-0 z-50 safe-top px-2.5 sm:px-8 pointer-events-none">
         <nav
           aria-label="Primary Navigation"
-          className={`pointer-events-auto mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between rounded-full px-3 sm:px-5 transition-all duration-300 ${
+          className={`pointer-events-auto mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-1.5 rounded-full px-2.5 sm:px-5 transition-all duration-300 ${
             scrolled
               ? "nav-translucent text-[#111111]"
               : "nav-hero-transparent text-[#FFFFFF]"
@@ -110,11 +110,11 @@ export function Navbar() {
               }
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5FF63]"
+            className="flex min-w-0 items-center gap-2 rounded-full py-1 pr-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5FF63]"
           >
             <span
               aria-hidden="true"
-              className={`flex h-9 w-9 items-center justify-center rounded-full border text-[10px] font-bold tracking-tight transition-colors ${
+              className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold tracking-tight transition-colors ${
                 scrolled
                   ? "border-[#087FC1]/30 bg-[#087FC1] text-[#FFFFFF]"
                   : "border-white/50 bg-white/20 text-[#FFFFFF]"
@@ -122,8 +122,8 @@ export function Navbar() {
             >
               APTL
             </span>
-            <span className="flex flex-col leading-none">
-              <span className="text-sm font-semibold tracking-tight">
+            <span className="flex min-w-0 flex-col leading-none">
+              <span className="truncate text-xs sm:text-sm font-semibold tracking-tight">
                 {t("brandName")}
               </span>
               <span
@@ -209,12 +209,12 @@ export function Navbar() {
           </ul>
 
           {/* Bright Lime CTA & Language Switcher on the Right */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setLang(lang === "en" ? "te" : "en")}
               aria-label="Toggle English or Telugu"
-              className={`inline-flex min-h-[40px] items-center rounded-full px-3 text-xs font-medium transition-colors ${
+              className={`inline-flex min-h-[38px] sm:min-h-[40px] items-center rounded-full px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium transition-colors ${
                 scrolled
                   ? "bg-[#F1F3F5] text-[#111111] hover:bg-[#e5e9ee]"
                   : "bg-white/15 text-white hover:bg-white/25 border border-white/25"
@@ -225,10 +225,10 @@ export function Navbar() {
 
             <Link
               href="/join-us"
-              className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-full bg-[#D5FF63] px-4 sm:px-5 text-xs sm:text-sm font-medium text-[#111111] transition-transform active:scale-[0.98] hover:bg-[#e1ff85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+              className="inline-flex min-h-[38px] sm:min-h-[44px] items-center gap-1 rounded-full bg-[#D5FF63] px-3 sm:px-5 text-[11px] sm:text-sm font-medium text-[#111111] transition-transform active:scale-[0.98] hover:bg-[#e1ff85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
             >
               <span>{t("joinInitiative")}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight className="hidden sm:inline h-3.5 w-3.5" aria-hidden="true" />
             </Link>
 
             <button
@@ -237,7 +237,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border lg:hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5FF63] ${
+              className={`inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border lg:hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5FF63] ${
                 scrolled
                   ? "border-[#111111]/12 bg-[#F1F3F5] text-[#111111] hover:bg-[#E5E9EE]"
                   : "border-white/30 bg-white/15 text-white hover:bg-white/25"

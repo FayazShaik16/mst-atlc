@@ -248,7 +248,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
+    <div className="min-h-screen overflow-x-clip bg-[#FFFFFF] text-[#111111]">
       <header className="sticky top-0 z-40 border-b border-[#F1F3F5] bg-[#FFFFFF]/90 backdrop-blur-md safe-top">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" scroll={true} className="flex items-center gap-2.5">

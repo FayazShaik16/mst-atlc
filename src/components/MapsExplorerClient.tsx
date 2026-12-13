@@ -68,32 +68,32 @@ export function MapsExplorerClient({
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#111111]">
       <header className="sticky top-0 z-30 border-b border-[#111111]/8 bg-[#FFFFFF]/90 backdrop-blur-md safe-top">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 gap-2">
-          <div className="flex items-center gap-2.5">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between px-3 sm:px-6 gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <Link
               href="/"
               scroll={true}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#F1F3F5] px-3.5 text-xs font-medium text-[#111111] hover:bg-[#e5e8eb]"
+              className="inline-flex shrink-0 min-h-[38px] sm:min-h-[40px] items-center gap-1.5 rounded-full bg-[#F1F3F5] px-3 sm:px-3.5 text-xs font-medium text-[#111111] hover:bg-[#e5e8eb]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {t("navHome")}
             </Link>
-            <span className="text-sm font-semibold text-[#111111] truncate">
+            <span className="hidden sm:inline text-sm font-semibold text-[#111111] truncate">
               {t("mapsTitle")}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setLang(lang === "en" ? "te" : "en")}
-              className="min-h-[40px] rounded-full bg-[#F1F3F5] px-3.5 text-xs font-medium text-[#111111]"
+              className="min-h-[38px] sm:min-h-[40px] rounded-full bg-[#F1F3F5] px-3 sm:px-3.5 text-xs font-medium text-[#111111]"
             >
               {t("langSwitchLabel")}
             </button>
             <Link
               href="/directory"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#D5FF63] px-4 text-xs font-semibold text-[#111111]"
+              className="inline-flex min-h-[38px] sm:min-h-[40px] items-center gap-1.5 rounded-full bg-[#D5FF63] px-3 sm:px-4 text-xs font-semibold text-[#111111]"
             >
               <span>{t("navDirectory")}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -102,16 +102,16 @@ export function MapsExplorerClient({
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+      <main className="mx-auto max-w-6xl px-3 sm:px-6 py-6 sm:py-10 space-y-6">
         {/* Controls: State Scope + Search */}
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="inline-flex rounded-full bg-[#FFFFFF] border border-[#111111]/10 p-1 self-start">
+          <div className="flex flex-wrap gap-1.5 rounded-2xl sm:rounded-full bg-[#FFFFFF] border border-[#111111]/10 p-1 w-full md:w-auto">
             {(["BOTH", "TS", "AP"] as const).map((scope) => (
               <button
                 key={scope}
                 type="button"
                 onClick={() => setStateScope(scope)}
-                className={`min-h-[38px] rounded-full px-4 text-xs font-medium transition-colors ${
+                className={`flex-1 sm:flex-initial min-h-[38px] rounded-full px-3 sm:px-4 text-xs font-medium transition-colors text-center ${
                   stateScope === scope
                     ? "bg-[#087FC1] text-white"
                     : "text-[#595959] hover:text-[#111111]"
