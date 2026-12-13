@@ -79,6 +79,7 @@ export async function PATCH(request: Request) {
 
   const body = (await request.json()) as {
     id?: string;
+    nameTe?: string;
     leaderIdentified?: boolean;
     mandalLeadersIdentified?: number;
     approvedLeaderName?: string;
@@ -142,9 +143,15 @@ export async function PATCH(request: Request) {
       ? parseApprovedLeaders(body.approvedLeaders)
       : existing.approvedLeaders || [];
 
+    const nextNameTe =
+      typeof body.nameTe === "string" && body.nameTe.trim()
+        ? body.nameTe.trim()
+        : existing.nameTe;
+
     const { error: updateErr } = await sb
       .from("geo_districts")
       .update({
+        name_te: nextNameTe,
         mandals_json: nextMandals,
         leader_identified: nextLeader,
         mandal_leaders_identified: clampedMandalCount,
@@ -213,13 +220,19 @@ export async function PATCH(request: Request) {
     ? parseApprovedLeaders(body.approvedLeaders)
     : existing.approvedLeaders || [];
 
+  const nextNameTe =
+    typeof body.nameTe === "string" && body.nameTe.trim()
+      ? body.nameTe.trim()
+      : existing.nameTe;
+
   db.prepare(
     `UPDATE geo_districts
-     SET mandals_json = ?, leader_identified = ?, mandal_leaders_identified = ?,
+     SET name_te = ?, mandals_json = ?, leader_identified = ?, mandal_leaders_identified = ?,
          approved_leader_name = ?, approved_leaders_json = ?,
          approval_status = ?, is_visible = ?, updated_at = ?, updated_by = ?
      WHERE id = ?`
   ).run(
+    nextNameTe,
     JSON.stringify(nextMandals),
     nextLeader ? 1 : 0,
     clampedMandalCount,

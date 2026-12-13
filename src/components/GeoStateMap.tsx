@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { geoMercator, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import type { GeoDistrictRecord } from "@/lib/geoStats";
+import { getDistrictMapLabel, getHqLabel } from "@/data/mandalsTe";
 import { useLang } from "@/lib/i18n";
 
 interface GeoFeature {
@@ -180,9 +181,7 @@ export function GeoStateMap({
             if (!dist || !c) return null;
             const isSelected = selectedId === id;
             const isHovered = hoveredId === id;
-            const rawName = lang === "te" ? dist.nameTe : dist.name;
-            const shortName =
-              rawName.length > 12 ? `${rawName.slice(0, 11)}…` : rawName;
+            const shortName = getDistrictMapLabel(id, dist.name, dist.nameTe, lang);
             return (
               <text
                 key={`lbl-${id}`}
@@ -221,8 +220,9 @@ export function GeoStateMap({
                 {lang === "te" ? activeDistrict.nameTe : activeDistrict.name}
               </p>
               <p className="text-xs text-[#595959] truncate">
-                {lang === "te" ? activeDistrict.zoneTe : activeDistrict.zone} • HQ:{" "}
-                {activeDistrict.hq}
+                {lang === "te" ? activeDistrict.zoneTe : activeDistrict.zone} •{" "}
+                {lang === "te" ? "కేంద్రం:" : "HQ:"}{" "}
+                {getHqLabel(activeDistrict.hq, lang)}
               </p>
               {(activeDistrict.approvedLeaderName ||
                 (activeDistrict.approvedLeaders &&

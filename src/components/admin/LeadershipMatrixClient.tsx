@@ -13,6 +13,7 @@ export function LeadershipMatrixClient() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [nameTeInput, setNameTeInput] = useState("");
   const [districtLeaderInput, setDistrictLeaderInput] = useState("");
   const [newLeaderName, setNewLeaderName] = useState("");
   const [newLeaderMandal, setNewLeaderMandal] = useState("");
@@ -48,6 +49,7 @@ export function LeadershipMatrixClient() {
 
   function openLeadersModal(d: GeoDistrictRecord) {
     setEditingId(d.id);
+    setNameTeInput(d.nameTe || "");
     setDistrictLeaderInput(d.approvedLeaderName || "");
     setNewLeaderName("");
     setNewLeaderMandal(d.mandals[0] || "");
@@ -60,6 +62,7 @@ export function LeadershipMatrixClient() {
     patch: Partial<
       Pick<
         GeoDistrictRecord,
+        | "nameTe"
         | "leaderIdentified"
         | "mandalLeadersIdentified"
         | "approvalStatus"
@@ -81,6 +84,7 @@ export function LeadershipMatrixClient() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         id: next.id,
+        nameTe: next.nameTe,
         leaderIdentified: next.leaderIdentified,
         mandalLeadersIdentified: next.mandalLeadersIdentified,
         approvedLeaderName: next.approvedLeaderName,
@@ -338,7 +342,9 @@ export function LeadershipMatrixClient() {
               return (
                 <tr key={d.id} className="hover:bg-[#F8FAFC]">
                   <td className="py-3 px-4">
-                    <p className="font-medium text-[#111111]">{d.name}</p>
+                    <p className="font-medium text-[#111111]">
+                      {d.name} <span className="text-xs font-normal text-[#0569A0]">({d.nameTe})</span>
+                    </p>
                     <p className="text-xs text-[#595959]">
                       {d.state} • {d.zone}
                     </p>
@@ -456,6 +462,35 @@ export function LeadershipMatrixClient() {
               >
                 <X className="h-4 w-4" />
               </button>
+            </div>
+
+            {/* Verified Telugu Display Name */}
+            <div className="rounded-2xl border border-[#111111]/8 bg-[#F8FAFC] p-4 space-y-2.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#595959]">
+                Verified Telugu District Name (Map &amp; Directory)
+              </p>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  value={nameTeInput}
+                  onChange={(e) => setNameTeInput(e.target.value)}
+                  placeholder="Verified Telugu district name..."
+                  className="flex-1 min-h-[44px] rounded-xl border border-[#111111]/12 bg-white px-3.5 text-sm"
+                />
+                <button
+                  type="button"
+                  disabled={savingLeaders || !nameTeInput.trim()}
+                  onClick={async () => {
+                    if (!editingDistrict) return;
+                    setSavingLeaders(true);
+                    await updateDistrict(editingDistrict, { nameTe: nameTeInput.trim() });
+                    setSavingLeaders(false);
+                  }}
+                  className="min-h-[44px] rounded-full bg-[#D5FF63] px-4 text-xs font-semibold text-[#111111] disabled:opacity-60"
+                >
+                  Save Telugu Name
+                </button>
+              </div>
             </div>
 
             {/* District Leader Assignment */}

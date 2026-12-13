@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { ArrowLeft, X, MapPin } from "lucide-react";
 import type { GeoDistrictRecord } from "@/lib/geoStats";
 import { useLang } from "@/lib/i18n";
-import { getMandalLabel } from "@/data/mandalsTe";
+import { getHqLabel, getMandalLabel } from "@/data/mandalsTe";
 
 interface DistrictDetailSheetProps {
   district: GeoDistrictRecord | null;
@@ -89,7 +89,8 @@ export function DistrictDetailSheet({
           <p className="mt-1 flex items-center gap-1.5 text-xs sm:text-sm text-white/85">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
-              HQ: {district.hq} • {district.mandals.length} {t("mandals")} ({district.id})
+              {lang === "te" ? "కేంద్రం:" : "HQ:"} {getHqLabel(district.hq, lang)} •{" "}
+              {district.mandals.length} {t("mandals")}
             </span>
           </p>
         </div>
