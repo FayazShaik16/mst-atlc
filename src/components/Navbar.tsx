@@ -12,19 +12,6 @@ export function Navbar() {
   const [activeId, setActiveId] = useState<string>("home");
   const [scrolled, setScrolled] = useState(false);
 
-  const navLabelMap: Record<string, string> = {
-    vision: t("navVision"),
-    mission: t("navMission"),
-    aspiration: t("navAspiration"),
-    region: t("navRegions"),
-    about: t("navAbout"),
-    network: t("navNetwork"),
-    retreat: t("navRetreat"),
-    activities: t("navActivities"),
-    journey: t("navJourney"),
-    contact: t("navContact"),
-  };
-
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
@@ -86,6 +73,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   const handleNavClick = () => {
+    document.body.style.overflow = "";
     setMobileOpen(false);
   };
 
@@ -265,63 +253,35 @@ export function Navbar() {
 
           <ul className="flex flex-col gap-1.5">
             <li>
-              <a
-                href="#home"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick();
-                  if (window.location.hash) {
-                    window.history.replaceState(null, "", "/");
-                  }
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
+              <Link
+                href="/"
+                scroll={true}
+                onClick={handleNavClick}
                 className="flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base text-[#111111] font-medium bg-[#F8FAFC]"
               >
                 <span>{t("navHome")}</span>
-                <span>↑</span>
-              </a>
-            </li>
-            <li>
-              <Link
-                href="/maps"
-                onClick={handleNavClick}
-                className="flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base text-[#0569A0] font-medium bg-[#F8FAFC]"
-              >
-                <span>{t("navMaps")}</span>
                 <span>→</span>
               </Link>
             </li>
-            <li>
-              <Link
-                href="/directory"
-                onClick={handleNavClick}
-                className="flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base text-[#0569A0] font-medium bg-[#F8FAFC]"
-              >
-                <span>{t("navDirectory")}</span>
-                <span>→</span>
-              </Link>
-            </li>
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    onClick={handleNavClick}
-                    className={`flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base transition-colors ${
-                      isActive
-                        ? "bg-[#F8FAFC] text-[#0569A0] font-medium border border-[#087FC1]/20"
-                        : "text-[#111111] font-normal hover:bg-[#F1F3F5]"
-                    }`}
-                  >
-                    <span>{navLabelMap[item.id] || item.label}</span>
-                    {isActive && (
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#D5FF63] border border-[#111111]/20" aria-hidden="true" />
-                    )}
-                  </a>
-                </li>
-              );
-            })}
+            {[
+              { href: "/about", label: t("navAbout") },
+              { href: "/leadership", label: t("navNetwork") },
+              { href: "/retreat", label: t("navRetreat") },
+              { href: "/maps", label: t("navMaps") },
+              { href: "/directory", label: t("navDirectory") },
+              { href: "/contact", label: t("navContact") },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={handleNavClick}
+                  className="flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base text-[#111111] font-normal hover:bg-[#F1F3F5]"
+                >
+                  <span>{item.label}</span>
+                  <span className="text-[#0569A0]">→</span>
+                </Link>
+              </li>
+            ))}
           </ul>
 
           <div className="mt-auto pt-6 space-y-3">

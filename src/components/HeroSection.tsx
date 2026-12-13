@@ -163,7 +163,7 @@ export function HeroSection({ override }: HeroSectionProps) {
             {heroCards.map((panel, idx) => (
               <div
                 key={panel.id}
-                className="aeline-glass min-w-0 rounded-2xl p-4 text-left text-white transition-transform duration-300 hover:-translate-y-0.5"
+                className="min-w-0 rounded-2xl border border-white/35 bg-[#065A8C]/85 backdrop-blur-md p-4 text-left text-white shadow-[0_16px_36px_-12px_rgba(6,55,90,0.45)] transition-transform duration-300 hover:-translate-y-0.5"
                 style={{
                   transform:
                     idx === 1
@@ -173,13 +173,13 @@ export function HeroSection({ override }: HeroSectionProps) {
                       : undefined,
                 }}
               >
-                <p className="text-[11px] font-medium uppercase tracking-wider text-white/80">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D5FF63]">
                   {panel.eyebrow}
                 </p>
-                <p className="mt-1 text-base sm:text-lg font-medium tracking-tight text-[#FFFFFF] break-words">
+                <p className="mt-1 text-base sm:text-lg font-semibold tracking-tight text-[#FFFFFF] break-words">
                   {panel.value}
                 </p>
-                <p className="mt-0.5 text-xs text-white/85 break-words">{panel.meta}</p>
+                <p className="mt-0.5 text-xs text-white/90 break-words">{panel.meta}</p>
               </div>
             ))}
           </div>

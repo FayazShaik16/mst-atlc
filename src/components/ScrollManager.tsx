@@ -15,28 +15,19 @@ export function ScrollManager() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    document.body.style.overflow = "";
     if (pathname !== "/") return;
 
     const hash = window.location.hash;
     if (hash && hash !== "#home") return;
 
-    const scrollTop = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-    };
-
-    scrollTop();
-    const rafId = window.requestAnimationFrame(scrollTop);
-    const tId = window.setTimeout(scrollTop, 80);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      window.clearTimeout(tId);
-    };
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const onPopState = () => {
+      document.body.style.overflow = "";
       if (window.location.pathname === "/") {
         const hash = window.location.hash;
         if (!hash || hash === "#home") {

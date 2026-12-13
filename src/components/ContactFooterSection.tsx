@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Mail, ShieldAlert } from "lucide-react";
-import { NAV_ITEMS, PRIVACY_SUMMARY, SITE_META } from "@/data/siteContent";
+import { PRIVACY_SUMMARY, SITE_META } from "@/data/siteContent";
 import { TE_CONTENT } from "@/data/teContent";
 import { useLang } from "@/lib/i18n";
 
@@ -20,17 +20,6 @@ export function ContactFooterSection({
   const hasVerified = Boolean(displayEmail || verifiedPhone);
   const privacyPoints =
     lang === "te" ? TE_CONTENT.privacyPoints : PRIVACY_SUMMARY.points;
-
-  const navLabelMap: Record<string, string> = {
-    vision: t("navVision"),
-    region: t("navRegions"),
-    about: t("navAbout"),
-    network: t("navNetwork"),
-    retreat: t("navRetreat"),
-    activities: t("navActivities"),
-    journey: t("navJourney"),
-    contact: t("navContact"),
-  };
 
   return (
     <>
@@ -109,14 +98,24 @@ export function ContactFooterSection({
                 {t("footerExplore")}
               </h3>
               <ul className="mt-3 grid grid-cols-2 gap-2 text-sm text-[#595959]">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
+                {[
+                  { href: "/", label: t("navHome") },
+                  { href: "/about", label: t("navAbout") },
+                  { href: "/leadership", label: t("navNetwork") },
+                  { href: "/retreat", label: t("navRetreat") },
+                  { href: "/maps", label: t("navMaps") },
+                  { href: "/directory", label: t("navDirectory") },
+                  { href: "/join-us", label: t("joinInitiative") },
+                  { href: "/contact", label: t("navContact") },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      scroll={true}
                       className="inline-block py-1 hover:text-[#111111] transition-colors"
                     >
-                      {navLabelMap[item.id] || item.label}
-                    </a>
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
