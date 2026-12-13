@@ -48,14 +48,14 @@ export const EN_DICT = {
   heroCard4Meta: "aptlc.connect@gmail.com",
 
   // Trust Strip
-  trust1Label: "Event",
-  trust1Value: "MST Leadership Connect – Get Together",
-  trust2Label: "Venue / Property",
-  trust2Value: "RB Resorts, Chirala, AP",
-  trust3Label: "Event Dates",
-  trust3Value: "7–9 December (3 Days)",
-  trust4Label: "Event Status",
-  trust4Value: "Completed • ~30 Active Leaders",
+  trust1Label: "Two States",
+  trust1Value: "Andhra Pradesh & Telangana",
+  trust2Label: "Framework",
+  trust2Value: "State → District → Mandal → Village",
+  trust3Label: "Coverage",
+  trust3Value: "All 61 Districts Mapped",
+  trust4Label: "Motto",
+  trust4Value: "Together We Lead. Together We Grow.",
 
   // Vision Section
   visionEyebrow: "Our Vision",
@@ -395,14 +395,14 @@ export const TE_DICT: Record<keyof typeof EN_DICT, string> = {
   heroCard4Meta: "aptlc.connect@gmail.com",
 
   // Trust Strip
-  trust1Label: "ఈవెంట్",
-  trust1Value: "MST Leadership Connect – Get Together",
-  trust2Label: "రిసార్ట్ / వేదిక",
-  trust2Value: "RB Resorts, చీరాల, ఏపీ",
-  trust3Label: "ఈవెంట్ తేదీలు",
-  trust3Value: "7–9 డిసెంబర్ (3 రోజులు)",
-  trust4Label: "ఈవెంట్ స్థితి",
-  trust4Value: "పూర్తయింది • ~30 యాక్టివ్ లీడర్స్",
+  trust1Label: "రెండు రాష్ట్రాలు",
+  trust1Value: "ఆంధ్రప్రదేశ్ & తెలంగాణ",
+  trust2Label: "నిర్మాణం",
+  trust2Value: "రాష్ట్రం → జిల్లా → మండలం → గ్రామం",
+  trust3Label: "పరిధి",
+  trust3Value: "మొత్తం 61 జిల్లాలు",
+  trust4Label: "నినాదం",
+  trust4Value: "కలిసి నడిపిద్దాం. కలిసి ఎదుగుదాం.",
 
   // Vision Section
   visionEyebrow: "మా దార్శనికత",
