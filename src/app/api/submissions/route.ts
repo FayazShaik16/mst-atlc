@@ -1,8 +1,13 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { getDb } from "@/lib/db";
+import { getDb, logAudit } from "@/lib/db";
 import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
 import { GEO_DISTRICTS_SEED } from "@/data/geoDistricts";
+import {
+  formatApplicationId,
+  formatEmailDate,
+  sendRegistrationReceivedEmail,
+} from "@/lib/mailer";
 
 // Simple in-memory IP rate limiter (max 8 submissions per 10 minutes per IP)
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -72,6 +77,8 @@ export async function POST(request: Request) {
       state?: string;
       district?: string;
       mandal?: string;
+      village?: string;
+      coordinatorPosition?: string;
       mstRank?: string;
       contributionAreas?: string;
       motivation?: string;
@@ -90,6 +97,10 @@ export async function POST(request: Request) {
     const state = body.state?.trim();
     const districtName = body.district?.trim();
     const mandalName = body.mandal?.trim();
+    const villageName = (body.village || "").trim().slice(0, 120);
+    const coordinatorPosition =
+      (body.coordinatorPosition || "").trim().slice(0, 80) ||
+      "Mandal Coordinator";
     const preferredLanguage = body.preferredLanguage === "te" ? "te" : "en";
 
     if (!fullName || fullName.length < 2 || fullName.length > 120) {
@@ -169,7 +180,10 @@ export async function POST(request: Request) {
 
     const now = new Date().toISOString();
     const id = crypto.randomUUID();
-    const referenceId = `ATLC-${id.slice(0, 8).toUpperCase()}`;
+    const applicationId = formatApplicationId(id);
+    const initialNotes = `Application ID: ${applicationId} | Position Applied: ${coordinatorPosition}${
+      villageName ? ` | Village: ${villageName}` : ""
+    }`;
 
     if (isSupabaseEnabled()) {
       const sb = getSupabaseAdmin();
@@ -196,7 +210,7 @@ export async function POST(request: Request) {
         full_name: fullName,
         phone,
         email: email.slice(0, 140),
-        city: mandalName,
+        city: villageName || mandalName,
         state,
         district: districtObj.name,
         mandal: mandalName,
@@ -206,8 +220,8 @@ export async function POST(request: Request) {
         motivation: (body.motivation || "").trim().slice(0, 1000),
         consent_accepted: true,
         consent_timestamp: now,
-        status: "New",
-        admin_notes: "",
+        status: "Under Review",
+        admin_notes: initialNotes,
         created_at: now,
         updated_at: now,
       });
@@ -219,12 +233,35 @@ export async function POST(request: Request) {
         );
       }
 
+      const mailResult = await sendRegistrationReceivedEmail({
+        to: email,
+        applicantName: fullName,
+        coordinatorPosition,
+        applicationId,
+        stateName: state,
+        districtName: districtObj.name,
+        mandalName,
+        villageName,
+        registrationDate: formatEmailDate(now),
+      });
+
+      await logAudit(
+        email || phone,
+        mailResult.sent
+          ? "REGISTRATION_EMAIL_SENT"
+          : "REGISTRATION_EMAIL_SKIPPED",
+        `${applicationId} (${mailResult.provider || mailResult.reason || "ok"})`
+      );
+
       return NextResponse.json(
         {
           ok: true,
-          referenceId,
+          applicationId,
+          referenceId: applicationId,
+          emailSent: mailResult.sent,
+          emailReason: mailResult.reason || "",
           message:
-            "Your expression of interest has been successfully received. The APTL initiative team can review your submission and reach out through the contact details you provided.",
+            "Your expression of interest has been successfully received. Please check your email for your Application ID and status.",
         },
         { status: 201 }
       );
@@ -254,13 +291,13 @@ export async function POST(request: Request) {
         id, full_name, phone, email, city, state, district, mandal, preferred_language,
         mst_rank, contribution_areas, motivation,
         consent_accepted, consent_timestamp, status, admin_notes, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 'New', '', ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 'Under Review', ?, ?, ?)`
     ).run(
       id,
       fullName,
       phone,
       email.slice(0, 140),
-      mandalName, // store mandal in city for backward compatibility
+      villageName || mandalName,
       state,
       districtObj.name,
       mandalName,
@@ -269,16 +306,40 @@ export async function POST(request: Request) {
       (body.contributionAreas || "").trim().slice(0, 240),
       (body.motivation || "").trim().slice(0, 1000),
       now,
+      initialNotes,
       now,
       now
+    );
+
+    const mailResult = await sendRegistrationReceivedEmail({
+      to: email,
+      applicantName: fullName,
+      coordinatorPosition,
+      applicationId,
+      stateName: state,
+      districtName: districtObj.name,
+      mandalName,
+      villageName,
+      registrationDate: formatEmailDate(now),
+    });
+
+    await logAudit(
+      email || phone,
+      mailResult.sent
+        ? "REGISTRATION_EMAIL_SENT"
+        : "REGISTRATION_EMAIL_SKIPPED",
+      `${applicationId} (${mailResult.provider || mailResult.reason || "ok"})`
     );
 
     return NextResponse.json(
       {
         ok: true,
-        referenceId,
+        applicationId,
+        referenceId: applicationId,
+        emailSent: mailResult.sent,
+        emailReason: mailResult.reason || "",
         message:
-          "Your expression of interest has been successfully received. The APTL initiative team can review your submission and reach out through the contact details you provided.",
+          "Your expression of interest has been successfully received. Please check your email for your Application ID and status.",
       },
       { status: 201 }
     );

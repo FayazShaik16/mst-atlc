@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Download, Search, Trash2 } from "lucide-react";
+import { CheckCircle2, Download, Search, Trash2, XCircle } from "lucide-react";
 import type { AdminRole } from "@/lib/auth";
 import { useLang } from "@/lib/i18n";
 
@@ -34,7 +34,12 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<SubmissionRow["status"]>("New");
   const [roleType, setRoleType] = useState<"district" | "mandal">("district");
+  const [coordinatorPosition, setCoordinatorPosition] = useState("District Coordinator");
+  const [villageName, setVillageName] = useState("");
+  const [reportingAuthority, setReportingAuthority] = useState("Community Head, APTLC");
+  const [rejectionReason, setRejectionReason] = useState("");
   const [approving, setApproving] = useState(false);
+  const [rejecting, setRejecting] = useState(false);
   const [approveFeedback, setApproveFeedback] = useState<{
     type: "success" | "error";
     message: string;
@@ -69,10 +74,16 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
     };
   }, [statusFilter, stateFilter]);
 
+  function formatAppId(id: string) {
+    return `APTLC-${id.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
+  }
+
   function openRow(row: SubmissionRow) {
     setSelected(row);
     setNotes(row.admin_notes || "");
     setStatus(row.status);
+    setVillageName(row.city && row.city !== row.mandal ? row.city : "");
+    setRejectionReason("");
     setApproveFeedback(null);
   }
 
@@ -84,11 +95,18 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
       const res = await fetch("/api/admin/submissions/approve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ submissionId: selected.id, roleType }),
+        body: JSON.stringify({
+          submissionId: selected.id,
+          roleType,
+          coordinatorPosition,
+          villageName: villageName.trim(),
+          reportingAuthority: reportingAuthority.trim(),
+        }),
       });
       const data = (await res.json()) as {
         ok?: boolean;
         districtName?: string;
+        appointmentId?: string;
         emailSent?: boolean;
         emailTo?: string;
         emailReason?: string;
@@ -103,7 +121,7 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
         setStatus("Contacted");
         await load();
         const emailNote = data.emailSent
-          ? ` Appointment email sent to ${data.emailTo}.`
+          ? ` Appointment email (${data.appointmentId}) sent to ${data.emailTo}.`
           : ` (Email not sent: ${data.emailReason || "no email address"})`;
         setApproveFeedback({
           type: "success",
@@ -117,6 +135,55 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
       });
     } finally {
       setApproving(false);
+    }
+  }
+
+  async function rejectAndNotifySelected() {
+    if (!selected) return;
+    setRejecting(true);
+    setApproveFeedback(null);
+    try {
+      const res = await fetch("/api/admin/submissions/reject", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          submissionId: selected.id,
+          coordinatorPosition,
+          villageName: villageName.trim(),
+          rejectionReason: rejectionReason.trim(),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        applicationId?: string;
+        emailSent?: boolean;
+        emailTo?: string;
+        emailReason?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setApproveFeedback({
+          type: "error",
+          message: data.error || "Failed to mark submission as not approved.",
+        });
+      } else {
+        setStatus("Closed");
+        await load();
+        const emailNote = data.emailSent
+          ? ` Rejection email (${data.applicationId}) sent to ${data.emailTo}.`
+          : ` (Email not sent: ${data.emailReason || "no email address"})`;
+        setApproveFeedback({
+          type: "success",
+          message: `Application ${data.applicationId} marked Not Approved.${emailNote}`,
+        });
+      }
+    } catch {
+      setApproveFeedback({
+        type: "error",
+        message: "Network error while sending rejection notification.",
+      });
+    } finally {
+      setRejecting(false);
     }
   }
 
@@ -249,6 +316,9 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
             <>
               <div className="flex items-start justify-between gap-2 border-b border-[#111111]/8 pb-3">
                 <div>
+                  <p className="text-[11px] font-semibold text-[#087FC1]">
+                    Application ID: {formatAppId(selected.id)}
+                  </p>
                   <h2 className="text-lg font-semibold text-[#111111]">
                     {selected.full_name}
                   </h2>
@@ -343,12 +413,16 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
 
                 <div className="rounded-xl border border-[#087FC1]/20 bg-[#F8FAFC] p-3.5 space-y-2.5">
                   <p className="text-xs font-semibold text-[#087FC1]">
-                    Approve &amp; Sync Leader to Public Map
+                    Approve, Sync to Map &amp; Email Decision
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={() => setRoleType("district")}
+                      onClick={() => {
+                        setRoleType("district");
+                        setCoordinatorPosition("District Coordinator");
+                        setReportingAuthority("Community Head, APTLC");
+                      }}
                       className={`min-h-[40px] rounded-lg px-3 text-xs font-medium border transition-colors ${
                         roleType === "district"
                           ? "bg-[#087FC1] text-white border-[#087FC1]"
@@ -359,7 +433,11 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setRoleType("mandal")}
+                      onClick={() => {
+                        setRoleType("mandal");
+                        setCoordinatorPosition("Mandal Coordinator");
+                        setReportingAuthority("District Coordinator & Community Head, APTLC");
+                      }}
                       className={`min-h-[40px] rounded-lg px-3 text-xs font-medium border transition-colors ${
                         roleType === "mandal"
                           ? "bg-[#087FC1] text-white border-[#087FC1]"
@@ -369,17 +447,64 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
                       Mandal Leader
                     </button>
                   </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={coordinatorPosition}
+                      onChange={(e) => setCoordinatorPosition(e.target.value)}
+                      placeholder="Coordinator Position"
+                      className="min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
+                    />
+                    <input
+                      type="text"
+                      value={villageName}
+                      onChange={(e) => setVillageName(e.target.value)}
+                      placeholder="Village (optional)"
+                      className="min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={reportingAuthority}
+                    onChange={(e) => setReportingAuthority(e.target.value)}
+                    placeholder="Reporting Authority"
+                    className="w-full min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
+                  />
+
                   <button
                     type="button"
-                    disabled={approving}
+                    disabled={approving || rejecting}
                     onClick={approveAndSyncSelected}
                     className="w-full min-h-[46px] rounded-full bg-[#087FC1] px-5 text-sm font-semibold text-white inline-flex items-center justify-center gap-2 hover:bg-[#06699F] disabled:opacity-60"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     {approving
-                      ? "Syncing to Map..."
-                      : "Accept & Sync to Website Map"}
+                      ? "Approving & Sending Mail..."
+                      : "Accept, Sync to Map & Send Approval Mail"}
                   </button>
+
+                  <div className="pt-2 border-t border-[#111111]/10 space-y-2">
+                    <input
+                      type="text"
+                      value={rejectionReason}
+                      onChange={(e) => setRejectionReason(e.target.value)}
+                      placeholder="Rejection reason (included in rejection email)..."
+                      className="w-full min-h-[40px] rounded-lg border border-red-200 bg-white px-3 text-xs"
+                    />
+                    <button
+                      type="button"
+                      disabled={approving || rejecting}
+                      onClick={rejectAndNotifySelected}
+                      className="w-full min-h-[44px] rounded-full bg-red-50 border border-red-200 px-5 text-xs font-semibold text-red-700 inline-flex items-center justify-center gap-2 hover:bg-red-100 disabled:opacity-60"
+                    >
+                      <XCircle className="h-4 w-4" />
+                      {rejecting
+                        ? "Sending Rejection Mail..."
+                        : "Mark Not Approved & Send Rejection Mail"}
+                    </button>
+                  </div>
+
                   {approveFeedback && (
                     <p
                       className={`text-xs font-medium ${

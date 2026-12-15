@@ -3,7 +3,12 @@ import { requireAdmin } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
 import { getSupabaseAdmin, isSupabaseEnabled } from "@/lib/supabase";
 import { ensureSupabaseGeoDistrictsSeeded } from "@/lib/supabaseGeoSeed";
-import { sendLeaderAppointmentEmail } from "@/lib/mailer";
+import {
+  formatApplicationId,
+  formatAppointmentId,
+  formatEmailDate,
+  sendLeaderAppointmentEmail,
+} from "@/lib/mailer";
 
 interface ApprovedLeaderEntry {
   name: string;
@@ -67,7 +72,13 @@ export async function POST(request: Request) {
   const auth = await requireAdmin("manage_submissions");
   if ("error" in auth) return auth.error;
 
-  let body: { submissionId?: string; roleType?: string };
+  let body: {
+    submissionId?: string;
+    roleType?: string;
+    coordinatorPosition?: string;
+    villageName?: string;
+    reportingAuthority?: string;
+  };
   try {
     body = await request.json();
   } catch {
@@ -212,13 +223,27 @@ export async function POST(request: Request) {
       `${submissionId} -> ${matched.id} (${roleType})`
     );
 
+    const villageVal =
+      (body.villageName || "").trim() ||
+      (sub.city && sub.city !== sub.mandal ? sub.city : "");
+    const coordinatorPosition =
+      (body.coordinatorPosition || "").trim() ||
+      (roleType === "mandal" ? "Mandal Coordinator" : "District Coordinator");
+    const appointmentId = formatAppointmentId(submissionId);
+    const applicationId = formatApplicationId(submissionId);
+
     const mailResult = await sendLeaderAppointmentEmail({
       to: sub.email,
       fullName: sub.full_name,
       roleType,
+      coordinatorPosition,
       districtName: matched.name,
       mandalName: sub.mandal || sub.city || "",
+      villageName: villageVal,
       stateName: sub.state || matched.state,
+      appointmentId,
+      appointmentDate: formatEmailDate(now),
+      reportingAuthority: body.reportingAuthority,
     });
 
     await logAudit(
@@ -226,11 +251,13 @@ export async function POST(request: Request) {
       mailResult.sent
         ? "LEADER_APPOINTMENT_EMAIL_SENT"
         : "LEADER_APPOINTMENT_EMAIL_SKIPPED",
-      `${sub.email || "no-email"} -> ${matched.name} (${mailResult.provider || mailResult.reason || "ok"})`
+      `${sub.email || "no-email"} -> ${matched.name} (${appointmentId}: ${mailResult.provider || mailResult.reason || "ok"})`
     );
 
     return NextResponse.json({
       ok: true,
+      applicationId,
+      appointmentId,
       districtId: matched.id,
       districtName: matched.name,
       approvedLeaderName: newApprovedLeaderName,
@@ -375,13 +402,27 @@ export async function POST(request: Request) {
     `${submissionId} -> ${matched.id} (${roleType})`
   );
 
+  const villageVal =
+    (body.villageName || "").trim() ||
+    (sub.city && sub.city !== sub.mandal ? sub.city : "");
+  const coordinatorPosition =
+    (body.coordinatorPosition || "").trim() ||
+    (roleType === "mandal" ? "Mandal Coordinator" : "District Coordinator");
+  const appointmentId = formatAppointmentId(submissionId);
+  const applicationId = formatApplicationId(submissionId);
+
   const mailResult = await sendLeaderAppointmentEmail({
     to: sub.email,
     fullName: sub.full_name,
     roleType,
+    coordinatorPosition,
     districtName: matched.name,
     mandalName: sub.mandal || sub.city || "",
+    villageName: villageVal,
     stateName: sub.state || matched.state,
+    appointmentId,
+    appointmentDate: formatEmailDate(now),
+    reportingAuthority: body.reportingAuthority,
   });
 
   await logAudit(
@@ -389,11 +430,13 @@ export async function POST(request: Request) {
     mailResult.sent
       ? "LEADER_APPOINTMENT_EMAIL_SENT"
       : "LEADER_APPOINTMENT_EMAIL_SKIPPED",
-    `${sub.email || "no-email"} -> ${matched.name} (${mailResult.provider || mailResult.reason || "ok"})`
+    `${sub.email || "no-email"} -> ${matched.name} (${appointmentId}: ${mailResult.provider || mailResult.reason || "ok"})`
   );
 
   return NextResponse.json({
     ok: true,
+    applicationId,
+    appointmentId,
     districtId: matched.id,
     districtName: matched.name,
     approvedLeaderName: newApprovedLeaderName,

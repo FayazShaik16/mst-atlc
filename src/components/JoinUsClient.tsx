@@ -48,6 +48,10 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
   const [districtName, setDistrictName] = useState("");
   const [mandalSearch, setMandalSearch] = useState("");
   const [mandalName, setMandalName] = useState("");
+  const [villageName, setVillageName] = useState("");
+  const [coordinatorPosition, setCoordinatorPosition] = useState<
+    "District Coordinator" | "Mandal Coordinator" | "Village Coordinator"
+  >("Mandal Coordinator");
 
   const [mstRank, setMstRank] = useState("");
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
@@ -115,7 +119,7 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
       if (!cleanPhone || !/^[+]?[\d-]{10,16}$/.test(cleanPhone)) {
         errs.phone = t("errPhone");
       }
-      if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
         errs.email = t("errEmail");
       }
       setFieldErrors(errs);
@@ -173,6 +177,8 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
           state: stateName,
           district: districtName,
           mandal: mandalName,
+          village: villageName.trim(),
+          coordinatorPosition,
           mstRank: mstRank.trim(),
           contributionAreas: selectedAreas.join(", "),
           motivation: motivation.trim(),
@@ -521,13 +527,14 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="j-email" className="block text-sm font-medium text-[#111111]">
-                        {t("lblEmail")} <span className="text-[#595959] font-normal">{t("lblOptional")}</span>
+                        {t("lblEmail")} <span className="text-red-600">*</span>
                       </label>
                       <input
                         ref={emailRef}
                         id="j-email"
                         type="email"
                         inputMode="email"
+                        required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t("phEmail")}
@@ -667,6 +674,54 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
                       {fieldErrors.mandal && (
                         <p className="mt-1 text-xs text-red-700">{fieldErrors.mandal}</p>
                       )}
+                    </div>
+                  )}
+
+                  {mandalName && (
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="j-position" className="block text-sm font-medium text-[#111111]">
+                          {lang === "te" ? "దరఖాస్తు చేసిన పదవి" : "Position Applied"}
+                        </label>
+                        <select
+                          id="j-position"
+                          value={coordinatorPosition}
+                          onChange={(e) =>
+                            setCoordinatorPosition(
+                              e.target.value as
+                                | "District Coordinator"
+                                | "Mandal Coordinator"
+                                | "Village Coordinator"
+                            )
+                          }
+                          className="mt-1.5 w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
+                        >
+                          <option value="District Coordinator">
+                            {lang === "te" ? "డిస్ట్రిక్ట్ కోఆర్డినేటర్" : "District Coordinator"}
+                          </option>
+                          <option value="Mandal Coordinator">
+                            {lang === "te" ? "మండల కోఆర్డినేటర్" : "Mandal Coordinator"}
+                          </option>
+                          <option value="Village Coordinator">
+                            {lang === "te" ? "గ్రామ కోఆర్డినేటర్" : "Village Coordinator"}
+                          </option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label htmlFor="j-village" className="block text-sm font-medium text-[#111111]">
+                          {lang === "te" ? "గ్రామం" : "Village"}{" "}
+                          <span className="text-[#595959] font-normal">{t("lblOptional")}</span>
+                        </label>
+                        <input
+                          id="j-village"
+                          type="text"
+                          value={villageName}
+                          onChange={(e) => setVillageName(e.target.value)}
+                          placeholder={lang === "te" ? "మీ గ్రామం పేరు..." : "Enter village name..."}
+                          className="mt-1.5 w-full min-h-[48px] rounded-xl border border-[#111111]/15 bg-[#F8FAFC] px-4 text-base"
+                        />
+                      </div>
                     </div>
                   )}
                 </div>
