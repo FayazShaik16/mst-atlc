@@ -102,13 +102,13 @@ export function Navbar() {
           >
             <span
               aria-hidden="true"
-              className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold tracking-tight transition-colors ${
+              className={`flex h-8 min-w-[38px] px-1.5 sm:h-9 sm:min-w-[40px] shrink-0 items-center justify-center rounded-full border text-[9px] font-bold tracking-tight transition-colors ${
                 scrolled
                   ? "border-[#087FC1]/30 bg-[#087FC1] text-[#FFFFFF]"
                   : "border-white/50 bg-white/20 text-[#FFFFFF]"
               }`}
             >
-              APTL
+              APTLC
             </span>
             <span className="flex min-w-0 flex-col leading-none">
               <span className="truncate text-xs sm:text-sm font-semibold tracking-tight">

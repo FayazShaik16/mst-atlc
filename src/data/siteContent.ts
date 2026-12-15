@@ -229,7 +229,7 @@ export const VISION_PILLARS: VisionPillar[] = [
     title: "Connect Leaders",
     summary: "Build real human trust across districts and states.",
     detail:
-      "Bring active APTL community leaders from Andhra Pradesh and Telangana onto a shared, welcoming platform.",
+      "Bring active APTLC community leaders from Andhra Pradesh and Telangana onto a shared, welcoming platform.",
   },
   {
     number: "02",
@@ -506,7 +506,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     stage: "Stage 04",
     title: "Collective Growth",
     description:
-      "Evolve thoughtfully through member consensus and any required APTL Management guidance into a resilient leadership network.",
+      "Evolve thoughtfully through member consensus and any required APTLC Management guidance into a resilient leadership network.",
   },
 ];
 
@@ -516,6 +516,6 @@ export const PRIVACY_SUMMARY = {
     "Data Minimisation: Only necessary details will be collected when an expression-of-interest route is enabled by the initiative owner.",
     "Access Control: Submitted information is restricted to named authorised administrators and is never published in a public directory.",
     "No Guarantee: Expressing interest does not guarantee selection, membership, appointment, or event admission.",
-    "Governance Boundary: Any future formal structure or official APTL organisational designation requires member consensus and APTL Management approval.",
+    "Governance Boundary: Any future formal structure or official APTLC organisational designation requires member consensus and APTLC Management approval.",
   ],
 } as const;

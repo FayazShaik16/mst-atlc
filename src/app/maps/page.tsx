@@ -6,9 +6,9 @@ import { getPublicSiteData } from "@/lib/publicData";
 import { GEO_DISTRICTS_SEED } from "@/data/geoDistricts";
 
 export const metadata: Metadata = {
-  title: "Interactive Satellite Maps | APTL",
+  title: "Interactive Satellite Maps | APTLC",
   description:
-    "Explore Andhra Pradesh and Telangana districts and mandals on an interactive satellite map for the APTL — AP & Telangana Leadership Council.",
+    "Explore Andhra Pradesh and Telangana districts and mandals on an interactive satellite map for the APTLC — AP & Telangana Leadership Council.",
 };
 
 const FALLBACK_DISTRICTS = GEO_DISTRICTS_SEED.map((d) => ({

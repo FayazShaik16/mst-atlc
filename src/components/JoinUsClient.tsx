@@ -270,8 +270,8 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
       <header className="sticky top-0 z-40 border-b border-[#F1F3F5] bg-[#FFFFFF]/90 backdrop-blur-md safe-top">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" scroll={true} className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#087FC1] text-[10px] font-bold text-white">
-              APTL
+            <span className="flex h-9 min-w-[38px] px-1.5 items-center justify-center rounded-full bg-[#087FC1] text-[9px] font-bold text-white">
+              APTLC
             </span>
             <span className="text-sm font-semibold text-[#111111]">{t("brandName")}</span>
           </Link>

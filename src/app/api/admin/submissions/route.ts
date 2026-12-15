@@ -74,7 +74,7 @@ export async function GET(request: Request) {
       "Mandal",
       "District",
       "State",
-      "APTL Rank",
+      "APTLC Rank",
       "Status",
       "Consent Timestamp",
       "Created At",

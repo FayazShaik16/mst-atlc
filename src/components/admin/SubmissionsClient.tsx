@@ -356,7 +356,7 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
                 )}
                 {selected.mst_rank && (
                   <div>
-                    <dt className="text-xs text-[#595959]">APTL Rank (Optional)</dt>
+                    <dt className="text-xs text-[#595959]">APTLC Rank (Optional)</dt>
                     <dd className="text-[#111111]">{selected.mst_rank}</dd>
                   </div>
                 )}

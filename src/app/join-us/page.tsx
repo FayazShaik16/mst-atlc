@@ -9,16 +9,16 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { alternates: { canonical: "/join-us" } } : {}),
-  title: "Join APTL | APTL — AP & Telangana Leadership Council",
+  title: "Join APTLC | APTLC — AP & Telangana Leadership Council",
   description:
-    "Express your interest in joining APTL, a community-led leadership network connecting APTL community leaders across Andhra Pradesh and Telangana.",
+    "Express your interest in joining APTLC, a community-led leadership network connecting APTLC community leaders across Andhra Pradesh and Telangana.",
   openGraph: {
-    title: "Join APTL | APTL — AP & Telangana Leadership Council",
+    title: "Join APTLC | APTLC — AP & Telangana Leadership Council",
     description:
-      "Express your interest in joining APTL, a community-led leadership network connecting APTL community leaders across Andhra Pradesh and Telangana.",
+      "Express your interest in joining APTLC, a community-led leadership network connecting APTLC community leaders across Andhra Pradesh and Telangana.",
     type: "website",
     locale: "en_IN",
-    siteName: "APTL",
+    siteName: "APTLC",
   },
 };
 

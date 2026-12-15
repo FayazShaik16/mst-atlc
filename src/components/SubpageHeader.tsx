@@ -35,8 +35,8 @@ export function SubpageHeader({ currentPath }: SubpageHeaderProps) {
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t("navHome")}</span>
           </Link>
-          <span className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#087FC1] text-[10px] font-bold text-white">
-            APTL
+          <span className="hidden sm:inline-flex h-8 min-w-[38px] px-1.5 items-center justify-center rounded-full bg-[#087FC1] text-[9px] font-bold text-white">
+            APTLC
           </span>
           <span className="hidden md:inline truncate text-sm font-semibold text-[#111111]">
             {t("brandName")}

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               to: admin.email,
-              subject: "APTL Admin Password Reset",
+              subject: "APTLC Admin Password Reset",
               resetToken: rawToken,
               expiresAt,
             }),

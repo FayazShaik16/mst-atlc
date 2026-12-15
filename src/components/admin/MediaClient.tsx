@@ -107,7 +107,7 @@ export function MediaClient() {
       <div>
         <h1 className="text-2xl font-semibold text-[#111111]">{ta("adminMediaHeading")}</h1>
         <p className="mt-1 text-sm text-[#595959]">
-          Upload official APTL logo or approved community photos. Images cannot be published
+          Upload official APTLC logo or approved community photos. Images cannot be published
           without confirmed usage permission.
         </p>
       </div>
@@ -156,7 +156,7 @@ export function MediaClient() {
               className="mt-1 w-full min-h-[44px] rounded-xl border border-[#111111]/12 bg-[#F8FAFC] px-3 text-sm"
             >
               <option value="gallery">Gallery Photo</option>
-              <option value="logo">Official APTL Logo</option>
+              <option value="logo">Official APTLC Logo</option>
               <option value="banner">Banner / Visual</option>
             </select>
           </div>

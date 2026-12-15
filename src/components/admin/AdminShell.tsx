@@ -234,7 +234,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
           <div className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-[#FFFFFF] p-4 shadow-xl safe-top safe-bottom">
             <div className="flex items-center justify-between border-b border-[#111111]/8 pb-3">
               <div>
-                <p className="text-sm font-semibold text-[#111111]">APTL Admin</p>
+                <p className="text-sm font-semibold text-[#111111]">APTLC Admin</p>
                 <p className="text-xs text-[#595959]">{admin.email}</p>
               </div>
               <button
