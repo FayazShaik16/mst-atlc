@@ -8,6 +8,7 @@ import {
   FileText,
   Calendar,
   Inbox,
+  Send,
   Network,
   MapPin,
   Image as ImageIcon,
@@ -59,6 +60,12 @@ const NAV_LINKS: Array<{
     href: "/admin/submissions",
     labelKey: "adminNavSubmissions",
     icon: Inbox,
+    roles: ["owner", "submission_admin"],
+  },
+  {
+    href: "/admin/broadcast",
+    labelKey: "adminNavBroadcast",
+    icon: Send,
     roles: ["owner", "submission_admin"],
   },
   {

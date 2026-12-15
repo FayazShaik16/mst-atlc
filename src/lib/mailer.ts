@@ -60,12 +60,19 @@ function wrapHtmlShell(title: string, bodyHtml: string): string {
   `;
 }
 
+export interface EmailAttachment {
+  filename: string;
+  mimeType: string;
+  contentBase64: string;
+}
+
 async function dispatchEmail(
   recipient: string | null | undefined,
   subject: string,
   text: string,
   html: string,
-  meta?: Record<string, string>
+  meta?: Record<string, string>,
+  attachments?: EmailAttachment[]
 ): Promise<MailResult> {
   const to = (recipient || "").trim();
   if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
@@ -93,6 +100,14 @@ async function dispatchEmail(
           subject,
           text,
           html,
+          ...(attachments && attachments.length > 0
+            ? {
+                attachments: attachments.map((a) => ({
+                  filename: a.filename,
+                  content: a.contentBase64,
+                })),
+              }
+            : {}),
         }),
       });
       if (res.ok) {
@@ -125,6 +140,7 @@ async function dispatchEmail(
           text,
           html,
           ...meta,
+          ...(attachments && attachments.length > 0 ? { attachments } : {}),
         }),
       });
       if (res.ok) {
@@ -488,4 +504,53 @@ export async function sendRejectionEmail(
     type: "application_rejected",
     applicationId: params.applicationId,
   });
+}
+
+export interface BroadcastEmailParams {
+  to: string;
+  recipientName: string;
+  subject: string;
+  message: string;
+  attachments?: EmailAttachment[];
+}
+
+export async function sendBroadcastEmail(
+  params: BroadcastEmailParams
+): Promise<MailResult> {
+  const websiteUrl = getWebsiteUrl();
+  const safeSubject = params.subject.trim();
+  const cleanMsg = params.message.trim();
+
+  const text = [
+    `Dear ${params.recipientName || "Leader"},`,
+    "",
+    cleanMsg,
+    "",
+    `Together We Lead. Together We Grow.`,
+    "",
+    `Warm Regards,`,
+    `APTLC Administration Team`,
+    `Andhra Pradesh & Telangana Leadership Council`,
+    websiteUrl,
+  ].join("\n");
+
+  const htmlMsg = escapeHtml(cleanMsg).replace(/\r?\n/g, "<br/>");
+  const html = wrapHtmlShell(
+    safeSubject,
+    `
+      <p style="margin-top:0;">Dear <strong>${escapeHtml(params.recipientName || "Leader")}</strong>,</p>
+      <div style="margin: 12px 0 18px;">${htmlMsg}</div>
+      <p style="font-weight:600; color:#087FC1;">One Vision. Two States. One Leadership Family.<br/>Together We Lead. Together We Grow.</p>
+      <p style="margin-bottom:0;">Warm Regards,<br/><strong>APTLC Administration Team</strong><br/>Andhra Pradesh &amp; Telangana Leadership Council<br/><a href="${escapeHtml(websiteUrl)}" style="color:#087FC1;">${escapeHtml(websiteUrl)}</a></p>
+    `
+  );
+
+  return dispatchEmail(
+    params.to,
+    safeSubject,
+    text,
+    html,
+    { type: "leader_broadcast" },
+    params.attachments
+  );
 }
