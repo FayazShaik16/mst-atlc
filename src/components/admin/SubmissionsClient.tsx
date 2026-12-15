@@ -41,6 +41,7 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
   const [rejectionReason, setRejectionReason] = useState("");
   const [approving, setApproving] = useState(false);
   const [rejecting, setRejecting] = useState(false);
+  const [decisionTab, setDecisionTab] = useState<"approve" | "reject">("approve");
   const [approveFeedback, setApproveFeedback] = useState<{
     type: "success" | "error";
     message: string;
@@ -86,6 +87,7 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
     setVillageName(row.city && row.city !== row.mandal ? row.city : "");
     setRejectionReason("");
     setApproveFeedback(null);
+    setDecisionTab("approve");
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       requestAnimationFrame(() => {
         detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -383,7 +385,156 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
                 </div>
               </dl>
 
-              <div className="space-y-3 pt-2 border-t border-[#111111]/8">
+              <div className="space-y-4 pt-3 border-t border-[#111111]/8">
+                {/* Decision Panel (Approve vs Not Approved) */}
+                <div className="rounded-xl border border-[#111111]/10 bg-[#F8FAFC] p-3.5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#111111]">
+                      Application Decision &amp; Email
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setDecisionTab("approve")}
+                      className={`min-h-[44px] rounded-xl px-3 text-xs font-semibold border inline-flex items-center justify-center gap-1.5 transition-colors ${
+                        decisionTab === "approve"
+                          ? "bg-[#087FC1] text-white border-[#087FC1] shadow-xs"
+                          : "bg-white text-[#111111] border-[#111111]/12 hover:bg-[#F1F3F5]"
+                      }`}
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0" />
+                      <span>Approve</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDecisionTab("reject")}
+                      className={`min-h-[44px] rounded-xl px-3 text-xs font-semibold border inline-flex items-center justify-center gap-1.5 transition-colors ${
+                        decisionTab === "reject"
+                          ? "bg-red-600 text-white border-red-600 shadow-xs"
+                          : "bg-red-50 text-red-700 border-red-200 hover:bg-red-100"
+                      }`}
+                    >
+                      <XCircle className="h-4 w-4 shrink-0" />
+                      <span>Not Approved</span>
+                    </button>
+                  </div>
+
+                  {decisionTab === "approve" ? (
+                    <div className="space-y-2.5 pt-1">
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setRoleType("district");
+                            setCoordinatorPosition("District Coordinator");
+                            setReportingAuthority("Community Head, APTLC");
+                          }}
+                          className={`min-h-[40px] rounded-lg px-3 text-xs font-medium border transition-colors ${
+                            roleType === "district"
+                              ? "bg-[#087FC1]/10 text-[#0569A0] border-[#087FC1]"
+                              : "bg-white text-[#171717] border-[#111111]/12"
+                          }`}
+                        >
+                          District Leader
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setRoleType("mandal");
+                            setCoordinatorPosition("Mandal Coordinator");
+                            setReportingAuthority("District Coordinator & Community Head, APTLC");
+                          }}
+                          className={`min-h-[40px] rounded-lg px-3 text-xs font-medium border transition-colors ${
+                            roleType === "mandal"
+                              ? "bg-[#087FC1]/10 text-[#0569A0] border-[#087FC1]"
+                              : "bg-white text-[#171717] border-[#111111]/12"
+                          }`}
+                        >
+                          Mandal Leader
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={coordinatorPosition}
+                          onChange={(e) => setCoordinatorPosition(e.target.value)}
+                          placeholder="Coordinator Position"
+                          className="min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
+                        />
+                        <input
+                          type="text"
+                          value={villageName}
+                          onChange={(e) => setVillageName(e.target.value)}
+                          placeholder="Village (optional)"
+                          className="min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
+                        />
+                      </div>
+                      <input
+                        type="text"
+                        value={reportingAuthority}
+                        onChange={(e) => setReportingAuthority(e.target.value)}
+                        placeholder="Reporting Authority"
+                        className="w-full min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
+                      />
+
+                      <button
+                        type="button"
+                        disabled={approving || rejecting}
+                        onClick={approveAndSyncSelected}
+                        className="w-full min-h-[46px] rounded-full bg-[#087FC1] px-5 text-sm font-semibold text-white inline-flex items-center justify-center gap-2 hover:bg-[#06699F] disabled:opacity-60"
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+                        {approving
+                          ? "Approving & Sending Mail..."
+                          : "Accept, Sync to Map & Send Approval Mail"}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="space-y-2.5 pt-1">
+                      <label
+                        htmlFor="rejection-reason"
+                        className="block text-xs font-medium text-red-800"
+                      >
+                        Reason for Decision (sent in the Not Approved email)
+                      </label>
+                      <textarea
+                        id="rejection-reason"
+                        rows={3}
+                        value={rejectionReason}
+                        onChange={(e) => setRejectionReason(e.target.value)}
+                        placeholder="e.g., Current regional leadership positions are already filled..."
+                        className="w-full rounded-lg border border-red-200 bg-white p-3 text-xs text-[#111111] outline-none focus:border-red-500"
+                      />
+                      <button
+                        type="button"
+                        disabled={approving || rejecting}
+                        onClick={rejectAndNotifySelected}
+                        className="w-full min-h-[46px] rounded-full bg-red-600 px-5 text-sm font-semibold text-white inline-flex items-center justify-center gap-2 hover:bg-red-700 disabled:opacity-60"
+                      >
+                        <XCircle className="h-4 w-4" />
+                        {rejecting
+                          ? "Sending Not Approved Mail..."
+                          : "Mark Not Approved & Send Rejection Mail"}
+                      </button>
+                    </div>
+                  )}
+
+                  {approveFeedback && (
+                    <p
+                      className={`text-xs font-medium ${
+                        approveFeedback.type === "success"
+                          ? "text-[#087A61]"
+                          : "text-red-700"
+                      }`}
+                    >
+                      {approveFeedback.message}
+                    </p>
+                  )}
+                </div>
+
                 <div>
                   <label className="block text-xs font-medium text-[#595959]">
                     Follow-up Status
@@ -419,113 +570,6 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
                 >
                   Save Status &amp; Notes
                 </button>
-
-                <div className="rounded-xl border border-[#087FC1]/20 bg-[#F8FAFC] p-3.5 space-y-2.5">
-                  <p className="text-xs font-semibold text-[#087FC1]">
-                    Approve, Sync to Map &amp; Email Decision
-                  </p>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setRoleType("district");
-                        setCoordinatorPosition("District Coordinator");
-                        setReportingAuthority("Community Head, APTLC");
-                      }}
-                      className={`min-h-[40px] rounded-lg px-3 text-xs font-medium border transition-colors ${
-                        roleType === "district"
-                          ? "bg-[#087FC1] text-white border-[#087FC1]"
-                          : "bg-white text-[#171717] border-[#111111]/12"
-                      }`}
-                    >
-                      District Leader
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setRoleType("mandal");
-                        setCoordinatorPosition("Mandal Coordinator");
-                        setReportingAuthority("District Coordinator & Community Head, APTLC");
-                      }}
-                      className={`min-h-[40px] rounded-lg px-3 text-xs font-medium border transition-colors ${
-                        roleType === "mandal"
-                          ? "bg-[#087FC1] text-white border-[#087FC1]"
-                          : "bg-white text-[#171717] border-[#111111]/12"
-                      }`}
-                    >
-                      Mandal Leader
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      value={coordinatorPosition}
-                      onChange={(e) => setCoordinatorPosition(e.target.value)}
-                      placeholder="Coordinator Position"
-                      className="min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
-                    />
-                    <input
-                      type="text"
-                      value={villageName}
-                      onChange={(e) => setVillageName(e.target.value)}
-                      placeholder="Village (optional)"
-                      className="min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
-                    />
-                  </div>
-                  <input
-                    type="text"
-                    value={reportingAuthority}
-                    onChange={(e) => setReportingAuthority(e.target.value)}
-                    placeholder="Reporting Authority"
-                    className="w-full min-h-[40px] rounded-lg border border-[#111111]/12 bg-white px-3 text-xs"
-                  />
-
-                  <button
-                    type="button"
-                    disabled={approving || rejecting}
-                    onClick={approveAndSyncSelected}
-                    className="w-full min-h-[46px] rounded-full bg-[#087FC1] px-5 text-sm font-semibold text-white inline-flex items-center justify-center gap-2 hover:bg-[#06699F] disabled:opacity-60"
-                  >
-                    <CheckCircle2 className="h-4 w-4" />
-                    {approving
-                      ? "Approving & Sending Mail..."
-                      : "Accept, Sync to Map & Send Approval Mail"}
-                  </button>
-
-                  <div className="pt-2 border-t border-[#111111]/10 space-y-2">
-                    <input
-                      type="text"
-                      value={rejectionReason}
-                      onChange={(e) => setRejectionReason(e.target.value)}
-                      placeholder="Rejection reason (included in rejection email)..."
-                      className="w-full min-h-[40px] rounded-lg border border-red-200 bg-white px-3 text-xs"
-                    />
-                    <button
-                      type="button"
-                      disabled={approving || rejecting}
-                      onClick={rejectAndNotifySelected}
-                      className="w-full min-h-[44px] rounded-full bg-red-50 border border-red-200 px-5 text-xs font-semibold text-red-700 inline-flex items-center justify-center gap-2 hover:bg-red-100 disabled:opacity-60"
-                    >
-                      <XCircle className="h-4 w-4" />
-                      {rejecting
-                        ? "Sending Rejection Mail..."
-                        : "Mark Not Approved & Send Rejection Mail"}
-                    </button>
-                  </div>
-
-                  {approveFeedback && (
-                    <p
-                      className={`text-xs font-medium ${
-                        approveFeedback.type === "success"
-                          ? "text-[#087A61]"
-                          : "text-red-700"
-                      }`}
-                    >
-                      {approveFeedback.message}
-                    </p>
-                  )}
-                </div>
               </div>
             </>
           ) : (
