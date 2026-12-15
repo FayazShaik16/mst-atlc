@@ -79,12 +79,18 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
     if (!stateName) return [];
     const code = stateName === "Andhra Pradesh" ? "AP" : "TS";
     const q = districtSearch.trim().toLowerCase();
-    return districts.filter(
-      (d) =>
-        d.state === code &&
-        (!q || d.name.toLowerCase().includes(q) || d.nameTe.includes(q))
-    );
-  }, [districts, stateName, districtSearch]);
+    return districts
+      .filter(
+        (d) =>
+          d.state === code &&
+          (!q || d.name.toLowerCase().includes(q) || d.nameTe.includes(q))
+      )
+      .sort((a, b) =>
+        lang === "te"
+          ? a.nameTe.localeCompare(b.nameTe, "te")
+          : a.name.localeCompare(b.name, "en")
+      );
+  }, [districts, stateName, districtSearch, lang]);
 
   const selectedDistrictObj = useMemo(
     () => districts.find((d) => d.name === districtName) || null,
@@ -94,13 +100,19 @@ export function JoinUsClient({ districts, eoiEnabled }: JoinUsClientProps) {
   const availableMandals = useMemo(() => {
     if (!selectedDistrictObj) return [];
     const q = mandalSearch.trim().toLowerCase();
-    return selectedDistrictObj.mandals.filter(
-      (m) =>
-        !q ||
-        m.toLowerCase().includes(q) ||
-        getMandalLabel(m, "te").includes(q)
-    );
-  }, [selectedDistrictObj, mandalSearch]);
+    return selectedDistrictObj.mandals
+      .filter(
+        (m) =>
+          !q ||
+          m.toLowerCase().includes(q) ||
+          getMandalLabel(m, "te").includes(q)
+      )
+      .sort((a, b) =>
+        lang === "te"
+          ? getMandalLabel(a, "te").localeCompare(getMandalLabel(b, "te"), "te")
+          : a.localeCompare(b, "en")
+      );
+  }, [selectedDistrictObj, mandalSearch, lang]);
 
   function toggleArea(area: string) {
     setSelectedAreas((prev) =>
