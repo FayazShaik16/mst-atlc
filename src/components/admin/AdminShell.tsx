@@ -130,7 +130,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#111111] flex flex-col lg:flex-row">
+    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-[#111111] flex flex-col lg:flex-row">
       {/* Mobile Top Bar */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-[#111111]/8 bg-[#FFFFFF] px-3 sm:px-4 lg:hidden safe-top">
         <button

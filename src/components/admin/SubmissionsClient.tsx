@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Download, Search, Trash2, XCircle } from "lucide-react";
 import type { AdminRole } from "@/lib/auth";
 import { useLang } from "@/lib/i18n";
@@ -26,6 +26,7 @@ interface SubmissionRow {
 
 export function SubmissionsClient({ role }: { role: AdminRole }) {
   const { ta } = useLang();
+  const detailRef = useRef<HTMLDivElement>(null);
   const [rows, setRows] = useState<SubmissionRow[]>([]);
   const [selected, setSelected] = useState<SubmissionRow | null>(null);
   const [q, setQ] = useState("");
@@ -85,6 +86,11 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
     setVillageName(row.city && row.city !== row.mandal ? row.city : "");
     setRejectionReason("");
     setApproveFeedback(null);
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   }
 
   async function approveAndSyncSelected() {
@@ -311,7 +317,10 @@ export function SubmissionsClient({ role }: { role: AdminRole }) {
         </div>
 
         {/* Detail Drawer */}
-        <div className="lg:col-span-5 rounded-2xl border border-[#111111]/8 bg-[#FFFFFF] p-5 space-y-4">
+        <div
+          ref={detailRef}
+          className="scroll-mt-16 lg:col-span-5 rounded-2xl border border-[#111111]/8 bg-[#FFFFFF] p-5 space-y-4"
+        >
           {selected ? (
             <>
               <div className="flex items-start justify-between gap-2 border-b border-[#111111]/8 pb-3">

@@ -294,7 +294,7 @@ export function LeadershipMatrixClient() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#111111]/8">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#111111]/8">
                 <div className="text-xs text-[#595959] min-w-0">
                   <p>
                     Mandals: {d.mandalLeadersIdentified}/{req} (Pend {pend})
