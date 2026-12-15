@@ -343,7 +343,7 @@ export async function sendLeaderAppointmentEmail(
     "",
     `Leadership is not just about holding a designation; it is about taking ownership, creating opportunities for others, and working together towards a common vision.`,
     "",
-    `We believe that your involvement and dedication will contribute meaningfully to the growth of APTLC and the MST Blockchain ecosystem.`,
+    `We believe that your involvement and dedication will contribute meaningfully to the growth of APTLC ecosystem.`,
     "",
     `We look forward to working with you and building something remarkable together.`,
     "",
@@ -395,7 +395,7 @@ export async function sendLeaderAppointmentEmail(
       </ol>
       <p style="font-weight:600; color:#087FC1; margin-bottom:6px;">A Word About Your Responsibility</p>
       <p>Leadership is not just about holding a designation; it is about taking ownership, creating opportunities for others, and working together towards a common vision.</p>
-      <p>We believe that your involvement and dedication will contribute meaningfully to the growth of APTLC and the MST Blockchain ecosystem.</p>
+      <p>We believe that your involvement and dedication will contribute meaningfully to the growth of APTLC ecosystem.</p>
       <p>We look forward to working with you and building something remarkable together.</p>
       <p><strong>Congratulations once again on your appointment!</strong></p>
       <p style="font-weight:600; color:#087FC1;">One Vision. Two States. One Leadership Family.<br/>Together We Lead. Together We Grow.</p>
